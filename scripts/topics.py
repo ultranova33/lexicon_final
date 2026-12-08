@@ -56,12 +56,12 @@ The CAP theorem|3|consistency availability partition distributed
 SQL vs NoSQL|2|mongodb document key value columnar graph choose database
 # SQL in practice
 Filtering and aggregation|1|where group by having count sum sql
-LSM trees|3|log structured merge memtable sstable compaction write heavy cassandra
 SQL injection|1|security hacking prepared statements parameterised query input
 # Performance and operations
 Composite and covering indexes|2|multi column index only scan slow query leftmost prefix
 Join algorithms and the optimiser|3|hash join merge join nested loop planner statistics
 Write-ahead logging and recovery|3|wal crash durability checkpoint redo
+LSM trees|3|log structured merge memtable sstable compaction write heavy cassandra
 Connection pooling|2|too many connections pgbouncer serverless
 Schema changes without downtime|3|migration alter table backfill expand contract
 # Beyond one relational database

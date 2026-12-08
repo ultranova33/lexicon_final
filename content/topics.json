@@ -415,15 +415,6 @@
    "track": "dbms",
    "sub": "SQL in practice",
    "order": 17,
-   "title": "LSM trees",
-   "slug": "lsm-trees",
-   "level": 3,
-   "keywords": "log structured merge memtable sstable compaction write heavy cassandra"
-  },
-  {
-   "track": "dbms",
-   "sub": "SQL in practice",
-   "order": 18,
    "title": "SQL injection",
    "slug": "sql-injection",
    "level": 1,
@@ -432,7 +423,7 @@
   {
    "track": "dbms",
    "sub": "Performance and operations",
-   "order": 19,
+   "order": 18,
    "title": "Composite and covering indexes",
    "slug": "composite-and-covering-indexes",
    "level": 2,
@@ -441,7 +432,7 @@
   {
    "track": "dbms",
    "sub": "Performance and operations",
-   "order": 20,
+   "order": 19,
    "title": "Join algorithms and the optimiser",
    "slug": "join-algorithms-and-the-optimiser",
    "level": 3,
@@ -450,11 +441,20 @@
   {
    "track": "dbms",
    "sub": "Performance and operations",
-   "order": 21,
+   "order": 20,
    "title": "Write-ahead logging and recovery",
    "slug": "write-ahead-logging-and-recovery",
    "level": 3,
    "keywords": "wal crash durability checkpoint redo"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 21,
+   "title": "LSM trees",
+   "slug": "lsm-trees",
+   "level": 3,
+   "keywords": "log structured merge memtable sstable compaction write heavy cassandra"
   },
   {
    "track": "dbms",

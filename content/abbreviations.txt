@@ -216,3 +216,7 @@ OLTP|Online Transaction Processing|Many small reads and writes, as in an app.
 OLAP|Online Analytical Processing|Large queries that summarise lots of data.
 GST|Goods and Services Tax|India's tax on the supply of goods and services.
 KYC|Know Your Customer|Checking who a customer or seller really is.
+ETL|Extract, Transform, Load|Moving data into a warehouse after reshaping it.
+ELT|Extract, Load, Transform|Loading raw data first and reshaping it inside the warehouse.
+ORM|Object Relational Mapper|A library that maps database rows to objects in code.
+WAL|Write-Ahead Log|Changes recorded on disk before the data itself.
