@@ -14,6 +14,10 @@
  "explain": "what file descriptors are and how redirection uses them",
  "sources": [
   {
+   "title": "AlgoMaster: fork, exec, wait and exit",
+   "url": "https://algomaster.io/learn/operating-systems/fork-exec-wait-exit"
+  },
+  {
    "title": "Operating Systems: Three Easy Pieces",
    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
   },
