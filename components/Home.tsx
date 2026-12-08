@@ -14,10 +14,11 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
   const done = p.perDay.has(p.today);
   const monday = weekStart(p.today);
   const calendar = () => { memory.progress.view = 'calendar'; delete memory.scroll.progress; nav.go('progress'); };
+  const read = () => nav.go(`read/${pick.slug}`, 'home');
   const canAsk = typeof Notification !== 'undefined' && Notification.permission === 'default';
 
   return (
-    <Page name="home">
+    <Page name="home" className="home">
       <header className="row">
         <span className="logo">lexicon</span>
         <span className="row">
@@ -39,26 +40,23 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
         })}
       </button>
 
-      {done ? (
-        <div className="card done-card">
-          <Chip />
-          <h2>You&apos;re done for today</h2>
-          <p className="small">{p.streak.streak} day streak. See you tomorrow.</p>
-          <button className="btn primary" onClick={() => nav.go('revise')}>Revise {revisionSize(p.read)} questions</button>
-          {canAsk && <button className="btn" onClick={onProfile}>Remind me tomorrow</button>}
-          <button className="text" onClick={() => nav.go(`read/${pick.slug}`, 'home')}>Read one more</button>
-        </div>
-      ) : (
-        <div className="card ticket">
-          <div className="band"><TicketArt /></div>
-          <div className="pad">
-            <p className="meta" style={{ '--c': track.color } as React.CSSProperties}><i className="dotc" />{track.name} · {article.minutes} min</p>
-            <h2 className="hook">{article.hook}</h2>
-            <button className="btn primary" onClick={() => nav.go(`read/${pick.slug}`, 'home')}>Start reading {I.arrow}</button>
-            <button className="text" onClick={() => nav.go('explore')}>Pick something else</button>
-          </div>
+      {done && (
+        <div className="again">
+          <p className="small">You&apos;re done for today. {p.streak.streak} day streak.</p>
+          <h2>Another one?</h2>
         </div>
       )}
+      <div className="card ticket">
+        <button className="band" aria-label={`Read: ${article.title}`} onClick={read}><TicketArt /><Chip /></button>
+        <div className="pad">
+          <p className="meta" style={{ '--c': track.color } as React.CSSProperties}><i className="dotc" />{track.name} · {article.minutes} min</p>
+          <h2 className="hook">{article.hook}</h2>
+          <button className="btn primary" onClick={read}>Start reading {I.arrow}</button>
+          {!done && <button className="text" onClick={() => nav.go('explore')}>Pick something else</button>}
+        </div>
+      </div>
+      {done && <button className="btn" onClick={() => nav.go('revise')}>Revise {revisionSize(p.read)} questions</button>}
+      {done && canAsk && <button className="text" onClick={onProfile}>Remind me tomorrow</button>}
     </Page>
   );
 }

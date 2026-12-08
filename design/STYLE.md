@@ -50,3 +50,9 @@ Three pages. Home: Daily Byte, week strip, ticket. Explore: search and topics. P
 - Warm neutral fills instead of lavender; a slightly deeper blue; neutral dice tile.
 - Corners 8 to 14px.
 - No paper texture.
+
+## Home goes back to the mock-up (2026-12-08, replaces the quieter passes for Home and the bottom bar)
+- Thick outlines and drop shadows, lavender Daily byte, tall card art with Chip, blocky streak and initial.
+- Bright mint dice button (still no text).
+- After today's read: "Another one?" with the next card, then the revision button.
+- Other screens keep the calmer style.

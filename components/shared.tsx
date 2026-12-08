@@ -47,13 +47,13 @@ export function Sheet({ onClose, children, label }: { onClose: () => void; child
 }
 
 /** The scrolling middle of a page. Remembers where you were. */
-export function Page({ name, children, gap }: { name: string; children: React.ReactNode; gap?: number }) {
+export function Page({ name, children, gap, className = '' }: { name: string; children: React.ReactNode; gap?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (ref.current && memory.scroll[name] !== undefined) ref.current.scrollTop = memory.scroll[name];
   }, [name]);
   return (
-    <div className="content stack" ref={ref} style={gap ? { gap } : undefined} onScroll={(e) => { memory.scroll[name] = e.currentTarget.scrollTop; }}>
+    <div className={`content stack ${className}`} ref={ref} style={gap ? { gap } : undefined} onScroll={(e) => { memory.scroll[name] = e.currentTarget.scrollTop; }}>
       {children}
     </div>
   );

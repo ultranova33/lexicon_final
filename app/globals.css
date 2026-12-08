@@ -2,9 +2,9 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 :root{--ui:var(--font-ui),'Segoe UI',system-ui,sans-serif;--display:var(--font-display),var(--font-ui),'Arial Black',sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;--spring:cubic-bezier(.3,1.4,.5,1);
-  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#66625A;--line:#1D1A33;--shadow:#1D1A33;--blue:#3140B8;--soft:#F2ECDF;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--edge:#E3DCCD;--mark:#FFE29A;color-scheme:light}
+  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#66625A;--line:#1D1A33;--shadow:#1D1A33;--blue:#3D45E0;--soft:#F2ECDF;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--edge:#E3DCCD;--mark:#FFE29A;color-scheme:light}
 /* Dark: neutral charcoal with the same cream ink and accents as light */
-:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4652D6;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--edge:#33333B;--mark:#5C4A1C;color-scheme:dark}
+:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4B55EB;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--edge:#33333B;--mark:#5C4A1C;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--ui);background:var(--bg);color:var(--ink)}
@@ -310,3 +310,27 @@ article h1,.btn.primary{font-weight:800}
 .week i,.num,.dot{border-radius:8px}
 .band{border-radius:13px 13px 0 0}
 .sheet{border-radius:20px 20px 0 0}
+
+/* Home and the bottom bar keep the bolder look of the mock-up (owner, 2026-12-08). */
+.home{--soft:#EEEAFB}
+:root.dark .home{--soft:#27272D}
+.home .card,.home .streak,.home .icon,.home .btn,.dock .tabs,.dock .square{border:2px solid var(--line);box-shadow:0 4px 0 var(--shadow)}
+.home .card,.dock .tabs,.dock .square{border-radius:20px}
+.home .streak,.home .me{border-radius:14px;font-family:var(--display);font-weight:400}
+.home .btn{border-radius:18px;min-height:54px;flex:none}
+.home .btn:active,.dock .square:active{transform:translateY(4px);box-shadow:0 0 0 var(--shadow)}
+.home .byte b,.home .week i,.home .hook,.dock .tabs button{font-weight:800}
+.home .ticket{flex:1 0 auto;min-height:318px}
+.home .band{display:block;width:100%;flex:1;height:auto;min-height:122px;padding:0;border:0;border-bottom:2px solid var(--line);border-radius:18px 18px 0 0;cursor:pointer}
+.home .hook{margin-bottom:14px}
+.home .pad{padding-bottom:12px}
+.home .pad .text{margin-top:4px;min-height:40px}
+.dock .tabs .glider{border-radius:15px}
+.dock .square{width:84px;background:#2BD49A}
+.dock .square .die{width:46px;height:48px;filter:none}
+.again{flex:none;text-align:center}
+.again h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1;margin-top:2px}
+@media(min-width:900px){
+  .dock .square{width:auto;min-height:104px}
+  .home .ticket{flex:0 0 auto}
+}

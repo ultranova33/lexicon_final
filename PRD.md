@@ -61,6 +61,8 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 47. **Home screen steps for iPhone** are shown on the sign in screen and in Settings.
 48. **Same progress on every device:** the app re-reads the account on opening, on coming back to it and every 20 seconds while open. Supabase Realtime is not used.
 
+49. **Home and bottom bar use the mock-up's look** again. After today's read, Home offers "Another one?" with the next article card, and revision below it.
+
 ## Original spec
 
 
