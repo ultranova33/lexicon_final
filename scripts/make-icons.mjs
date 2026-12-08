@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const pins = [34, 50, 66].map((v) => `<rect x="9" y="${v - 4}" width="16" height="8" rx="3"/><rect x="75" y="${v - 4}" width="16" height="8" rx="3"/><rect x="${v - 4}" y="9" width="8" height="16" rx="3"/><rect x="${v - 4}" y="75" width="8" height="16" rx="3"/>`).join('');
 const chip = `<g fill="#FFC53D" stroke="#1D1A33" stroke-width="2.5">${pins}</g><rect x="20" y="20" width="60" height="60" rx="13" fill="#2BD49A" stroke="#1D1A33" stroke-width="3.5"/><rect x="28" y="28" width="44" height="44" rx="9" fill="#1D1A33"/><path d="M36 46q5-7 10 0M54 46q5-7 10 0" fill="none" stroke="#7DFFD0" stroke-width="3.5" stroke-linecap="round"/><path d="M42 55q8 11 16 0z" fill="#7DFFD0" stroke="#7DFFD0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="35" cy="57" r="3" fill="#FF8A8A"/><circle cx="65" cy="57" r="3" fill="#FF8A8A"/>`;
 // `scale` leaves a safe margin for maskable icons
-const svg = (size, scale) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3D45E0"/><g transform="translate(50 50) scale(${scale}) translate(-50 -50)">${chip}</g></svg>`;
+const svg = (size, scale) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3140B8"/><g transform="translate(50 50) scale(${scale}) translate(-50 -50)">${chip}</g></svg>`;
 
 fs.mkdirSync('public/icons', { recursive: true });
 for (const [name, size, scale] of [['icon-192', 192, 1], ['icon-512', 512, 1], ['maskable-512', 512, 0.82], ['apple-touch-icon', 180, 0.95]]) {

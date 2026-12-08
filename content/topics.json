@@ -34,6 +34,11 @@
    "id": "genai",
    "name": "Deep learning and GenAI",
    "color": "#8E44AD"
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics",
+   "color": "#A8432E"
   }
  ],
  "topics": [
@@ -1116,6 +1121,141 @@
    "slug": "mlops-and-serving-models",
    "level": 3,
    "keywords": "vllm deployment drift monitoring inference batching gpu graphics card docker"
+  },
+  {
+   "track": "robotics",
+   "sub": "Geometry and motion",
+   "order": 1,
+   "title": "Coordinate frames and transforms",
+   "slug": "coordinate-frames-and-transforms",
+   "level": 1,
+   "keywords": "rotation matrix euler angles quaternion se3 pose homogeneous"
+  },
+  {
+   "track": "robotics",
+   "sub": "Geometry and motion",
+   "order": 2,
+   "title": "Forward and inverse kinematics",
+   "slug": "forward-and-inverse-kinematics",
+   "level": 2,
+   "keywords": "fk ik end effector joint angle denavit hartenberg robot arm"
+  },
+  {
+   "track": "robotics",
+   "sub": "Geometry and motion",
+   "order": 3,
+   "title": "Robot dynamics",
+   "slug": "robot-dynamics",
+   "level": 3,
+   "keywords": "torque force lagrangian newton euler inertia coriolis equations of motion"
+  },
+  {
+   "track": "robotics",
+   "sub": "Hardware and sensing",
+   "order": 4,
+   "title": "Motors, gears and drivers",
+   "slug": "motors-gears-and-drivers",
+   "level": 1,
+   "keywords": "dc bldc stepper servo actuator gearbox harmonic planetary"
+  },
+  {
+   "track": "robotics",
+   "sub": "Hardware and sensing",
+   "order": 5,
+   "title": "Robot sensors",
+   "slug": "robot-sensors",
+   "level": 1,
+   "keywords": "imu encoder lidar ultrasonic depth camera rgbd perception"
+  },
+  {
+   "track": "robotics",
+   "sub": "Hardware and sensing",
+   "order": 6,
+   "title": "Sensor fusion and Kalman filters",
+   "slug": "sensor-fusion-and-kalman-filters",
+   "level": 3,
+   "keywords": "state estimation ekf particle filter noise localisation"
+  },
+  {
+   "track": "robotics",
+   "sub": "Control and navigation",
+   "order": 7,
+   "title": "PID control",
+   "slug": "pid-control",
+   "level": 1,
+   "keywords": "feedback loop proportional integral derivative tuning overshoot"
+  },
+  {
+   "track": "robotics",
+   "sub": "Control and navigation",
+   "order": 8,
+   "title": "Motion planning",
+   "slug": "motion-planning",
+   "level": 2,
+   "keywords": "path finding a star dijkstra rrt prm spline trajectory"
+  },
+  {
+   "track": "robotics",
+   "sub": "Control and navigation",
+   "order": 9,
+   "title": "SLAM",
+   "slug": "slam",
+   "level": 3,
+   "keywords": "simultaneous localisation mapping lidar visual orb loop closure"
+  },
+  {
+   "track": "robotics",
+   "sub": "Control and navigation",
+   "order": 10,
+   "title": "Wheeled robots and odometry",
+   "slug": "wheeled-robots-and-odometry",
+   "level": 2,
+   "keywords": "differential drive ackermann mecanum omnidirectional drift"
+  },
+  {
+   "track": "robotics",
+   "sub": "Software and learning",
+   "order": 11,
+   "title": "ROS 2 architecture",
+   "slug": "ros-2-architecture",
+   "level": 2,
+   "keywords": "robot operating system nodes topics services actions tf2 dds"
+  },
+  {
+   "track": "robotics",
+   "sub": "Software and learning",
+   "order": 12,
+   "title": "Robot vision and point clouds",
+   "slug": "robot-vision-and-point-clouds",
+   "level": 3,
+   "keywords": "object detection visual servoing calibration pcl voxel icp"
+  },
+  {
+   "track": "robotics",
+   "sub": "Software and learning",
+   "order": 13,
+   "title": "Simulation and digital twins",
+   "slug": "simulation-and-digital-twins",
+   "level": 1,
+   "keywords": "gazebo isaac sim mujoco physics engine testing"
+  },
+  {
+   "track": "robotics",
+   "sub": "Software and learning",
+   "order": 14,
+   "title": "Embedded and real-time systems",
+   "slug": "embedded-and-real-time-systems",
+   "level": 2,
+   "keywords": "microcontroller rtos can bus uart spi i2c ethercat raspberry pi arduino"
+  },
+  {
+   "track": "robotics",
+   "sub": "Software and learning",
+   "order": 15,
+   "title": "Robot learning and embodied AI",
+   "slug": "robot-learning-and-embodied-ai",
+   "level": 3,
+   "keywords": "reinforcement sim to real imitation vla manipulation locomotion"
   }
  ]
 }

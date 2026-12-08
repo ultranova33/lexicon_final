@@ -166,6 +166,27 @@ AI agents and MCP|2|tool calling function planning memory model context protocol
 Hallucinations and prompt injection|2|safety jailbreak guardrails wrong made up
 MLOps and serving models|3|vllm deployment drift monitoring inference batching gpu graphics card docker
 """),
+"robotics": ("Robotics", "#A8432E", """
+# Geometry and motion
+Coordinate frames and transforms|1|rotation matrix euler angles quaternion se3 pose homogeneous
+Forward and inverse kinematics|2|fk ik end effector joint angle denavit hartenberg robot arm
+Robot dynamics|3|torque force lagrangian newton euler inertia coriolis equations of motion
+# Hardware and sensing
+Motors, gears and drivers|1|dc bldc stepper servo actuator gearbox harmonic planetary
+Robot sensors|1|imu encoder lidar ultrasonic depth camera rgbd perception
+Sensor fusion and Kalman filters|3|state estimation ekf particle filter noise localisation
+# Control and navigation
+PID control|1|feedback loop proportional integral derivative tuning overshoot
+Motion planning|2|path finding a star dijkstra rrt prm spline trajectory
+SLAM|3|simultaneous localisation mapping lidar visual orb loop closure
+Wheeled robots and odometry|2|differential drive ackermann mecanum omnidirectional drift
+# Software and learning
+ROS 2 architecture|2|robot operating system nodes topics services actions tf2 dds
+Robot vision and point clouds|3|object detection visual servoing calibration pcl voxel icp
+Simulation and digital twins|1|gazebo isaac sim mujoco physics engine testing
+Embedded and real-time systems|2|microcontroller rtos can bus uart spi i2c ethercat raspberry pi arduino
+Robot learning and embodied AI|3|reinforcement sim to real imitation vla manipulation locomotion
+"""),
 }
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 tracks, topics = [], []

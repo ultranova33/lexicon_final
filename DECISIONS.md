@@ -9,7 +9,7 @@ Choices made where the spec left room, or where a simpler option won.
 5. **Weak spots** are quiz questions answered wrong. A right answer later clears them. The revision round takes the oldest mistakes first, then random questions from articles already read.
 6. **Today's card follows one "daily topic" in order**, chosen at signup and changeable from the map or settings.
 7. **The route popup opens by itself only on a jump ahead** (from Explore, Surprise Me or the map).
-8. **All 120 articles are shown** with no checking label (owner, 2026-12-08), although most were not compared with sources. This relaxes amendment 4. "Report an error" is on every article.
+8. **All articles are shown** with no checking label (owner, 2026-12-08), although most were not compared with sources. This relaxes amendment 4. "Report an error" is on every article.
 9. **Article length stays as it is** (owner, 2026-12-08), about 300 words.
 10. **Not in this build:** diagrams (owner), spaced recall at 3 and 10 days, Order it / Run it / Incident blocks, bookmarks, sharing a Daily Byte, level preference.
 11. Secrets are `DATABASE_URL`, the two VAPID keys and `CRON_SECRET`. Sessions are random tokens stored as hashes, so no `SESSION_SECRET` is needed.

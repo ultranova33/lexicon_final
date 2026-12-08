@@ -2,9 +2,9 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 :root{--ui:var(--font-ui),'Segoe UI',system-ui,sans-serif;--display:var(--font-display),var(--font-ui),'Arial Black',sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;--spring:cubic-bezier(.3,1.4,.5,1);
-  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#615D75;--line:#1D1A33;--shadow:#1D1A33;--blue:#3D45E0;--soft:#EEEAFB;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--edge:#DDD7EC;--mark:#FFE29A;color-scheme:light}
+  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#66625A;--line:#1D1A33;--shadow:#1D1A33;--blue:#3140B8;--soft:#F2ECDF;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--edge:#E3DCCD;--mark:#FFE29A;color-scheme:light}
 /* Dark: neutral charcoal with the same cream ink and accents as light */
-:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4B55EB;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--edge:#33333B;--mark:#5C4A1C;color-scheme:dark}
+:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4652D6;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--edge:#33333B;--mark:#5C4A1C;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--ui);background:var(--bg);color:var(--ink)}
@@ -277,9 +277,8 @@ article h1{font-size:27px;line-height:1.15}
 .hook{margin-bottom:18px}
 
 /* A smaller, calmer Surprise Me. */
-.square{width:62px;background:#D5F3E8}
+.square{width:62px;background:var(--surface)}
 .square .die{width:36px;height:38px;filter:drop-shadow(0 0 1px #1D1A3366)}
-:root.dark .square{background:#16352C}
 
 /* Explore topics as compact rows. */
 .topics{grid-template-columns:1fr;gap:6px;margin-top:0}
@@ -294,3 +293,20 @@ article h1{font-size:27px;line-height:1.15}
   .square{width:auto;min-height:64px}
   .dock{border-right:1.5px solid var(--edge)}
 }
+
+/* Grown-up pass: a serif for reading, calmer weights, tighter corners. */
+article p,article li{font-family:var(--font-read),Georgia,serif;font-size:17.5px;line-height:1.65}
+article p.lead{font-size:19.5px;font-weight:500;line-height:1.45}
+article p.small{font-family:var(--ui);font-size:13px}
+
+.small,.week span{font-weight:500}
+.tabs button,.week i,.byte b,.text,.pill,.topic b,summary{font-weight:600}
+.hook,.btn,.title,.sheet h2,.done-card h2,article h2,.quiz p.q,.field,.def span,.seg button,.sub,.me,.streak,.num{font-weight:700}
+article h1,.btn.primary{font-weight:800}
+
+.card,.tabs,.square{border-radius:14px}
+.btn,.search,.nudge,.def,.topic{border-radius:12px}
+.icon,.streak,.pill,.opt,.seg button,.tabs .glider,.field input,.field select,.field textarea,.time,article pre,.note{border-radius:10px}
+.week i,.num,.dot{border-radius:8px}
+.band{border-radius:13px 13px 0 0}
+.sheet{border-radius:20px 20px 0 0}

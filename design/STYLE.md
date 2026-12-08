@@ -43,3 +43,10 @@ Three pages. Home: Daily Byte, week strip, ticket. Explore: search and topics. P
 - Surprise Me is a small soft mint button showing only the die (no text).
 - Explore topics are compact rows.
 - Confetti on every third day of a streak.
+
+## Reading pass (2026-12-08, replaces the above where they differ)
+- Article text in Literata (serif). Headings and controls stay in Bricolage Grotesque.
+- Extra bold only for article headlines and the main button.
+- Warm neutral fills instead of lavender; a slightly deeper blue; neutral dice tile.
+- Corners 8 to 14px.
+- No paper texture.

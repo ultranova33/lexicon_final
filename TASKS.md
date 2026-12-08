@@ -36,12 +36,13 @@
 ## 6. Android APK
 - [ ] Signed APK, assetlinks, download link (needs the live address)
 
-## 7. Content (120 for V1, then batches toward 365)
+## 7. Content (135 now, then batches toward 365)
 Articles ship as a static file, so there is no seed step.
-- [x] All 120 articles written; validator passes (checked: false)
+- [x] 135 articles written, including 15 on robotics; validator passes (checked: false)
+- [ ] Robotics articles are not compared with their sources (owner asked to save tokens); links only checked to respond, Medium, Fusybots and OpenCV refused the automated check
 - [x] Code samples that can run here were run; links checked
 - [ ] Source-by-source checking pass (owner: stop here, do not check the other 113): key facts of 7 networking articles compared with their sources, plus 6 updated from the owner's links; none marked checked, because not every sentence was compared
-- [ ] Running count: 120 written / 0 checked
+- [ ] Running count: 135 written / 0 checked
 
 ## 8. Final polish
 - [ ] Colour moods contrast check; 360px and 1440px pass, empty and error states

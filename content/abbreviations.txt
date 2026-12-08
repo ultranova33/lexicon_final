@@ -179,3 +179,30 @@ FAISS|Facebook AI Similarity Search|A library for searching vectors.
 XOR|Exclusive OR|True when exactly one input is true.
 GELU|Gaussian Error Linear Unit|A smooth activation function.
 VAE|Variational Autoencoder|An autoencoder that can generate new samples.
+SE|Special Euclidean group|The set of all moves that rotate and shift a rigid body.
+ROS|Robot Operating System|Libraries and tools for writing robot software.
+TF2|Transform library, version 2|The ROS tool that tracks coordinate frames over time.
+RTOS|Real Time Operating System|An operating system built to meet deadlines predictably.
+UART|Universal Asynchronous Receiver Transmitter|A simple two wire link between two devices.
+I2C|Inter Integrated Circuit|A two wire bus for connecting several chips.
+SPI|Serial Peripheral Interface|A fast short distance link between chips.
+CAN|Controller Area Network|A noise resistant bus used in vehicles and robots.
+HDMI|High Definition Multimedia Interface|The common cable for screens.
+RRT|Rapidly exploring Random Tree|A planner that grows a tree towards random points.
+PRM|Probabilistic Roadmap|A planner that links random poses into a network of routes.
+DC|Direct Current|Electricity that flows one way.
+BLDC|Brushless Direct Current|A motor switched by electronics instead of brushes.
+PWM|Pulse Width Modulation|Rapid switching that sets average power.
+PID|Proportional Integral Derivative|A feedback controller with three terms.
+VLA|Vision Language Action|A model that turns images and instructions into robot actions.
+IMU|Inertial Measurement Unit|A sensor for acceleration and turning rate.
+RGB|Red Green Blue|The three colour channels of an image.
+PCL|Point Cloud Library|An open library for working with 3D points.
+ICP|Iterative Closest Point|A method for lining up two sets of 3D points.
+DDS|Data Distribution Service|A messaging standard for programs to share data.
+EKF|Extended Kalman Filter|A Kalman filter for curved relationships.
+URDF|Unified Robot Description Format|A file describing a robot's links and joints.
+SLAM|Simultaneous Localization and Mapping|Building a map while tracking your place in it.
+ORB|Oriented FAST and Rotated BRIEF|A quick way to detect and describe image features.
+AR|Augmented Reality|Digital objects drawn over the real view.
+GPS|Global Positioning System|Satellite based position finding.

@@ -52,6 +52,9 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 41. **Confetti** on every third day of a streak only.
 42. **No "AI-written" label** on articles (owner's decision, replaces the label in amendment 4). "Report an error" stays.
 
+43. **Reading design:** Literata for article text, calmer weights, warm neutrals, tighter corners. No paper texture. Surprise Me shows only the die.
+44. **Robotics topic:** 15 articles added, 135 in total.
+
 ## Original spec
 
 
