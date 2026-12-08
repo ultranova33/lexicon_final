@@ -1,0 +1,155 @@
+{
+  "checked_on": "2026-12-08",
+  "sources": [
+    {
+      "name": "Netflix TechBlog",
+      "url": "https://netflixtechblog.com/",
+      "status": "blocked"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://blog.cloudflare.com/",
+      "status": "ok"
+    },
+    {
+      "name": "Engineering at Meta",
+      "url": "https://engineering.fb.com/",
+      "status": "ok"
+    },
+    {
+      "name": "Uber Engineering",
+      "url": "https://www.uber.com/en-IN/blog/engineering/",
+      "status": "blocked"
+    },
+    {
+      "name": "LinkedIn Engineering",
+      "url": "https://www.linkedin.com/blog/engineering",
+      "status": "ok"
+    },
+    {
+      "name": "Dropbox Tech",
+      "url": "https://dropbox.tech/",
+      "status": "ok"
+    },
+    {
+      "name": "Spotify Engineering",
+      "url": "https://engineering.atspotify.com/",
+      "status": "ok"
+    },
+    {
+      "name": "Slack Engineering",
+      "url": "https://slack.engineering/",
+      "status": "ok"
+    },
+    {
+      "name": "Airbnb Tech",
+      "url": "https://airbnb.tech/",
+      "status": "ok"
+    },
+    {
+      "name": "GitHub Engineering",
+      "url": "https://github.blog/engineering/",
+      "status": "ok"
+    },
+    {
+      "name": "Stripe Engineering",
+      "url": "https://stripe.dev/blog/topic/engineering",
+      "status": "ok"
+    },
+    {
+      "name": "Discord Engineering",
+      "url": "https://discord.com/category/engineering",
+      "status": "ok"
+    },
+    {
+      "name": "Figma Engineering",
+      "url": "https://www.figma.com/blog/category/engineering/",
+      "status": "not-found"
+    },
+    {
+      "name": "Anthropic Engineering",
+      "url": "https://www.anthropic.com/engineering",
+      "status": "ok"
+    },
+    {
+      "name": "Datadog Engineering",
+      "url": "https://www.datadoghq.com/engineering/",
+      "status": "not-found"
+    },
+    {
+      "name": "Pinterest Engineering",
+      "url": "https://medium.com/pinterest-engineering",
+      "status": "blocked"
+    },
+    {
+      "name": "Shopify Engineering",
+      "url": "https://shopify.engineering/",
+      "status": "ok"
+    },
+    {
+      "name": "AWS Architecture",
+      "url": "https://aws.amazon.com/blogs/architecture/",
+      "status": "ok"
+    },
+    {
+      "name": "Tailscale",
+      "url": "https://tailscale.com/blog",
+      "status": "ok"
+    },
+    {
+      "name": "Fly.io",
+      "url": "https://fly.io/blog/",
+      "status": "ok"
+    },
+    {
+      "name": "Zerodha Tech",
+      "url": "https://zerodha.tech/",
+      "status": "ok"
+    },
+    {
+      "name": "Razorpay Engineering",
+      "url": "https://engineering.razorpay.com/all?topic=engineering",
+      "status": "blocked"
+    },
+    {
+      "name": "Swiggy Bytes",
+      "url": "https://medium.com/swiggy-bytes",
+      "status": "blocked"
+    },
+    {
+      "name": "PhonePe Tech",
+      "url": "https://tech.phonepe.com/",
+      "status": "ok"
+    },
+    {
+      "name": "CRED Engineering",
+      "url": "https://engineering.cred.club/",
+      "status": "blocked"
+    },
+    {
+      "name": "Flipkart Tech",
+      "url": "https://blog.flipkart.tech/",
+      "status": "blocked"
+    },
+    {
+      "name": "Zomato Engineering",
+      "url": "https://engineering.zomato.com/",
+      "status": "redirects"
+    },
+    {
+      "name": "Groww Engineering",
+      "url": "https://tech.groww.in/",
+      "status": "blocked"
+    },
+    {
+      "name": "Dream11 Engineering",
+      "url": "https://tech.dream11.in/",
+      "status": "ok"
+    },
+    {
+      "name": "Postman Engineering",
+      "url": "https://blog.postman.com/engineering/",
+      "status": "ok"
+    }
+  ]
+}

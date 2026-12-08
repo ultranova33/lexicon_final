@@ -1,0 +1,37 @@
+# Style: Lexicon, soft brutalism
+
+Prototype: `design/preview.html` (clickable; served by the `design-preview` config). Fray inspired the chunky feel only. Lexicon has its own look: one palette, no moods, no background pattern.
+
+## Colour
+| Token | Light | Dark |
+|---|---|---|
+| bg | #FBF5E9 | #111113 |
+| surface | #FFFFFF | #1B1B1F |
+| ink | #1D1A33 | #F4EFE3 |
+| outline | #1D1A33 | #44444C |
+| blue (primary action) | #3D45E0 | #4B55EB |
+| sun (streak, mascot) | #FFC53D | #FFC53D |
+| wrong | #C9291D | same |
+| right | #157347 | same |
+
+Topic colours appear only on dots, bars and topic tiles.
+
+## Type
+Alaca (wordmark, headings, digits; owner confirms permission). Bricolage Grotesque (everything else).
+
+## Buttons
+- One filled blue button per screen, in the thumb zone or on the ticket.
+- Bottom bar: Home, Explore, Progress with a sliding highlight; Surprise Me is a larger mint square button at its right: a flat white three-face die and its name. In articles, key terms are blue and key points have a sun highlighter. The reader finish button reads "Got it!".
+- The reader button changes with progress.
+- Tertiary: underlined text.
+- Rounded-square 44px icon buttons for close, route and profile.
+- Quiz options lettered A, B, C. Wrong turns red with a cross, right turns green with a tick.
+
+## Mascot
+Chip: a green memory chip with gold pins, a dark screen face, closed happy eyes and an open smile.
+
+## Layout
+Three pages. Home: Daily Byte, week strip, ticket. Explore: search and topics. Progress: flow map and calendar. Profile is a sheet. Each article opens with its "Start from here?" route popup. Finishing wipes to blue with Chip and confetti.
+
+## Quality floor
+44px targets, 4.5:1 text contrast, visible focus, reduced motion, 360px and 1440px.

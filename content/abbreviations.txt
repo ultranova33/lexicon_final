@@ -1,0 +1,181 @@
+ACID|Atomicity, Consistency, Isolation, Durability|The four promises a database transaction keeps.
+ACK|Acknowledgement|A message saying data arrived.
+AI|Artificial Intelligence|Software that does tasks that normally need human judgement.
+API|Application Programming Interface|The agreed way one program asks another to do something.
+ARP|Address Resolution Protocol|Finds the hardware address that belongs to an IP address on a local network.
+AUC|Area Under the Curve|A single score for how well a classifier ranks positives above negatives.
+AWS|Amazon Web Services|Amazon's cloud platform.
+B2B|Business to Business|A company selling to other companies.
+B2C|Business to Consumer|A company selling to individual buyers.
+BCNF|Boyce-Codd Normal Form|A stricter version of third normal form.
+BGP|Border Gateway Protocol|How large networks tell each other which routes exist.
+BPE|Byte-Pair Encoding|A way to split text into subword tokens by merging common pairs.
+C2C|Consumer to Consumer|People selling to other people through a platform.
+CAP|Consistency, Availability, Partition tolerance|The trade-off a distributed data store faces during a network split.
+CD|Continuous Delivery or Deployment|Shipping tested changes automatically.
+CDN|Content Delivery Network|Servers spread out to serve copies close to users.
+CI|Continuous Integration|Building and testing every change automatically.
+CIDR|Classless Inter-Domain Routing|Writing address ranges like 10.0.0.0/24.
+CNN|Convolutional Neural Network|A network that scans images with small filters.
+CPU|Central Processing Unit|The chip that runs your program's instructions.
+CTE|Common Table Expression|A named temporary result inside one SQL query.
+D2C|Direct to Consumer|A brand selling straight to buyers without middlemen.
+DB|Database|An organised store of data.
+DBMS|Database Management System|Software that stores, queries and protects data.
+DCL|Data Control Language|SQL for permissions, such as GRANT.
+DDL|Data Definition Language|SQL that defines structure, such as CREATE.
+DHCP|Dynamic Host Configuration Protocol|Hands your device an IP address when it joins a network.
+DML|Data Manipulation Language|SQL that changes data, such as INSERT.
+DNS|Domain Name System|Turns names like example.com into IP addresses.
+DPDP|Digital Personal Data Protection|India's data protection law, the DPDP Act, 2023.
+DPO|Direct Preference Optimisation|Tuning a model from pairs of preferred and rejected answers.
+ER|Entity Relationship|A diagram of things in your data and how they connect.
+ETA|Estimated Time of Arrival|When something is expected to arrive.
+FCFS|First Come, First Served|Serve in the order of arrival.
+FIFO|First In, First Out|The oldest item leaves first.
+FN|False Negative|A real case that was missed.
+FP|False Positive|An alarm that was wrong.
+FTP|File Transfer Protocol|An old protocol for moving files.
+GAN|Generative Adversarial Network|Two networks where one creates and one judges.
+GDPR|General Data Protection Regulation|The European Union's data protection law.
+GPT|Generative Pre-trained Transformer|A family of models that predict the next token.
+GPU|Graphics Processing Unit|A chip that does many calculations in parallel.
+GRU|Gated Recurrent Unit|A lighter kind of recurrent network.
+HLD|High Level Design|Designing the big boxes of a system and how they talk.
+HTTP|HyperText Transfer Protocol|The request and response language of the web.
+HTTPS|HyperText Transfer Protocol Secure|HTTP carried over an encrypted TLS connection.
+ID|Identifier|A value that names one thing uniquely.
+IP|Internet Protocol|Addresses machines and moves packets between networks.
+IPv4|Internet Protocol version 4|32-bit addresses, such as 192.0.2.1.
+IPv6|Internet Protocol version 6|128-bit addresses, made because IPv4 ran short.
+IRCTC|Indian Railway Catering and Tourism Corporation|Runs online train ticket booking in India.
+JSON|JavaScript Object Notation|A simple text format for structured data.
+JWT|JSON Web Token|A signed token that carries claims about a user.
+KV|Key Value|Data stored as a key and its value.
+L1|Lasso penalty, or Layer 1|In machine learning, a penalty that can zero out weights.
+L2|Ridge penalty, or Layer 2|In machine learning, a penalty that shrinks weights.
+L4|Layer 4, transport|Load balancing by IP address and port.
+L7|Layer 7, application|Load balancing by the content of a request.
+LLD|Low Level Design|Designing classes, interfaces and how objects interact.
+LLM|Large Language Model|A model trained on lots of text that predicts and writes language.
+LRU|Least Recently Used|Throw out what has not been used for the longest time.
+LSTM|Long Short-Term Memory|A recurrent network that can remember for longer.
+MAC|Media Access Control|The hardware address of a network interface.
+MCP|Model Context Protocol|A standard way to connect AI applications to tools and data.
+ML|Machine Learning|Programs that learn patterns from data.
+MLOps|Machine Learning Operations|Running models reliably in production.
+MLP|Multilayer Perceptron|A basic neural network of stacked layers.
+MMU|Memory Management Unit|Hardware that translates virtual addresses.
+MoE|Mixture of Experts|A model that sends each input to a few specialised parts.
+MVCC|Multi-Version Concurrency Control|Keeping old row versions so readers and writers do not block each other.
+NAT|Network Address Translation|Lets many devices share one public address.
+OMS|Order Management System|Tracks an order from placement to delivery.
+OOM|Out Of Memory|There is no memory left to give.
+OOP|Object Oriented Programming|Organising code as objects with data and behaviour.
+OS|Operating System|The software that manages the machine.
+OSI|Open Systems Interconnection|A seven layer model of networking.
+OSPF|Open Shortest Path First|A routing protocol used inside an organisation.
+OTP|One Time Password|A code that works once.
+PCA|Principal Component Analysis|Squeezes many features into fewer that keep most variation.
+PCB|Process Control Block|The record the system keeps about each process.
+PCI|Payment Card Industry|The card industry, whose security standard is PCI DSS.
+DSS|Data Security Standard|The DSS in PCI DSS: rules for anyone handling card data.
+PEFT|Parameter-Efficient Fine-Tuning|Adapting a model by training only a small part.
+QKV|Query, Key, Value|The three vectors attention uses to decide what to focus on.
+QPS|Queries Per Second|How many requests arrive each second.
+RAG|Retrieval-Augmented Generation|Fetching relevant documents and giving them to a model before it answers.
+RAM|Random Access Memory|Fast working memory that empties on power off.
+REST|Representational State Transfer|A common style for web APIs built on HTTP.
+RLHF|Reinforcement Learning from Human Feedback|Tuning a model using people's preferences.
+RNN|Recurrent Neural Network|A network that reads sequences one step at a time.
+ROC|Receiver Operating Characteristic|A curve of true positive rate against false positive rate.
+SEM|Search Engine Marketing|Paying to appear in search results.
+SEO|Search Engine Optimisation|Improving a page so it ranks in search without paying.
+SFT|Supervised Fine-Tuning|Training a model further on example answers.
+SJF|Shortest Job First|Run the quickest task next.
+SKU|Stock Keeping Unit|The code for one specific sellable item.
+SMS|Short Message Service|Ordinary phone text messages.
+SMTP|Simple Mail Transfer Protocol|Sends email between servers.
+SOLID|Five object oriented design principles|Single responsibility, Open closed, Liskov substitution, Interface segregation, Dependency inversion.
+SQL|Structured Query Language|The language for asking questions of relational databases.
+SSH|Secure Shell|Encrypted remote login to another machine.
+SSL|Secure Sockets Layer|The older predecessor of TLS.
+SSTF|Shortest Seek Time First|Serve the disk request closest to the head.
+SVM|Support Vector Machine|A classifier that finds the widest boundary between classes.
+SYN|Synchronise|The message that starts a TCP connection.
+TCL|Transaction Control Language|SQL such as COMMIT and ROLLBACK.
+TCP|Transmission Control Protocol|Reliable, ordered delivery over a network.
+TLB|Translation Lookaside Buffer|A small CPU cache of address translations.
+TLD|Top Level Domain|The last part of a name, such as .com or .in.
+TLS|Transport Layer Security|Encrypts traffic and proves who the server is.
+TN|True Negative|Correctly raising no alarm.
+TP|True Positive|An alarm that was right.
+TTL|Time To Live|How long something is kept before it expires.
+UDP|User Datagram Protocol|Fast delivery with no guarantee.
+UML|Unified Modeling Language|A standard set of software design diagrams.
+UPI|Unified Payments Interface|India's instant bank to bank payment system.
+URL|Uniform Resource Locator|The address of something on the web.
+UUID|Universally Unique Identifier|A long random ID that is practically never repeated.
+VM|Virtual Machine|A computer simulated inside another computer.
+VPN|Virtual Private Network|An encrypted tunnel over another network.
+BART|Bidirectional and Auto-Regressive Transformers|A model that reads and writes text, often used for summaries.
+DBSCAN|Density-Based Spatial Clustering of Applications with Noise|Clusters points that are packed closely and marks the rest as noise.
+F1|F1 score|The harmonic mean of precision and recall.
+GB|Gigabyte|About a billion bytes.
+MB|Megabyte|About a million bytes.
+NN|Nearest Neighbours|As in k-NN: judge a point by the k closest ones.
+SNE|Stochastic Neighbour Embedding|As in t-SNE: draws high dimensional data in two dimensions.
+UMAP|Uniform Manifold Approximation and Projection|A fast way to draw high dimensional data in two dimensions.
+ATM|Automated Teller Machine|The cash machine at a bank.
+PC|Personal Computer|An ordinary desktop or laptop computer.
+XML|Extensible Markup Language|A tag based text format for structured data.
+KB|Kilobyte|About a thousand bytes.
+TB|Terabyte|About a thousand gigabytes.
+UTC|Coordinated Universal Time|The world's reference clock, with no time zone offset.
+HLS|HTTP Live Streaming|Streams video as small files over ordinary web requests.
+DASH|Dynamic Adaptive Streaming over HTTP|A standard for video that changes quality with the network.
+NGINX|NGINX, pronounced engine x|A popular web server and reverse proxy. A product name.
+US|United States|The United States of America.
+QUIC|QUIC, a transport protocol name|A newer transport built on UDP, used by HTTP/3.
+PAT|Port Address Translation|NAT that tells connections apart by port number.
+STUN|Session Traversal Utilities for NAT|Helps a device learn its public address.
+TURN|Traversal Using Relays around NAT|Relays traffic when two devices cannot connect directly.
+RPKI|Resource Public Key Infrastructure|Checks that a network is allowed to announce an address range.
+IMAP|Internet Message Access Protocol|Reads mail that stays on the server.
+POP|Post Office Protocol|Downloads mail from a server.
+SPF|Sender Policy Framework|Lists which servers may send mail for a domain.
+DKIM|DomainKeys Identified Mail|Signs email so receivers can verify it.
+DMARC|Domain-based Message Authentication, Reporting and Conformance|Tells receivers what to do with mail that fails checks.
+SFTP|SSH File Transfer Protocol|Moves files securely over SSH.
+FTPS|FTP Secure|FTP protected with TLS.
+CUBIC|CUBIC, an algorithm name|A common TCP congestion control method.
+BBR|Bottleneck Bandwidth and Round-trip propagation time|A congestion control method that estimates capacity.
+FIN|Finish|The TCP flag that closes one direction of a connection.
+RST|Reset|The TCP flag that ends a connection abruptly.
+IO|Input/Output|Reading and writing data.
+DQL|Data Query Language|The name some courses give to SELECT.
+PACELC|Partition: Availability or Consistency; Else: Latency or Consistency|Extends CAP to cover normal operation.
+DMA|Direct Memory Access|Moves data between a device and memory without the CPU copying it.
+SRTF|Shortest Remaining Time First|The preemptive form of shortest job first.
+JVM|Java Virtual Machine|The program that runs Java bytecode.
+SCAN|SCAN, the elevator algorithm|Sweep the disk head one way, then the other.
+LOOK|LOOK, a SCAN variant|Turns around at the last request.
+SSD|Solid State Drive|Storage with no moving parts.
+NTFS|New Technology File System|The usual Windows file system.
+STAT|Status|The column in ps showing a process state.
+GCC|GNU Compiler Collection|A widely used set of compilers.
+QR|Quick Response|A square barcode a camera can read.
+VPA|Virtual Payment Address|A UPI ID such as name@bank.
+PIN|Personal Identification Number|A short secret number that approves an action.
+NPCI|National Payments Corporation of India|Runs UPI and other payment systems in India.
+CVV|Card Verification Value|The short security code on a card.
+EU|European Union|A political and economic union of European countries.
+CSE|Computer Science and Engineering|The degree branch.
+CSV|Comma Separated Values|A plain text table format.
+SMOTE|Synthetic Minority Over-sampling Technique|Creates new examples of a rare class.
+RBF|Radial Basis Function|A popular SVM kernel based on distance.
+HNSW|Hierarchical Navigable Small World|A graph index for fast nearest neighbour search.
+FAISS|Facebook AI Similarity Search|A library for searching vectors.
+XOR|Exclusive OR|True when exactly one input is true.
+GELU|Gaussian Error Linear Unit|A smooth activation function.
+VAE|Variational Autoencoder|An autoencoder that can generate new samples.
