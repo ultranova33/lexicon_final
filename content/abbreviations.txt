@@ -224,3 +224,11 @@ GC|Garbage Collection|Automatic freeing of memory a program can no longer reach.
 IPC|Inter-Process Communication|Ways for separate programs to exchange data.
 USB|Universal Serial Bus|The common plug and cable standard for devices.
 KVM|Kernel-based Virtual Machine|The virtualisation built into Linux.
+PDF|Portable Document Format|A fixed layout document file.
+CGST|Central Goods and Services Tax|The central government's share on a sale within a state.
+SGST|State Goods and Services Tax|The state's share on a sale within that state.
+IGST|Integrated Goods and Services Tax|The tax on a sale between states.
+HSN|Harmonised System of Nomenclature|Codes that classify goods.
+IRN|Invoice Reference Number|The unique ID of a registered e-invoice.
+SIM|Subscriber Identity Module|The chip that ties a phone to a number.
+AML|Anti Money Laundering|Measures to stop criminal money being disguised.
