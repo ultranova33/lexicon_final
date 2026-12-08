@@ -232,3 +232,6 @@ HSN|Harmonised System of Nomenclature|Codes that classify goods.
 IRN|Invoice Reference Number|The unique ID of a registered e-invoice.
 SIM|Subscriber Identity Module|The chip that ties a phone to a number.
 AML|Anti Money Laundering|Measures to stop criminal money being disguised.
+MAE|Mean Absolute Error|The average size of the misses.
+MSE|Mean Squared Error|The average of the squared misses.
+ARIMA|AutoRegressive Integrated Moving Average|A classic family of forecasting models.
