@@ -277,9 +277,9 @@ article h1{font-size:27px;line-height:1.15}
 .hook{margin-bottom:18px}
 
 /* A smaller, calmer Surprise Me. */
-.square{width:68px;font-size:10.5px;background:#D5F3E8;color:#12332A}
-.square .die{width:28px;height:29px;filter:drop-shadow(0 0 1px #1D1A3366)}
-:root.dark .square{background:#16352C;color:#CFF3E6}
+.square{width:62px;background:#D5F3E8}
+.square .die{width:36px;height:38px;filter:drop-shadow(0 0 1px #1D1A3366)}
+:root.dark .square{background:#16352C}
 
 /* Explore topics as compact rows. */
 .topics{grid-template-columns:1fr;gap:6px;margin-top:0}
@@ -291,6 +291,6 @@ article h1{font-size:27px;line-height:1.15}
 .topic svg.i{width:18px;height:18px;color:var(--muted)}
 
 @media(min-width:900px){
-  .square{width:auto;min-height:64px;font-size:12px}
+  .square{width:auto;min-height:64px}
   .dock{border-right:1.5px solid var(--edge)}
 }

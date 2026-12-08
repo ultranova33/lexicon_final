@@ -90,8 +90,8 @@ export function Shell({ page, nav, onSurprise, children }: { page: 'home' | 'exp
             </button>
           ))}
         </div>
-        <button className={`square${rolling ? ' roll' : ''}`} aria-label="Surprise Me" onClick={roll}>
-          <Die /><span>Surprise<br />Me</span>
+        <button className={`square${rolling ? ' roll' : ''}`} aria-label="Surprise Me" title="Surprise Me" onClick={roll}>
+          <Die />
         </button>
       </nav>
     </section>
