@@ -9,7 +9,7 @@
  "category": "How it works",
  "minutes": 3,
  "hook": "You type a name. Computers only understand numbers. Who translates?",
- "byte": "Your browser may ask three different kinds of server for directions before one pixel loads.",
+ "byte": "Finding one website can take three kinds of server before a single pixel loads.",
  "teaser": "Next stop: HTTP, the language you speak once you have found the server.",
  "explain": "how a domain name turns into an IP address",
  "sources": [
@@ -66,7 +66,8 @@
    }
   }
  ],
- "checked": false
+ "checked": false,
+ "sourced": true
 }
 ---
 

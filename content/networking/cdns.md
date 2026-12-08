@@ -22,7 +22,7 @@
    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
   }
  ],
- "sourced": false,
+ "sourced": true,
  "glossary": [
   {
    "term": "Origin",
@@ -106,4 +106,4 @@ Open developer tools on a large site, click an image and read the response heade
 
 ## The dangerous mistake
 
-==Never let private pages be cached as public.== If a profile page is stored at the edge and shared, one user may see another's data. Mark personalised responses `private` or `no-store`. When in doubt, cache images, scripts and styles first, which gives most of the benefit with little risk, and add page caching only when you understand exactly what varies between users.
+==Never let private pages be cached as public.== If a profile page is stored at the edge and shared, one user may see another's data. Mark personalised responses `private`, and use `no-store` for anything that must never be saved. When in doubt, cache images, scripts and styles first, which gives most of the benefit with little risk, and add page caching only when you understand exactly what varies between users.

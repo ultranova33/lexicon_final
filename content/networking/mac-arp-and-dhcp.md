@@ -22,7 +22,7 @@
    "url": "https://datatracker.ietf.org/doc/html/rfc826"
   }
  ],
- "sourced": false,
+ "sourced": true,
  "glossary": [
   {
    "term": "Lease",

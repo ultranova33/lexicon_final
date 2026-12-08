@@ -35,10 +35,10 @@
 - [ ] Signed APK, assetlinks, download link (needs the live address)
 
 ## 7. Content (120 for V1, then batches toward 365)
+Articles ship as a static file, so there is no seed step.
 - [x] All 120 articles written; validator passes (checked: false)
 - [x] Code samples that can run here were run; links checked
-- [ ] Source-by-source checking pass: 6 of 120 updated against the owner's first links (2026-12-08); none marked checked yet
-- [ ] Seed script
+- [ ] Source-by-source checking pass: key facts of 7 networking articles compared with their sources, plus 6 updated from the owner's links; none marked checked, because not every sentence was compared
 - [ ] Running count: 120 written / 0 checked
 
 ## 8. Final polish

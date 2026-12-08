@@ -22,7 +22,7 @@
    "url": "https://en.wikipedia.org/wiki/Virtual_private_network"
   }
  ],
- "sourced": false,
+ "sourced": true,
  "glossary": [
   {
    "term": "Rule",
