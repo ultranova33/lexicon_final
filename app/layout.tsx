@@ -8,7 +8,7 @@ const display = localFont({ src: '../public/fonts/alaca.otf', variable: '--font-
 
 export const metadata: Metadata = {
   title: 'Lexicon',
-  description: 'One short tech read a day for CS students.',
+  description: 'One short tech read a day, for students and working professionals.',
   appleWebApp: { capable: true, title: 'Lexicon', statusBarStyle: 'default' },
   icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
 };

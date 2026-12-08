@@ -1,5 +1,8 @@
 import { addDays, weekStart } from './day';
 
+/** Confetti is saved for every third day of a streak. */
+export const CELEBRATE_EVERY = 3;
+
 export type Streak = { streak: number; best: number; frozen: Set<string>; freezeUsedOn: string | null };
 
 /**
@@ -25,4 +28,12 @@ export function evaluateStreak(readDays: Iterable<string>, today: string): Strea
     }
   }
   return { streak: run, best, frozen, freezeUsedOn: usedWeeks.get(weekStart(today)) ?? null };
+}
+
+/** The streak to celebrate if finishing an article now earns confetti, otherwise 0. */
+export function celebration(readDays: Iterable<string>, today: string): number {
+  const days = new Set(readDays);
+  if (days.has(today)) return 0; // only the first read of the day moves the streak
+  const { streak } = evaluateStreak(days.add(today), today);
+  return streak % CELEBRATE_EVERY === 0 ? streak : 0;
 }

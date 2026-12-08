@@ -48,7 +48,7 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
 
   return (
     <Sheet label="Your settings" onClose={onClose}>
-      <h2>Your stuff</h2>
+      <h2>Settings</h2>
       <p className="small">Signed in as {state.user.username}</p>
 
       <div className="row line" style={{ marginTop: 10 }}>

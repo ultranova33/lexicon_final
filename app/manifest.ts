@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Lexicon',
     short_name: 'Lexicon',
-    description: 'One short tech read a day for CS students.',
+    description: 'One short tech read a day, for students and working professionals.',
     id: '/',
     start_url: '/',
     display: 'standalone',

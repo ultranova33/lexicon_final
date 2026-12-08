@@ -3,13 +3,14 @@
 ## 0. Planning
 - [x] PRD.md, CLAUDE.md, TASKS.md, sources list
 - [x] 120 articles planned across 7 topics (content/topics.json)
-- [ ] Style approved (`design/STYLE.md`, `design/preview.html`)
+- [x] Style approved, then the quieter pass (2026-12-08): flat borders, Settings, topic rows, confetti every third day
 - [ ] Database password in `.env.local` without the square brackets
 
 ## 1. Skeleton
 - [x] Next.js project, tokens, fonts, light/dark
 - [x] Schema with row level security
-- [ ] First push (blocked by a safety check on 2026-12-08; owner to run `git push -u origin main`)
+- [x] First push (owner)
+- [ ] Push the latest commits (owner runs `git push`)
 - [ ] Deploy to Vercel (owner connects it)
 
 ## 2. Accounts

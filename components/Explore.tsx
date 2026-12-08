@@ -44,14 +44,19 @@ export default function Explore({ content, state, nav }: Props) {
     ));
   } else {
     results = (
-      <div className="topics" style={{ marginTop: 0 }}>
+      <div className="topics">
         {content.tracks.map((track) => {
           const all = content.topics.filter((t) => t.track === track.id);
           const done = all.filter((t) => p.read.has(t.slug)).length;
           return (
             <button key={track.id} className="card topic" style={{ '--c': track.color } as React.CSSProperties} onClick={() => choose(track.id)}>
-              <em /><b>{track.name}</b><span className="small">{done} of {all.length} read</span>
-              <div className="mini"><i style={{ width: `${(done / all.length) * 100}%` }} /></div>
+              <em />
+              <span className="what">
+                <b>{track.name}</b>
+                <span className="mini"><i style={{ width: `${(done / all.length) * 100}%` }} /></span>
+              </span>
+              <span className="small">{done} of {all.length}</span>
+              {I.right}
             </button>
           );
         })}

@@ -50,7 +50,7 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
         </div>
       ) : (
         <div className="card ticket">
-          <div className="band"><TicketArt /><Chip /></div>
+          <div className="band"><TicketArt /></div>
           <div className="pad">
             <p className="meta" style={{ '--c': track.color } as React.CSSProperties}><i className="dotc" />{track.name} · {article.minutes} min</p>
             <h2 className="hook">{article.hook}</h2>

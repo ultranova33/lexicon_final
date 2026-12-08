@@ -47,6 +47,11 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 37. **Daily use fixes:** today's card follows the daily topic in order; the route popup opens by itself only on a jump ahead; "Keep reading" moves one screen; Home shows a "done for today" state; Explore has three "Try asking" prompts; the calendar has a key; key terms are berry coloured so they do not look like links.
 38. **Offline reading and weak spots** are in V1. Diagrams are not.
 
+39. **Audience:** students and also working professionals improving their knowledge.
+40. **Quieter design:** heavy outline and shadow only on the main action; the display font only on the logo and finish screen; Chip off today's card; smaller Surprise Me; Explore topics as rows; "Settings" instead of "Your stuff".
+41. **Confetti** on every third day of a streak only.
+42. **No "AI-written" label** on articles (owner's decision, replaces the label in amendment 4). "Report an error" stays.
+
 ## Original spec
 
 

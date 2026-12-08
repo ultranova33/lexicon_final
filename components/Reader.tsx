@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { makeInline, renderBody } from '@/lib/markdown';
 import { skippedStops, todaysPick } from '@/lib/picks';
 import { minimumSeconds } from '@/lib/rules';
+import { celebration } from '@/lib/streak';
 import type { Article, Topic } from '@/lib/types';
 import { Chip, I } from './art';
 import Question from './Question';
@@ -21,7 +22,7 @@ export default function Reader({ content, state, store, nav, topic, article }: P
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
   const [scroll, setScroll] = useState({ pct: 4, reached: false });
   const [seconds, setSeconds] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [finished, setFinished] = useState<{ party: number } | null>(null);
   const page = useRef<HTMLElement>(null);
 
   const { lead, before, after } = useMemo(() => {
@@ -58,8 +59,9 @@ export default function Reader({ content, state, store, nav, topic, article }: P
     const el = page.current!;
     if (ready) {
       const wrong = [0, 1].filter((i) => !answers[i]);
+      const party = celebration(p.perDay.keys(), p.today); // worked out before this read is added
       store.record({ id: newId(), type: 'read', slug: topic.slug, at: Date.now(), seconds, wrong, right: [0, 1].filter((i) => answers[i]) });
-      setFinished(true);
+      setFinished({ party });
     } else if (label === 'Keep reading') {
       el.scrollBy({ top: el.clientHeight * 0.85, behavior: 'smooth' });
     } else if (left) {
@@ -102,7 +104,6 @@ export default function Reader({ content, state, store, nav, topic, article }: P
             <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
           ))}
         </details>
-        <p className="small" style={{ marginTop: 10 }}>{article.checked ? 'AI-written, source-checked.' : 'AI-written, not yet checked.'}</p>
         <button className="link small" onClick={() => setSheet({ type: 'report' })}>Report an error</button>
         <p className="note" style={{ marginTop: 14 }}>{article.teaser}</p>
       </article>
@@ -124,7 +125,7 @@ export default function Reader({ content, state, store, nav, topic, article }: P
         </Sheet>
       )}
       {sheet?.type === 'report' && <Report slug={topic.slug} onClose={() => setSheet(null)} />}
-      {finished && <Finished content={content} state={state} nav={nav} article={article} />}
+      {finished && <Finished content={content} state={state} nav={nav} article={article} party={finished.party} />}
     </section>
   );
 }
@@ -192,7 +193,7 @@ function Report({ slug, onClose }: { slug: string; onClose: () => void }) {
 
 const CONFETTI = ['#FFC53D', '#2BD49A', '#FBF5E9', '#FF8A8A'];
 
-function Finished({ content, state, nav, article }: Pick<Props, 'content' | 'state' | 'nav'> & { article: Article }) {
+function Finished({ content, state, nav, article, party }: Pick<Props, 'content' | 'state' | 'nav'> & { article: Article; party: number }) {
   const read = new Set(state.reads.map((r) => r.slug)).add(article.slug);
   const next = todaysPick(content.topics, content.tracks, state.user.track, read);
   return (
@@ -201,10 +202,11 @@ function Finished({ content, state, nav, article }: Pick<Props, 'content' | 'sta
         <Chip />
         <p style={{ marginTop: 10, fontWeight: 700 }}>You can now explain</p>
         <h2>{article.explain}</h2>
+        {party > 0 && <p className="party">{party} day streak!</p>}
       </div>
       <button className="btn" autoFocus onClick={() => nav.go('home', 'article', true)}>Done for today</button>
       <button className="text" onClick={() => nav.go(`read/${next.slug}`, 'article', true)}>Read one more</button>
-      {Array.from({ length: 28 }, (_, i) => (
+      {party > 0 && Array.from({ length: 28 }, (_, i) => (
         <i key={i} className="bit" style={{ left: `${(i * 37) % 100}%`, background: CONFETTI[i % 4], animationDelay: `${(i % 7) / 10}s` }} />
       ))}
     </div>

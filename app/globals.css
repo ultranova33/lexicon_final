@@ -2,9 +2,9 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 :root{--ui:var(--font-ui),'Segoe UI',system-ui,sans-serif;--display:var(--font-display),var(--font-ui),'Arial Black',sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace;--spring:cubic-bezier(.3,1.4,.5,1);
-  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#615D75;--line:#1D1A33;--shadow:#1D1A33;--blue:#3D45E0;--soft:#EEEAFB;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--mark:#FFE29A;color-scheme:light}
+  --bg:#FBF5E9;--surface:#FFF;--ink:#1D1A33;--muted:#615D75;--line:#1D1A33;--shadow:#1D1A33;--blue:#3D45E0;--soft:#EEEAFB;--sun:#FFC53D;--red:#C9291D;--green:#157347;--h1:#FFE29A;--h2:#FFC53D;--h3:#E08600;--ice:#BFE6FF;--key:#A8285F;--edge:#DDD7EC;--mark:#FFE29A;color-scheme:light}
 /* Dark: neutral charcoal with the same cream ink and accents as light */
-:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4B55EB;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--mark:#5C4A1C;color-scheme:dark}
+:root.dark{--bg:#111113;--surface:#1B1B1F;--ink:#F4EFE3;--muted:#A5A29A;--line:#44444C;--shadow:#000;--blue:#4B55EB;--soft:#27272D;--h1:#5C4A1C;--h2:#B98A1C;--h3:#FFC53D;--ice:#1F4A66;--key:#FF9EC4;--edge:#33333B;--mark:#5C4A1C;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--ui);background:var(--bg);color:var(--ink)}
@@ -251,3 +251,46 @@ button,a,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:tra
 .sheet{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 .win{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.win{padding-left:calc(50% - 200px);padding-right:calc(50% - 200px)}}
+
+/* Quieter look: the heavy outline and drop shadow belong to the main action only. */
+.card,.btn:not(.primary),.icon,.streak,.pill,.search,.nudge,.opt,.def,.tabs,.square,.progress,.field input,.field select,.field textarea,.time{border:1.5px solid var(--edge);box-shadow:none}
+.opt.bad{border-color:var(--red)}.opt.good{border-color:var(--green)}
+.pill.on{border-color:var(--ink)}
+.btn:not(.primary):active,.square:active{transform:scale(.98)}
+.band{border-bottom:1.5px solid var(--edge)}
+.foot{border-top:1.5px solid var(--edge)}
+.sheet{border-top:1.5px solid var(--edge)}
+article pre{border:0}
+.win .btn{border:2px solid #1D1A33;box-shadow:0 4px 0 #1D1A33}
+
+/* The blocky display font is only for the logo and the finish screen. */
+.title,.streak,.me,.stats b,.def b,article h1,.sheet h2,.done-card h2{font-family:var(--ui);font-weight:800;letter-spacing:-.01em}
+.title{font-size:28px}
+article h1{font-size:27px;line-height:1.15}
+.sheet h2{font-size:23px}
+.done-card h2{font-size:24px}
+.party{margin-top:14px;font-weight:800;font-size:18px;color:#FFC53D}
+
+/* Today's card without the mascot: a shorter band, sized to its contents. */
+.ticket{flex:none;min-height:0}
+.band{flex:none;height:112px;min-height:0}
+.hook{margin-bottom:18px}
+
+/* A smaller, calmer Surprise Me. */
+.square{width:68px;font-size:10.5px;background:#D5F3E8;color:#12332A}
+.square .die{width:28px;height:29px;filter:drop-shadow(0 0 1px #1D1A3366)}
+:root.dark .square{background:#16352C;color:#CFF3E6}
+
+/* Explore topics as compact rows. */
+.topics{grid-template-columns:1fr;gap:6px;margin-top:0}
+.topic{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;border-radius:16px}
+.topic em{width:14px;height:38px;border-radius:6px;flex:none}
+.topic .what{flex:1;min-width:0;display:grid;gap:6px}
+.topic b{min-height:0;font-size:14.5px}
+.topic .mini{display:block}
+.topic svg.i{width:18px;height:18px;color:var(--muted)}
+
+@media(min-width:900px){
+  .square{width:auto;min-height:64px;font-size:12px}
+  .dock{border-right:1.5px solid var(--edge)}
+}

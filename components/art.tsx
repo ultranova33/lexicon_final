@@ -51,9 +51,10 @@ export const Chip = () => (
 );
 
 export const TicketArt = () => (
-  <svg className="art" viewBox="0 0 330 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  // the lines run far past the box so a wide card is filled without enlarging (and cutting off) the stops
+  <svg className="art" viewBox="0 6 330 112" aria-hidden="true" style={{ overflow: 'visible' }}>
     <g fill="none" stroke="#FBF5E9" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
-      <path d="M-10 100H60L96 64H170L194 86H340" /><path d="M-10 52H40L74 18H340" opacity=".3" />
+      <path d="M-900 100H60L96 64H170L194 86H1240" /><path d="M-900 52H40L74 18H1240" opacity=".3" />
     </g>
     <g fill="#FFC53D" stroke="#1D1A33" strokeWidth="3"><circle cx="34" cy="100" r="8" /><circle cx="96" cy="64" r="8" /></g>
     <circle cx="145" cy="64" r="8" fill="#FBF5E9" stroke="#1D1A33" strokeWidth="3" />

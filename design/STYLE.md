@@ -35,3 +35,11 @@ Three pages. Home: Daily Byte, week strip, ticket. Explore: search and topics. P
 
 ## Quality floor
 44px targets, 4.5:1 text contrast, visible focus, reduced motion, 360px and 1440px.
+
+## Quieter pass (2026-12-08, replaces the above where they differ)
+- Thick outline and drop shadow only on the main (blue) button. Everything else has a thin flat border.
+- Alaca only for the logo and the finish screen. Headings use Bricolage Grotesque, extra bold.
+- Chip appears on done-for-today, finishing, sign in and empty screens, not on today's card.
+- Surprise Me is a small soft mint button.
+- Explore topics are compact rows.
+- Confetti on every third day of a streak.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localDay, weekday, weekStart } from '@/lib/day';
-import { evaluateStreak } from '@/lib/streak';
+import { celebration, evaluateStreak } from '@/lib/streak';
 
 // 2026-12-07 is a Monday
 describe('streak and weekly freeze', () => {
@@ -35,5 +35,17 @@ describe('reading day', () => {
   it('knows the week starts on Monday', () => {
     expect(weekday('2026-12-07')).toBe(0);
     expect(weekStart('2026-12-13')).toBe('2026-12-07');
+  });
+});
+
+describe('confetti', () => {
+  const days = ['2026-12-07', '2026-12-08'];
+  it('comes on every third day of a streak', () => {
+    expect(celebration(days, '2026-12-09')).toBe(3);
+    expect(celebration([...days, '2026-12-09'], '2026-12-10')).toBe(0);
+    expect(celebration([...days, '2026-12-09', '2026-12-10', '2026-12-11'], '2026-12-12')).toBe(6);
+  });
+  it('only for the first read of the day', () => {
+    expect(celebration([...days, '2026-12-09'], '2026-12-09')).toBe(0);
   });
 });

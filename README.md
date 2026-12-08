@@ -1,6 +1,6 @@
 # Lexicon
 
-One short tech read a day for CS students. Runs in the browser and installs as an app.
+One short tech read a day, for students and working professionals. Runs in the browser and installs as an app.
 
 ## Run it on your computer
 
