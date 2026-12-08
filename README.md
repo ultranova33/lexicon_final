@@ -1,6 +1,8 @@
-# Lexicon
+<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/3a76ca86-f0f6-41ed-a6b6-50999633760f" /># Lexicon
 
 One short tech read a day, for students and working professionals. Runs in the browser and installs as an app.
+Drive link (for android APK) : https://drive.google.com/drive/folders/1HuG9EuiH6g6GLZc9KHIuHjyh9vGvrVh3?usp=sharing
+Deployment : lexicon-final.vercel.app
 
 ## Run it on your computer
 
