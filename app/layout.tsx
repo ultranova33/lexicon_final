@@ -23,6 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
         {children}
+        {/* Vercel Web Analytics. The file only exists on Vercel, once Analytics is turned on there. */}
+        {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
       </body>
     </html>
   );

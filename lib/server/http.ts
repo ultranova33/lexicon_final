@@ -41,11 +41,11 @@ export async function guard(run: () => Promise<Response>) {
 }
 
 /** A write anyone may call (sign up, log in). */
-export const open = (handler: (body: Body) => Promise<Response>) => async (req: Request) => {
+export const open = (handler: (body: Body, req: Request) => Promise<Response>) => async (req: Request) => {
   if (!sameOrigin(req)) return fail('Request blocked.', 403);
   const body = await readBody(req);
   if (!body) return fail('That request did not make sense.');
-  return guard(() => handler(body));
+  return guard(() => handler(body, req));
 };
 
 /** A write only a signed in reader may call. */

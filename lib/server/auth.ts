@@ -8,6 +8,8 @@ import { loginAttempts, sessions, users } from './schema';
 const COOKIE = 'lx_session';
 const DAYS = 30;
 const MAX_FAILURES = 5;
+// generous, because a whole campus can share one address
+const MAX_SIGNUPS = 40;
 const FAILURE_WINDOW_MS = 15 * 60_000;
 
 // the library's default algorithm is argon2id
@@ -50,11 +52,21 @@ export async function endAllSessions(userId: number) {
   await db().delete(sessions).where(eq(sessions.userId, userId));
 }
 
-export async function tooManyFailures(username: string) {
+async function recentAttempts(key: string) {
   const since = new Date(Date.now() - FAILURE_WINDOW_MS);
   const [row] = await db().select({ n: sql<number>`count(*)::int` }).from(loginAttempts)
-    .where(and(eq(loginAttempts.username, username), gt(loginAttempts.attemptedAt, since)));
-  return row.n >= MAX_FAILURES;
+    .where(and(eq(loginAttempts.username, key), gt(loginAttempts.attemptedAt, since)));
+  return row.n;
+}
+export const tooManyFailures = async (username: string) => (await recentAttempts(username)) >= MAX_FAILURES;
+
+/** Counts this sign up against its network and says whether that network has made too many lately. */
+export async function tooManySignups(ip: string) {
+  // ':' cannot appear in a username, and only a hash of the address is kept, for 15 minutes
+  const key = `signup:${tokenHash(ip)}`;
+  if ((await recentAttempts(key)) >= MAX_SIGNUPS) return true;
+  await recordFailure(key);
+  return false;
 }
 export async function recordFailure(username: string) {
   await db().delete(loginAttempts).where(lt(loginAttempts.attemptedAt, new Date(Date.now() - FAILURE_WINDOW_MS)));

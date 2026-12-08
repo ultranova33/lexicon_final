@@ -63,6 +63,8 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 
 49. **Home and bottom bar use the mock-up's look** again. After today's read, Home offers "Another one?" with the next article card, and revision below it.
 
+50. **Before launch:** Vercel Web Analytics (visitor counts only), server region Mumbai next to the database, and at most 40 sign ups per network every 15 minutes.
+
 ## Original spec
 
 
