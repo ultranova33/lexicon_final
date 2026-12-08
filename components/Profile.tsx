@@ -1,0 +1,120 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { SLOTS } from '@/lib/rules';
+import type { Reminders } from '@/lib/types';
+import { disablePush, enablePush, isInstalled, isIos, pushStatus, savedTheme, setTheme, useInstall, type PushStatus, type Theme } from './device';
+import { Sheet, useProgress, type Props } from './shared';
+import { post } from './store';
+
+const SLOT_NAMES = { morning: 'Morning', evening: 'Evening', night: 'Night' };
+
+export default function Profile({ content, state, store, onClose }: Pick<Props, 'content' | 'state' | 'store'> & { onClose: () => void }) {
+  const p = useProgress(state);
+  const install = useInstall();
+  const [theme, choose] = useState<Theme>(savedTheme);
+  const [push, setPush] = useState<PushStatus | null>(null);
+  const [reminders, setReminders] = useState<Reminders>(state.user.reminders);
+  const [message, setMessage] = useState('');
+  const [passwords, setPasswords] = useState({ current: '', next: '' });
+  const [passwordNote, setPasswordNote] = useState('');
+
+  useEffect(() => { pushStatus().then(setPush).catch(() => setPush('unsupported')); }, []);
+
+  const attempt = async (run: () => Promise<unknown>, done = '') => {
+    setMessage('');
+    try { await run(); setMessage(done); } catch (e) { setMessage((e as Error).message); }
+  };
+  const change = (next: Reminders) => {
+    setReminders(next);
+    void attempt(() => store.savePrefs({ reminders: next }), 'Saved.');
+  };
+  const toggle = () =>
+    attempt(async () => {
+      if (push === 'on') await disablePush();
+      else if (state.pushKey) await enablePush(state.pushKey);
+      else throw new Error('Reminders are not set up on this server yet.');
+      setPush(await pushStatus());
+    });
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await post('/api/password', passwords);
+      setPasswords({ current: '', next: '' });
+      setPasswordNote('Password changed.');
+    } catch (error) {
+      setPasswordNote((error as Error).message);
+    }
+  };
+
+  return (
+    <Sheet label="Your settings" onClose={onClose}>
+      <h2>Your stuff</h2>
+      <p className="small">Signed in as {state.user.username}</p>
+
+      <div className="row line" style={{ marginTop: 10 }}>
+        <span>Theme</span>
+        <span className="seg">
+          {(['system', 'light', 'dark'] as const).map((t) => (
+            <button key={t} className={theme === t ? 'on' : ''} aria-pressed={theme === t} onClick={() => { setTheme(t); choose(t); }}>
+              {t === 'system' ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
+            </button>
+          ))}
+        </span>
+      </div>
+      <div className="row line">
+        <span>Daily topic</span>
+        <select className="time" value={state.user.track} aria-label="Daily topic" onChange={(e) => attempt(() => store.savePrefs({ track: e.target.value }), 'Saved.')}>
+          {content.tracks.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </div>
+      <div className="row line">
+        <span>Streak freeze</span>
+        <span className="small">{p.streak.freezeUsedOn ? 'Used this week' : '1 ready this week'}</span>
+      </div>
+
+      <div className="line" style={{ paddingTop: 14 }}>
+        <p>Reminders</p>
+        <p className="small" style={{ margin: '4px 0 10px' }}>At most three a day. They stop once you have read.</p>
+        {push === 'install-first' && <p className="note">On iPhone, add Lexicon to your home screen first, then open it from there.</p>}
+        {push === 'unsupported' && <p className="note">This browser cannot send reminders.</p>}
+        {push === 'blocked' && <p className="note">Notifications are blocked. Allow them in your browser settings.</p>}
+        {(push === 'on' || push === 'off') && (
+          <button className={`btn ${push === 'off' ? 'primary' : ''}`} onClick={toggle}>{push === 'on' ? 'Turn off on this device' : 'Turn on reminders'}</button>
+        )}
+        {SLOTS.map((slot) => (
+          <div className="row" key={slot}>
+            <label className="switch">
+              <input type="checkbox" checked={reminders[slot].on} onChange={(e) => change({ ...reminders, [slot]: { ...reminders[slot], on: e.target.checked } })} />
+              {SLOT_NAMES[slot]}
+            </label>
+            <input className="time" type="time" value={reminders[slot].time} aria-label={`${SLOT_NAMES[slot]} reminder time`} disabled={!reminders[slot].on}
+              onChange={(e) => e.target.value && change({ ...reminders, [slot]: { ...reminders[slot], time: e.target.value } })} />
+          </div>
+        ))}
+      </div>
+      {message && <p className="small" role="status">{message}</p>}
+
+      {!isInstalled() && (
+        <div className="line" style={{ paddingTop: 14 }}>
+          <p>Install the app</p>
+          {install ? <button className="btn" style={{ marginTop: 10 }} onClick={install}>Install Lexicon</button>
+            : <p className="small" style={{ marginTop: 4 }}>{isIos() ? 'In Safari, tap Share, then Add to Home Screen.' : 'Open your browser menu and choose Install app or Add to Home screen.'}</p>}
+        </div>
+      )}
+
+      <details>
+        <summary>Change password</summary>
+        <form onSubmit={changePassword} style={{ display: 'grid', gap: 10, marginTop: 10 }}>
+          <label className="field">Current password<input type="password" autoComplete="current-password" required value={passwords.current} onChange={(e) => setPasswords({ ...passwords, current: e.target.value })} /></label>
+          <label className="field">New password<input type="password" autoComplete="new-password" required minLength={8} value={passwords.next} onChange={(e) => setPasswords({ ...passwords, next: e.target.value })} /></label>
+          {passwordNote && <p className="small" role="status">{passwordNote}</p>}
+          <button className="btn" type="submit">Change password</button>
+        </form>
+      </details>
+
+      <button className="text" onClick={() => attempt(store.logout)}>
+        Log out{store.pending > 0 ? ' (unsent reads stay on this device)' : ''}
+      </button>
+    </Sheet>
+  );
+}

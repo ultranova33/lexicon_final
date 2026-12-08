@@ -1,4 +1,5 @@
-// Validates every article, then writes design/articles.js for the prototype.
+// Validates every article, then writes public/data/content.json for the app
+// and the design/ files for the prototype. --quiet prints problems only.
 // Run from the project root: node scripts/build-content.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,7 +39,7 @@ for (const dir of fs.readdirSync('content', { withFileTypes: true }).filter(d =>
     for (const q of [...meta.quiz, ...meta.blocks.map(b => b.data)]) if (!(q.answer >= 0 && q.answer < q.options.length)) fail('bad answer index');
     out[meta.slug] = { ...meta, body, words };
     checkAbbr([meta.title, meta.hook, meta.byte, meta.explain, body, JSON.stringify([meta.quiz, meta.blocks, meta.glossary])].join(' '));
-    console.log(`ok   ${meta.slug} (${words} words)`);
+    if (!process.argv.includes('--quiet')) console.log(`ok   ${meta.slug} (${words} words)`);
   }
 }
 
@@ -46,5 +47,9 @@ for (const t of topics) checkAbbr(t.title);
 if (unknown.size) { errors++; console.log('FAIL abbreviations without a full form: ' + [...unknown].join(' ')); }
 fs.writeFileSync('design/abbr.js', 'window.ABBR=' + JSON.stringify(abbr) + ';\n');
 fs.writeFileSync('design/articles.js', 'window.ARTICLES=' + JSON.stringify(out) + ';\n');
+const { tracks } = JSON.parse(fs.readFileSync('content/topics.json', 'utf8'));
+for (const t of topics) if (!out[t.slug]) { errors++; console.log(`FAIL ${t.slug}: planned but not written`); }
+fs.mkdirSync('public/data', { recursive: true });
+fs.writeFileSync('public/data/content.json', JSON.stringify({ tracks, topics, articles: out, abbr }));
 console.log(`${Object.keys(out).length} articles, ${errors} problems`);
 process.exit(errors ? 1 : 0);

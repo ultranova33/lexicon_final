@@ -1,0 +1,70 @@
+'use client';
+// Things that depend on the phone or browser: theme, installing and push reminders.
+import { useEffect, useState } from 'react';
+import { post } from './store';
+
+export type Theme = 'system' | 'light' | 'dark';
+
+export const savedTheme = (): Theme => (localStorage.getItem('lx.theme') as Theme | null) ?? 'system';
+export function setTheme(theme: Theme) {
+  if (theme === 'system') localStorage.removeItem('lx.theme');
+  else localStorage.setItem('lx.theme', theme);
+  const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', dark);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111113' : '#FBF5E9');
+}
+
+export const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const isInstalled = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+
+type InstallEvent = Event & { prompt: () => Promise<void> };
+let pendingInstall: InstallEvent | null = null;
+if (typeof window !== 'undefined') {
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    pendingInstall = e as InstallEvent;
+    dispatchEvent(new Event('lx-install'));
+  });
+}
+/** Returns a function that shows the browser's install prompt, when the browser offers one. */
+export function useInstall() {
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    const update = () => setAvailable(pendingInstall !== null);
+    update();
+    addEventListener('lx-install', update);
+    return () => removeEventListener('lx-install', update);
+  }, []);
+  return available ? async () => { await pendingInstall?.prompt(); pendingInstall = null; setAvailable(false); } : null;
+}
+
+export type PushStatus = 'on' | 'off' | 'blocked' | 'install-first' | 'unsupported';
+
+export async function pushStatus(): Promise<PushStatus> {
+  if (isIos() && !isInstalled()) return 'install-first';
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || typeof Notification === 'undefined') return 'unsupported';
+  if (Notification.permission === 'denied') return 'blocked';
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return 'unsupported';
+  return (await registration.pushManager.getSubscription()) && Notification.permission === 'granted' ? 'on' : 'off';
+}
+
+const keyBytes = (base64: string) =>
+  Uint8Array.from(atob(base64.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+/** Call from a button tap: iPhone only asks for permission then. */
+export async function enablePush(publicKey: string) {
+  if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications were not allowed.');
+  const registration = await navigator.serviceWorker.ready;
+  const subscription =
+    (await registration.pushManager.getSubscription()) ??
+    (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }));
+  await post('/api/push', subscription.toJSON());
+}
+
+export async function disablePush() {
+  const subscription = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+  if (!subscription) return;
+  await post('/api/push', { remove: true, endpoint: subscription.endpoint });
+  await subscription.unsubscribe();
+}

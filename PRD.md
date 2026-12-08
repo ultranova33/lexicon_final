@@ -44,6 +44,9 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 
 36. **Flow map:** one winding path per topic with round stops and titles beside them. Finished sections fold away, and the map opens at "Up next".
 
+37. **Daily use fixes:** today's card follows the daily topic in order; the route popup opens by itself only on a jump ahead; "Keep reading" moves one screen; Home shows a "done for today" state; Explore has three "Try asking" prompts; the calendar has a key; key terms are berry coloured so they do not look like links.
+38. **Offline reading and weak spots** are in V1. Diagrams are not.
+
 ## Original spec
 
 

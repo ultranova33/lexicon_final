@@ -7,30 +7,32 @@
 - [ ] Database password in `.env.local` without the square brackets
 
 ## 1. Skeleton
-- [ ] Project, tokens, fonts, light/dark toggle
-- [ ] Schema, RLS, migrations
-- [ ] First push; deploy to Vercel (owner connects it)
+- [x] Next.js project, tokens, fonts, light/dark
+- [x] Schema with row level security
+- [ ] First push (blocked by a safety check on 2026-12-08; owner to run `git push -u origin main`)
+- [ ] Deploy to Vercel (owner connects it)
 
 ## 2. Accounts
-- [ ] iPhone install steps before signup
-- [ ] Signup, login, recovery code, sessions, rate limit, onboarding
+- [x] iPhone install steps before signup
+- [x] Signup, login, recovery code, sessions, rate limit, password change
 
 ## 3. Reading
-- [ ] Content format, validator, seed script
-- [ ] 3 sample articles, one per level
-- [ ] Today, reader, glossary, bookmark, quiz, Predict / Order it / Run it
+- [x] Home, reader, glossary, abbreviations, quiz, Predict, report an error
+- [ ] Bookmark, Order it, Run it (not in this build)
 
 ## 4. Habit and map
-- [ ] Streak, freezes, heatmap, recall (with tests)
-- [ ] Route popup, search and explore, Surprise me, history calendar, profile sheet
+- [x] Streak, weekly freeze, calendar, saved progress (tested)
+- [x] Route popup, search and explore, Surprise Me, flow map
+- [x] Weak spots and revision round
+- [ ] Recall at 3 and 10 days (not in this build)
 
-## 5. Reminders
-- [ ] Manifest, service worker, settings, Supabase Cron
+## 5. Reminders and offline
+- [x] Manifest, service worker, offline reading, reminder settings and sender (tested rules)
+- [ ] Supabase Cron set up (needs the live address)
 - [ ] Push verified on installed iPhone and Android
 
-## 6. Daily Byte, Incident, APK
-- [ ] Byte strip, share image, Incident block
-- [ ] Signed APK, assetlinks, download link, `apk` build command
+## 6. Android APK
+- [ ] Signed APK, assetlinks, download link (needs the live address)
 
 ## 7. Content (120 for V1, then batches toward 365)
 - [x] All 120 articles written; validator passes (checked: false)

@@ -18,7 +18,7 @@ Next.js (App Router), TypeScript, Tailwind CSS. Supabase Postgres, server-only, 
 - `python scripts/topics.py` regenerate the topic list
 - `node scripts/build-content.mjs` validate articles
 - `node scripts/test-streak.cjs` streak rule tests
-- App commands (dev, typecheck, test, seed, apk) are added in phase 1.
+- `npm run dev` / `build` / `start`, `npm run typecheck`, `npm test`, `npm run db:setup`, `npm run check:api` (app running)
 
 ## Design
 Defined in `design/STYLE.md`. Topics: see content/topics.json.
