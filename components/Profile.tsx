@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { SLOTS } from '@/lib/rules';
 import type { Reminders } from '@/lib/types';
-import { disablePush, enablePush, isInstalled, isIos, pushStatus, savedTheme, sendTestPush, setTheme, useInstall, type PushStatus, type Theme } from './device';
+import { disablePush, enablePush, isInstalled, pushStatus, savedTheme, sendTestPush, setTheme, type PushStatus, type Theme } from './device';
+import Install from './Install';
 import { Sheet, useProgress, type Props } from './shared';
 import { post } from './store';
 
@@ -10,7 +11,6 @@ const SLOT_NAMES = { morning: 'Morning', evening: 'Evening', night: 'Night' };
 
 export default function Profile({ state, store, onClose }: Pick<Props, 'state' | 'store'> & { onClose: () => void }) {
   const p = useProgress(state);
-  const install = useInstall();
   const [theme, choose] = useState<Theme>(savedTheme);
   const [push, setPush] = useState<PushStatus | null>(null);
   const [reminders, setReminders] = useState<Reminders>(state.user.reminders);
@@ -92,11 +92,10 @@ export default function Profile({ state, store, onClose }: Pick<Props, 'state' |
       </div>
 
       {!isInstalled() && (
-        <div className="line" style={{ paddingTop: 14 }}>
-          <p>Install the app</p>
-          {install ? <button className="btn" style={{ marginTop: 10 }} onClick={install}>Install Lexicon</button>
-            : <p className="small" style={{ marginTop: 4 }}>{isIos() ? 'In Safari, tap Share, then Add to Home Screen.' : 'Open your browser menu and choose Install app or Add to Home screen.'}</p>}
-        </div>
+        <details>
+          <summary>Add to your home screen</summary>
+          <div style={{ marginTop: 10 }}><Install /></div>
+        </details>
       )}
 
       <details>

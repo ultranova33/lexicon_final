@@ -7,6 +7,7 @@ import type { State, SyncEvent } from '@/lib/types';
 
 const STATE = 'lx.state';
 const QUEUE = 'lx.queue';
+const SYNC_EVERY = 20_000;
 type Queued = SyncEvent & { username: string };
 
 const load = <T,>(key: string, fallback: T): T => {
@@ -109,14 +110,22 @@ export function useStore() {
     void refresh();
     const back = () => { setOnline(true); void refresh(); };
     const gone = () => setOnline(false);
-    const visible = () => { if (document.visibilityState === 'visible') void refresh(); };
+    // Keeps devices in step: ask again on coming back to the app, and every so often while it is open.
+    // Only when signed in here, so the sign up screens (and the recovery code) are never swept away.
+    const catchUp = () => { if (document.visibilityState === 'visible' && load<State | null>(STATE, null)) void refresh(); };
+    const timer = setInterval(() => { if (navigator.onLine) catchUp(); }, SYNC_EVERY);
     addEventListener('online', back);
     addEventListener('offline', gone);
-    document.addEventListener('visibilitychange', visible);
+    document.addEventListener('visibilitychange', catchUp);
+    addEventListener('focus', catchUp);
+    addEventListener('pageshow', catchUp);
     return () => {
+      clearInterval(timer);
       removeEventListener('online', back);
       removeEventListener('offline', gone);
-      document.removeEventListener('visibilitychange', visible);
+      document.removeEventListener('visibilitychange', catchUp);
+      removeEventListener('focus', catchUp);
+      removeEventListener('pageshow', catchUp);
     };
   }, [refresh]);
 

@@ -64,6 +64,15 @@ try {
   assert.equal(res.data.weak.length, 0);
   ok('getting it right in revision clears the weak spot');
 
+  // the same account on a second device
+  const laptop = client();
+  assert.equal((await laptop('/api/login', { username: names[0], password })).status, 200);
+  assert.equal((await laptop('/api/state')).data.reads.length, 1);
+  const second = { id: crypto.randomUUID(), type: 'read', slug: 'dns-resolution', at: Date.now(), seconds: 90, wrong: [], right: [0, 1] };
+  assert.equal((await laptop('/api/sync', { ...send, events: [second] })).status, 200);
+  assert.deepEqual((await a('/api/state')).data.reads.map((r) => r.slug).sort(), ['acid-properties', 'dns-resolution']);
+  ok('a second device sees the same progress, and its reads show on the first');
+
   assert.equal((await b('/api/state')).data.reads.length, 0);
   assert.equal((await b('/api/sync', send)).status, 409);
   ok('one reader cannot see or change another');

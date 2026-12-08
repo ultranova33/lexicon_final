@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Content } from '@/lib/types';
 import { Chip } from './art';
 import { isInstalled, isIos } from './device';
+import Install, { IosSteps } from './Install';
 import { deviceTimeZone, post } from './store';
 
 type Mode = 'login' | 'signup' | 'recover';
@@ -48,12 +49,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
     body = (
       <>
         <h1 className="title">Put Lexicon on your home screen</h1>
-        <ol className="steps">
-          <li>Open this page in Safari.</li>
-          <li>Tap the Share button.</li>
-          <li>Choose Add to Home Screen, then Add.</li>
-          <li>Open Lexicon from your home screen and sign up there.</li>
-        </ol>
+        <IosSteps />
         <button className="link" onClick={() => setInstallFirst(false)}>Continue in the browser instead</button>
       </>
     );
@@ -90,6 +86,12 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
           <Chip />
           <span className="logo">lexicon</span>
           {body}
+          {!installFirst && !recovery && !isInstalled() && (
+            <details>
+              <summary>Add to your home screen</summary>
+              <div style={{ marginTop: 10, textAlign: 'left' }}><Install /></div>
+            </details>
+          )}
         </div>
       </div>
     </section>

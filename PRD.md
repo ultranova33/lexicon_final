@@ -58,6 +58,9 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 45. **Daily topic removed** from signup, settings and the map. Readers are free to choose; Home suggests from a different topic each day. Replaces the daily topic in amendment 37.
 46. **Ten more articles per topic** except System design (already 30): 205 in total.
 
+47. **Home screen steps for iPhone** are shown on the sign in screen and in Settings.
+48. **Same progress on every device:** the app re-reads the account on opening, on coming back to it and every 20 seconds while open. Supabase Realtime is not used.
+
 ## Original spec
 
 

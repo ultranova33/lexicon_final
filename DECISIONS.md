@@ -13,3 +13,4 @@ Choices made where the spec left room, or where a simpler option won.
 9. **Article length stays as it is** (owner, 2026-12-08), about 300 words.
 10. **Not in this build:** diagrams (owner), spaced recall at 3 and 10 days, Order it / Run it / Incident blocks, bookmarks, sharing a Daily Byte, level preference.
 11. Secrets are `DATABASE_URL`, the two VAPID keys and `CRON_SECRET`. Sessions are random tokens stored as hashes, so no `SESSION_SECRET` is needed.
+12. **Sync across devices by asking the server** (on open, on return, every 20 seconds), not Supabase Realtime. Realtime would need a browser key and read policies on the tables, which breaks the server-only rule, and our logins are not Supabase logins.

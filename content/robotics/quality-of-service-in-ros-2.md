@@ -77,8 +77,8 @@ ROS 2 lets each publisher and subscriber state **how** messages should be delive
 
 ## The main knobs
 
-- **Reliability**: *reliable* resends what is lost; *best effort* sends once.
-- **Durability**: *volatile* gives only new messages; *transient local* keeps recent ones for late subscribers.
+- **Reliability**: reliable resends what is lost; best effort sends once.
+- **Durability**: volatile gives only new messages; transient local keeps recent ones for late subscribers.
 - **History and depth**: how many messages to queue.
 - **Deadline** and **liveliness**: to notice when a source goes quiet.
 
