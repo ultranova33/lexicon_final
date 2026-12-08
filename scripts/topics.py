@@ -21,6 +21,18 @@ SSH, SMTP and FTP|2|remote login email mail file transfer
 Firewalls and VPNs|2|security block tunnel privacy
 TLS certificates and encryption|2|ssl https secure padlock symmetric asymmetric public key
 CDNs|2|content delivery network edge cache netflix video speed
+# The web in practice
+Ports and sockets|1|port number 80 443 connection address in use localhost
+HTTP/2, HTTP/3 and QUIC|2|multiplexing head of line blocking faster web udp
+HTTP caching|2|cache control etag expires browser stale 304
+Cookies, sessions and tokens|1|login auth jwt stay signed in httponly
+CORS and the same-origin policy|2|blocked by cors preflight browser error cross origin
+# APIs
+REST API design|1|endpoint resource status code verbs pagination
+gRPC and protocol buffers|2|rpc microservices binary protobuf streaming
+GraphQL|2|query language over fetching schema resolver api
+Polling, server-sent events and webhooks|2|real time updates callback long polling notifications
+OAuth and OpenID Connect|3|sign in with google authorization code scope access token
 """),
 "dbms": ("Databases", "#0E9A6C", """
 # Data modelling
@@ -42,6 +54,19 @@ Reading a query plan|2|explain analyze optimise slow query
 Replication and sharding|3|copy replica partition split scale leader
 The CAP theorem|3|consistency availability partition distributed
 SQL vs NoSQL|2|mongodb document key value columnar graph choose database
+# SQL in practice
+Filtering and aggregation|1|where group by having count sum sql
+LSM trees|3|log structured merge memtable sstable compaction write heavy cassandra
+SQL injection|1|security hacking prepared statements parameterised query input
+# Performance and operations
+Composite and covering indexes|2|multi column index only scan slow query leftmost prefix
+Join algorithms and the optimiser|3|hash join merge join nested loop planner statistics
+Write-ahead logging and recovery|3|wal crash durability checkpoint redo
+Connection pooling|2|too many connections pgbouncer serverless
+Schema changes without downtime|3|migration alter table backfill expand contract
+# Beyond one relational database
+Redis and key-value stores|1|cache in memory ttl session fast
+OLTP vs OLAP|2|data warehouse analytics columnar reporting etl
 """),
 "os": ("Operating systems", "#7A4CC2", """
 # Kernel and processes
@@ -63,6 +88,19 @@ Page replacement: FIFO and LRU|2|eviction optimal cache algorithm
 File systems and inodes|2|directory disk storage ext4
 Disk scheduling|2|scan sstf fcfs seek head
 Caching, buffering and I/O|2|page cache device interrupt speed
+# Programs talking to the system
+Interrupts|1|keyboard timer hardware handler polling
+Inter-process communication|2|ipc pipes shared memory message queue sockets
+Fork, exec and zombie processes|2|child parent wait orphan create process
+File descriptors and redirection|1|stdin stdout stderr pipe shell too many open files
+# Memory and concurrency in code
+Stack vs heap|1|memory allocation stack overflow leak malloc
+Garbage collection|2|gc pause memory java python reference counting
+Event loops and non-blocking I/O|2|async await epoll node concurrency select
+# Servers
+Virtual machines and hypervisors|1|vm virtualisation cloud guest host
+Containers, namespaces and cgroups|2|docker kubernetes isolation image
+Debugging a slow Linux server|3|top load average high cpu memory disk troubleshooting
 """),
 "ecommerce": ("E-commerce and payments", "#D6336C", """
 # Business models
@@ -84,6 +122,18 @@ Digital wallets and UPI|1|gpay phonepe paytm apple pay qr money
 # Growth and law
 Conversion funnels, SEO and SEM|1|marketing google ranking ads analytics
 Privacy and consumer law|2|gdpr dpdp data protection consent
+# Money movement
+Authorise, capture and settle|1|payment flow card hold settlement deducted
+Payment webhooks and reconciliation|2|callback money deducted order failed mismatch
+Refunds and returns|1|money back reversal return policy
+Double-entry ledgers|3|accounting debit credit balance wallet bookkeeping
+Recurring payments and autopay|2|subscription mandate emandate auto debit rbi
+OTP and 3-D Secure|2|two factor authentication verify card otp bank
+# Running a business online
+GST and e-invoices|2|tax invoice india hsn irn
+Seller onboarding and KYC|2|verification merchant know your customer aml fraud
+Marketplace payouts|3|split payment commission vendor settlement route
+A/B testing|2|experiment conversion variant significance
 """),
 "sd": ("System design", "#E07B00", """
 # Low level: principles
@@ -144,6 +194,19 @@ Scaling, encoding and class imbalance|2|one hot smote normalisation standardisat
 Precision, recall and F1|1|accuracy metrics confusion matrix roc auc
 Gradient descent and Adam|2|optimiser loss learning rate sgd
 Reinforcement learning and Q-learning|3|reward agent policy state
+# Maths you actually use
+Probability and Bayes theorem|1|conditional probability base rate prior spam test
+Vectors and matrices for ML|1|linear algebra dot product matrix multiplication
+Loss functions|2|mean squared error cross entropy objective
+# Building better models
+Feature engineering|1|features input columns date transform
+Hyperparameter tuning|2|grid search random search bayesian optimisation
+ROC, AUC and thresholds|2|classification curve false positive cutoff
+Bagging and stacking|2|ensemble combine models variance
+# Common applications
+Time series forecasting|2|predict future sales trend seasonality
+Recommender systems|2|recommendations collaborative filtering netflix suggest
+Anomaly detection|2|outlier fraud unusual isolation forest monitoring
 """),
 "genai": ("Deep learning and GenAI", "#8E44AD", """
 # Neural networks
@@ -165,6 +228,19 @@ RAG|2|retrieval augmented generation vector database chunking rerank chatbot doc
 AI agents and MCP|2|tool calling function planning memory model context protocol
 Hallucinations and prompt injection|2|safety jailbreak guardrails wrong made up
 MLOps and serving models|3|vllm deployment drift monitoring inference batching gpu graphics card docker
+# Inside the models
+The transformer end to end|2|architecture encoder decoder attention block
+Decoding and sampling|1|temperature top k top p greedy random output
+Reasoning models|2|thinking chain of thought reasoning effort o1
+# Building reliable AI apps
+Vector databases|2|ann hnsw similarity search embeddings pgvector
+Chunking and reranking|2|rag retrieval split documents cross encoder
+Context engineering|2|context window agents memory compaction tools
+Prompt caching|2|cost latency reuse prefix cache
+Evaluating LLM apps|3|evals testing judge accuracy regression
+# Using AI at work
+AI coding assistants|1|copilot claude code agent ide review
+Open models and licences|1|open weights apache mit llama licence hugging face
 """),
 "robotics": ("Robotics", "#A8432E", """
 # Geometry and motion
@@ -186,6 +262,18 @@ Robot vision and point clouds|3|object detection visual servoing calibration pcl
 Simulation and digital twins|1|gazebo isaac sim mujoco physics engine testing
 Embedded and real-time systems|2|microcontroller rtos can bus uart spi i2c ethercat raspberry pi arduino
 Robot learning and embodied AI|3|reinforcement sim to real imitation vla manipulation locomotion
+# Navigation and manipulation
+Occupancy grids and costmaps|2|map grid obstacle inflation navigation
+Navigation with Nav2|2|nav2 autonomous navigation ros planner controller
+Arm planning with MoveIt|2|moveit manipulation pick place motion planning arm
+Behaviour trees|2|task logic state machine decision making
+Jacobians and singularities|3|velocity kinematics joint speed matrix
+# Robots in the real world
+Launch files and recordings|1|ros2 launch bag parameters replay
+Quality of service in ROS 2|3|qos reliability durability history dds
+Robot safety|1|standard iso 10218 emergency stop cobot risk
+Drone flight control|2|px4 quadcopter uav autopilot attitude
+Robot fleets|3|multi robot rmf traffic coordination warehouse
 """),
 }
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')

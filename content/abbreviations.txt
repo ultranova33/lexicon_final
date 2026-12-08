@@ -206,3 +206,13 @@ SLAM|Simultaneous Localization and Mapping|Building a map while tracking your pl
 ORB|Oriented FAST and Rotated BRIEF|A quick way to detect and describe image features.
 AR|Augmented Reality|Digital objects drawn over the real view.
 GPS|Global Positioning System|Satellite based position finding.
+CORS|Cross-Origin Resource Sharing|A server's way of allowing other origins to read its responses.
+CSS|Cascading Style Sheets|The language that styles web pages.
+RPC|Remote Procedure Call|Calling code that runs on another machine.
+HTML|HyperText Markup Language|The language of web page structure.
+PKCE|Proof Key for Code Exchange|An extra check that protects the sign in code flow.
+LSM|Log-Structured Merge|A storage design that turns random writes into sequential ones.
+OLTP|Online Transaction Processing|Many small reads and writes, as in an app.
+OLAP|Online Analytical Processing|Large queries that summarise lots of data.
+GST|Goods and Services Tax|India's tax on the supply of goods and services.
+KYC|Know Your Customer|Checking who a customer or seller really is.

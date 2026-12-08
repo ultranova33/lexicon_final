@@ -12,8 +12,8 @@ const content = data as unknown as Content;
 const { topics, tracks } = content;
 
 describe('content', () => {
-  it('has all 135 articles with a predict block and two quiz questions', () => {
-    expect(topics).toHaveLength(135);
+  it('has all 205 articles with a predict block and two quiz questions', () => {
+    expect(topics).toHaveLength(205);
     for (const t of topics) {
       const a = content.articles[t.slug];
       expect(a.quiz).toHaveLength(2);
@@ -49,12 +49,12 @@ describe('picks', () => {
   });
   it('shows a Byte that is not today\'s card and walks through all articles', () => {
     const seen = new Set<string>();
-    for (let i = 0; i < 135; i++) {
+    for (let i = 0; i < 205; i++) {
       const day = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
       seen.add(dailyByte(topics, day, 'none').slug);
       expect(dailyByte(topics, day, topics[0].slug).slug).not.toBe(topics[0].slug);
     }
-    expect(seen.size).toBe(135);
+    expect(seen.size).toBe(205);
   });
   it('revises the oldest mistakes first and fills up to five', () => {
     const weak = [{ slug: 'b', q: 1, at: 2 }, { slug: 'a', q: 0, at: 1 }];

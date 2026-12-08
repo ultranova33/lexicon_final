@@ -178,6 +178,96 @@
    "keywords": "content delivery network edge cache netflix video speed"
   },
   {
+   "track": "networking",
+   "sub": "The web in practice",
+   "order": 16,
+   "title": "Ports and sockets",
+   "slug": "ports-and-sockets",
+   "level": 1,
+   "keywords": "port number 80 443 connection address in use localhost"
+  },
+  {
+   "track": "networking",
+   "sub": "The web in practice",
+   "order": 17,
+   "title": "HTTP/2, HTTP/3 and QUIC",
+   "slug": "http-2-http-3-and-quic",
+   "level": 2,
+   "keywords": "multiplexing head of line blocking faster web udp"
+  },
+  {
+   "track": "networking",
+   "sub": "The web in practice",
+   "order": 18,
+   "title": "HTTP caching",
+   "slug": "http-caching",
+   "level": 2,
+   "keywords": "cache control etag expires browser stale 304"
+  },
+  {
+   "track": "networking",
+   "sub": "The web in practice",
+   "order": 19,
+   "title": "Cookies, sessions and tokens",
+   "slug": "cookies-sessions-and-tokens",
+   "level": 1,
+   "keywords": "login auth jwt stay signed in httponly"
+  },
+  {
+   "track": "networking",
+   "sub": "The web in practice",
+   "order": 20,
+   "title": "CORS and the same-origin policy",
+   "slug": "cors-and-the-same-origin-policy",
+   "level": 2,
+   "keywords": "blocked by cors preflight browser error cross origin"
+  },
+  {
+   "track": "networking",
+   "sub": "APIs",
+   "order": 21,
+   "title": "REST API design",
+   "slug": "rest-api-design",
+   "level": 1,
+   "keywords": "endpoint resource status code verbs pagination"
+  },
+  {
+   "track": "networking",
+   "sub": "APIs",
+   "order": 22,
+   "title": "gRPC and protocol buffers",
+   "slug": "grpc-and-protocol-buffers",
+   "level": 2,
+   "keywords": "rpc microservices binary protobuf streaming"
+  },
+  {
+   "track": "networking",
+   "sub": "APIs",
+   "order": 23,
+   "title": "GraphQL",
+   "slug": "graphql",
+   "level": 2,
+   "keywords": "query language over fetching schema resolver api"
+  },
+  {
+   "track": "networking",
+   "sub": "APIs",
+   "order": 24,
+   "title": "Polling, server-sent events and webhooks",
+   "slug": "polling-server-sent-events-and-webhooks",
+   "level": 2,
+   "keywords": "real time updates callback long polling notifications"
+  },
+  {
+   "track": "networking",
+   "sub": "APIs",
+   "order": 25,
+   "title": "OAuth and OpenID Connect",
+   "slug": "oauth-and-openid-connect",
+   "level": 3,
+   "keywords": "sign in with google authorization code scope access token"
+  },
+  {
    "track": "dbms",
    "sub": "Data modelling",
    "order": 1,
@@ -311,6 +401,96 @@
    "slug": "sql-vs-nosql",
    "level": 2,
    "keywords": "mongodb document key value columnar graph choose database"
+  },
+  {
+   "track": "dbms",
+   "sub": "SQL in practice",
+   "order": 16,
+   "title": "Filtering and aggregation",
+   "slug": "filtering-and-aggregation",
+   "level": 1,
+   "keywords": "where group by having count sum sql"
+  },
+  {
+   "track": "dbms",
+   "sub": "SQL in practice",
+   "order": 17,
+   "title": "LSM trees",
+   "slug": "lsm-trees",
+   "level": 3,
+   "keywords": "log structured merge memtable sstable compaction write heavy cassandra"
+  },
+  {
+   "track": "dbms",
+   "sub": "SQL in practice",
+   "order": 18,
+   "title": "SQL injection",
+   "slug": "sql-injection",
+   "level": 1,
+   "keywords": "security hacking prepared statements parameterised query input"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 19,
+   "title": "Composite and covering indexes",
+   "slug": "composite-and-covering-indexes",
+   "level": 2,
+   "keywords": "multi column index only scan slow query leftmost prefix"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 20,
+   "title": "Join algorithms and the optimiser",
+   "slug": "join-algorithms-and-the-optimiser",
+   "level": 3,
+   "keywords": "hash join merge join nested loop planner statistics"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 21,
+   "title": "Write-ahead logging and recovery",
+   "slug": "write-ahead-logging-and-recovery",
+   "level": 3,
+   "keywords": "wal crash durability checkpoint redo"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 22,
+   "title": "Connection pooling",
+   "slug": "connection-pooling",
+   "level": 2,
+   "keywords": "too many connections pgbouncer serverless"
+  },
+  {
+   "track": "dbms",
+   "sub": "Performance and operations",
+   "order": 23,
+   "title": "Schema changes without downtime",
+   "slug": "schema-changes-without-downtime",
+   "level": 3,
+   "keywords": "migration alter table backfill expand contract"
+  },
+  {
+   "track": "dbms",
+   "sub": "Beyond one relational database",
+   "order": 24,
+   "title": "Redis and key-value stores",
+   "slug": "redis-and-key-value-stores",
+   "level": 1,
+   "keywords": "cache in memory ttl session fast"
+  },
+  {
+   "track": "dbms",
+   "sub": "Beyond one relational database",
+   "order": 25,
+   "title": "OLTP vs OLAP",
+   "slug": "oltp-vs-olap",
+   "level": 2,
+   "keywords": "data warehouse analytics columnar reporting etl"
   },
   {
    "track": "os",
@@ -448,6 +628,96 @@
    "keywords": "page cache device interrupt speed"
   },
   {
+   "track": "os",
+   "sub": "Programs talking to the system",
+   "order": 16,
+   "title": "Interrupts",
+   "slug": "interrupts",
+   "level": 1,
+   "keywords": "keyboard timer hardware handler polling"
+  },
+  {
+   "track": "os",
+   "sub": "Programs talking to the system",
+   "order": 17,
+   "title": "Inter-process communication",
+   "slug": "inter-process-communication",
+   "level": 2,
+   "keywords": "ipc pipes shared memory message queue sockets"
+  },
+  {
+   "track": "os",
+   "sub": "Programs talking to the system",
+   "order": 18,
+   "title": "Fork, exec and zombie processes",
+   "slug": "fork-exec-and-zombie-processes",
+   "level": 2,
+   "keywords": "child parent wait orphan create process"
+  },
+  {
+   "track": "os",
+   "sub": "Programs talking to the system",
+   "order": 19,
+   "title": "File descriptors and redirection",
+   "slug": "file-descriptors-and-redirection",
+   "level": 1,
+   "keywords": "stdin stdout stderr pipe shell too many open files"
+  },
+  {
+   "track": "os",
+   "sub": "Memory and concurrency in code",
+   "order": 20,
+   "title": "Stack vs heap",
+   "slug": "stack-vs-heap",
+   "level": 1,
+   "keywords": "memory allocation stack overflow leak malloc"
+  },
+  {
+   "track": "os",
+   "sub": "Memory and concurrency in code",
+   "order": 21,
+   "title": "Garbage collection",
+   "slug": "garbage-collection",
+   "level": 2,
+   "keywords": "gc pause memory java python reference counting"
+  },
+  {
+   "track": "os",
+   "sub": "Memory and concurrency in code",
+   "order": 22,
+   "title": "Event loops and non-blocking I/O",
+   "slug": "event-loops-and-non-blocking-i-o",
+   "level": 2,
+   "keywords": "async await epoll node concurrency select"
+  },
+  {
+   "track": "os",
+   "sub": "Servers",
+   "order": 23,
+   "title": "Virtual machines and hypervisors",
+   "slug": "virtual-machines-and-hypervisors",
+   "level": 1,
+   "keywords": "vm virtualisation cloud guest host"
+  },
+  {
+   "track": "os",
+   "sub": "Servers",
+   "order": 24,
+   "title": "Containers, namespaces and cgroups",
+   "slug": "containers-namespaces-and-cgroups",
+   "level": 2,
+   "keywords": "docker kubernetes isolation image"
+  },
+  {
+   "track": "os",
+   "sub": "Servers",
+   "order": 25,
+   "title": "Debugging a slow Linux server",
+   "slug": "debugging-a-slow-linux-server",
+   "level": 3,
+   "keywords": "top load average high cpu memory disk troubleshooting"
+  },
+  {
    "track": "ecommerce",
    "sub": "Business models",
    "order": 1,
@@ -581,6 +851,96 @@
    "slug": "privacy-and-consumer-law",
    "level": 2,
    "keywords": "gdpr dpdp data protection consent"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 16,
+   "title": "Authorise, capture and settle",
+   "slug": "authorise-capture-and-settle",
+   "level": 1,
+   "keywords": "payment flow card hold settlement deducted"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 17,
+   "title": "Payment webhooks and reconciliation",
+   "slug": "payment-webhooks-and-reconciliation",
+   "level": 2,
+   "keywords": "callback money deducted order failed mismatch"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 18,
+   "title": "Refunds and returns",
+   "slug": "refunds-and-returns",
+   "level": 1,
+   "keywords": "money back reversal return policy"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 19,
+   "title": "Double-entry ledgers",
+   "slug": "double-entry-ledgers",
+   "level": 3,
+   "keywords": "accounting debit credit balance wallet bookkeeping"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 20,
+   "title": "Recurring payments and autopay",
+   "slug": "recurring-payments-and-autopay",
+   "level": 2,
+   "keywords": "subscription mandate emandate auto debit rbi"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Money movement",
+   "order": 21,
+   "title": "OTP and 3-D Secure",
+   "slug": "otp-and-3-d-secure",
+   "level": 2,
+   "keywords": "two factor authentication verify card otp bank"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Running a business online",
+   "order": 22,
+   "title": "GST and e-invoices",
+   "slug": "gst-and-e-invoices",
+   "level": 2,
+   "keywords": "tax invoice india hsn irn"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Running a business online",
+   "order": 23,
+   "title": "Seller onboarding and KYC",
+   "slug": "seller-onboarding-and-kyc",
+   "level": 2,
+   "keywords": "verification merchant know your customer aml fraud"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Running a business online",
+   "order": 24,
+   "title": "Marketplace payouts",
+   "slug": "marketplace-payouts",
+   "level": 3,
+   "keywords": "split payment commission vendor settlement route"
+  },
+  {
+   "track": "ecommerce",
+   "sub": "Running a business online",
+   "order": 25,
+   "title": "A/B testing",
+   "slug": "a-b-testing",
+   "level": 2,
+   "keywords": "experiment conversion variant significance"
   },
   {
    "track": "sd",
@@ -988,6 +1348,96 @@
    "keywords": "reward agent policy state"
   },
   {
+   "track": "ml",
+   "sub": "Maths you actually use",
+   "order": 16,
+   "title": "Probability and Bayes theorem",
+   "slug": "probability-and-bayes-theorem",
+   "level": 1,
+   "keywords": "conditional probability base rate prior spam test"
+  },
+  {
+   "track": "ml",
+   "sub": "Maths you actually use",
+   "order": 17,
+   "title": "Vectors and matrices for ML",
+   "slug": "vectors-and-matrices-for-ml",
+   "level": 1,
+   "keywords": "linear algebra dot product matrix multiplication"
+  },
+  {
+   "track": "ml",
+   "sub": "Maths you actually use",
+   "order": 18,
+   "title": "Loss functions",
+   "slug": "loss-functions",
+   "level": 2,
+   "keywords": "mean squared error cross entropy objective"
+  },
+  {
+   "track": "ml",
+   "sub": "Building better models",
+   "order": 19,
+   "title": "Feature engineering",
+   "slug": "feature-engineering",
+   "level": 1,
+   "keywords": "features input columns date transform"
+  },
+  {
+   "track": "ml",
+   "sub": "Building better models",
+   "order": 20,
+   "title": "Hyperparameter tuning",
+   "slug": "hyperparameter-tuning",
+   "level": 2,
+   "keywords": "grid search random search bayesian optimisation"
+  },
+  {
+   "track": "ml",
+   "sub": "Building better models",
+   "order": 21,
+   "title": "ROC, AUC and thresholds",
+   "slug": "roc-auc-and-thresholds",
+   "level": 2,
+   "keywords": "classification curve false positive cutoff"
+  },
+  {
+   "track": "ml",
+   "sub": "Building better models",
+   "order": 22,
+   "title": "Bagging and stacking",
+   "slug": "bagging-and-stacking",
+   "level": 2,
+   "keywords": "ensemble combine models variance"
+  },
+  {
+   "track": "ml",
+   "sub": "Common applications",
+   "order": 23,
+   "title": "Time series forecasting",
+   "slug": "time-series-forecasting",
+   "level": 2,
+   "keywords": "predict future sales trend seasonality"
+  },
+  {
+   "track": "ml",
+   "sub": "Common applications",
+   "order": 24,
+   "title": "Recommender systems",
+   "slug": "recommender-systems",
+   "level": 2,
+   "keywords": "recommendations collaborative filtering netflix suggest"
+  },
+  {
+   "track": "ml",
+   "sub": "Common applications",
+   "order": 25,
+   "title": "Anomaly detection",
+   "slug": "anomaly-detection",
+   "level": 2,
+   "keywords": "outlier fraud unusual isolation forest monitoring"
+  },
+  {
    "track": "genai",
    "sub": "Neural networks",
    "order": 1,
@@ -1123,6 +1573,96 @@
    "keywords": "vllm deployment drift monitoring inference batching gpu graphics card docker"
   },
   {
+   "track": "genai",
+   "sub": "Inside the models",
+   "order": 16,
+   "title": "The transformer end to end",
+   "slug": "the-transformer-end-to-end",
+   "level": 2,
+   "keywords": "architecture encoder decoder attention block"
+  },
+  {
+   "track": "genai",
+   "sub": "Inside the models",
+   "order": 17,
+   "title": "Decoding and sampling",
+   "slug": "decoding-and-sampling",
+   "level": 1,
+   "keywords": "temperature top k top p greedy random output"
+  },
+  {
+   "track": "genai",
+   "sub": "Inside the models",
+   "order": 18,
+   "title": "Reasoning models",
+   "slug": "reasoning-models",
+   "level": 2,
+   "keywords": "thinking chain of thought reasoning effort o1"
+  },
+  {
+   "track": "genai",
+   "sub": "Building reliable AI apps",
+   "order": 19,
+   "title": "Vector databases",
+   "slug": "vector-databases",
+   "level": 2,
+   "keywords": "ann hnsw similarity search embeddings pgvector"
+  },
+  {
+   "track": "genai",
+   "sub": "Building reliable AI apps",
+   "order": 20,
+   "title": "Chunking and reranking",
+   "slug": "chunking-and-reranking",
+   "level": 2,
+   "keywords": "rag retrieval split documents cross encoder"
+  },
+  {
+   "track": "genai",
+   "sub": "Building reliable AI apps",
+   "order": 21,
+   "title": "Context engineering",
+   "slug": "context-engineering",
+   "level": 2,
+   "keywords": "context window agents memory compaction tools"
+  },
+  {
+   "track": "genai",
+   "sub": "Building reliable AI apps",
+   "order": 22,
+   "title": "Prompt caching",
+   "slug": "prompt-caching",
+   "level": 2,
+   "keywords": "cost latency reuse prefix cache"
+  },
+  {
+   "track": "genai",
+   "sub": "Building reliable AI apps",
+   "order": 23,
+   "title": "Evaluating LLM apps",
+   "slug": "evaluating-llm-apps",
+   "level": 3,
+   "keywords": "evals testing judge accuracy regression"
+  },
+  {
+   "track": "genai",
+   "sub": "Using AI at work",
+   "order": 24,
+   "title": "AI coding assistants",
+   "slug": "ai-coding-assistants",
+   "level": 1,
+   "keywords": "copilot claude code agent ide review"
+  },
+  {
+   "track": "genai",
+   "sub": "Using AI at work",
+   "order": 25,
+   "title": "Open models and licences",
+   "slug": "open-models-and-licences",
+   "level": 1,
+   "keywords": "open weights apache mit llama licence hugging face"
+  },
+  {
    "track": "robotics",
    "sub": "Geometry and motion",
    "order": 1,
@@ -1256,6 +1796,96 @@
    "slug": "robot-learning-and-embodied-ai",
    "level": 3,
    "keywords": "reinforcement sim to real imitation vla manipulation locomotion"
+  },
+  {
+   "track": "robotics",
+   "sub": "Navigation and manipulation",
+   "order": 16,
+   "title": "Occupancy grids and costmaps",
+   "slug": "occupancy-grids-and-costmaps",
+   "level": 2,
+   "keywords": "map grid obstacle inflation navigation"
+  },
+  {
+   "track": "robotics",
+   "sub": "Navigation and manipulation",
+   "order": 17,
+   "title": "Navigation with Nav2",
+   "slug": "navigation-with-nav2",
+   "level": 2,
+   "keywords": "nav2 autonomous navigation ros planner controller"
+  },
+  {
+   "track": "robotics",
+   "sub": "Navigation and manipulation",
+   "order": 18,
+   "title": "Arm planning with MoveIt",
+   "slug": "arm-planning-with-moveit",
+   "level": 2,
+   "keywords": "moveit manipulation pick place motion planning arm"
+  },
+  {
+   "track": "robotics",
+   "sub": "Navigation and manipulation",
+   "order": 19,
+   "title": "Behaviour trees",
+   "slug": "behaviour-trees",
+   "level": 2,
+   "keywords": "task logic state machine decision making"
+  },
+  {
+   "track": "robotics",
+   "sub": "Navigation and manipulation",
+   "order": 20,
+   "title": "Jacobians and singularities",
+   "slug": "jacobians-and-singularities",
+   "level": 3,
+   "keywords": "velocity kinematics joint speed matrix"
+  },
+  {
+   "track": "robotics",
+   "sub": "Robots in the real world",
+   "order": 21,
+   "title": "Launch files and recordings",
+   "slug": "launch-files-and-recordings",
+   "level": 1,
+   "keywords": "ros2 launch bag parameters replay"
+  },
+  {
+   "track": "robotics",
+   "sub": "Robots in the real world",
+   "order": 22,
+   "title": "Quality of service in ROS 2",
+   "slug": "quality-of-service-in-ros-2",
+   "level": 3,
+   "keywords": "qos reliability durability history dds"
+  },
+  {
+   "track": "robotics",
+   "sub": "Robots in the real world",
+   "order": 23,
+   "title": "Robot safety",
+   "slug": "robot-safety",
+   "level": 1,
+   "keywords": "standard iso 10218 emergency stop cobot risk"
+  },
+  {
+   "track": "robotics",
+   "sub": "Robots in the real world",
+   "order": 24,
+   "title": "Drone flight control",
+   "slug": "drone-flight-control",
+   "level": 2,
+   "keywords": "px4 quadcopter uav autopilot attitude"
+  },
+  {
+   "track": "robotics",
+   "sub": "Robots in the real world",
+   "order": 25,
+   "title": "Robot fleets",
+   "slug": "robot-fleets",
+   "level": 3,
+   "keywords": "multi robot rmf traffic coordination warehouse"
   }
  ]
 }
