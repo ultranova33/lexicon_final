@@ -237,3 +237,9 @@ MSE|Mean Squared Error|The average of the squared misses.
 ARIMA|AutoRegressive Integrated Moving Average|A classic family of forecasting models.
 MIT|Massachusetts Institute of Technology|Also the name of a short, permissive software licence from there.
 ANN|Approximate Nearest Neighbour|Fast search for close vectors that may miss a few.
+SRDF|Semantic Robot Description Format|Extra information about a robot, such as named joint groups.
+PX4|PX4 Autopilot|An open source flight control system.
+YAML|YAML Ain't Markup Language|A readable format for settings files.
+AMCL|Adaptive Monte Carlo Localization|A particle filter that finds a robot on a known map.
+RMF|Robotics Middleware Framework|Software that helps robot fleets share a space.
+ISO|International Organization for Standardization|The body that publishes international standards.
