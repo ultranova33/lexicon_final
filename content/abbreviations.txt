@@ -235,3 +235,5 @@ AML|Anti Money Laundering|Measures to stop criminal money being disguised.
 MAE|Mean Absolute Error|The average size of the misses.
 MSE|Mean Squared Error|The average of the squared misses.
 ARIMA|AutoRegressive Integrated Moving Average|A classic family of forecasting models.
+MIT|Massachusetts Institute of Technology|Also the name of a short, permissive software licence from there.
+ANN|Approximate Nearest Neighbour|Fast search for close vectors that may miss a few.
