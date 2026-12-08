@@ -30,16 +30,19 @@ describe('content', () => {
 });
 
 describe('picks', () => {
-  it('follows the daily topic in order, then moves on', () => {
-    const line = topics.filter((t) => t.track === 'dbms');
-    expect(todaysPick(topics, tracks, 'dbms', new Set()).slug).toBe(line[0].slug);
-    expect(todaysPick(topics, tracks, 'dbms', new Set([line[0].slug])).slug).toBe(line[1].slug);
-    expect(todaysPick(topics, tracks, 'dbms', new Set(line.map((t) => t.slug))).track).not.toBe('dbms');
+  it('suggests a different topic each day, at its earliest unread stop', () => {
+    const days = tracks.map((_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
+    expect(new Set(days.map((d) => todaysPick(topics, tracks, d, new Set()).track)).size).toBe(tracks.length);
+    const first = todaysPick(topics, tracks, days[0], new Set());
+    const line = topics.filter((t) => t.track === first.track);
+    expect(first.slug).toBe(line[0].slug);
+    expect(todaysPick(topics, tracks, days[0], new Set([line[0].slug])).slug).toBe(line[1].slug);
+    expect(todaysPick(topics, tracks, days[0], new Set(line.map((t) => t.slug))).track).not.toBe(first.track);
   });
   it('never has skipped stops on today\'s card when read in order', () => {
     const read = new Set<string>();
     for (let i = 0; i < 40; i++) {
-      const pick = todaysPick(topics, tracks, 'os', read);
+      const pick = todaysPick(topics, tracks, '2026-12-08', read);
       expect(skippedStops(topics, pick, read)).toHaveLength(0);
       read.add(pick.slug);
     }
@@ -64,7 +67,7 @@ describe('picks', () => {
 });
 
 describe('offline progress', () => {
-  const state: State = { user: { username: 'u', track: 'os', timezone: 'Asia/Kolkata', reminders: DEFAULT_REMINDERS }, reads: [], weak: [], pushKey: null };
+  const state: State = { user: { username: 'u', timezone: 'Asia/Kolkata', reminders: DEFAULT_REMINDERS }, reads: [], weak: [], pushKey: null };
   it('shows queued reads and weak spots before the server has them', () => {
     const at = Date.parse('2026-12-09T10:00:00+05:30');
     const next = applyPending(state, [

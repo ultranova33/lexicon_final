@@ -1,6 +1,5 @@
 import { DEFAULT_REMINDERS } from '@/lib/rules';
 import { hashSecret, newRecoveryCode, startSession } from '@/lib/server/auth';
-import { isTrack } from '@/lib/server/content';
 import { db } from '@/lib/server/db';
 import { fail, json, open } from '@/lib/server/http';
 import { users } from '@/lib/server/schema';
@@ -15,7 +14,6 @@ export const POST = open(async (body) => {
     username,
     passwordHash: await hashSecret(body.password),
     recoveryHash: await hashSecret(recoveryCode),
-    track: isTrack(body.track) ? body.track : 'networking',
     timezone: validTimeZone(body.timezone) ? body.timezone : 'Asia/Kolkata',
     reminders: DEFAULT_REMINDERS,
   }).onConflictDoNothing().returning({ id: users.id });

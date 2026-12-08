@@ -57,7 +57,7 @@ export const POST = (req: Request) =>
       const claimed = await db().insert(notificationLog).values({ userId: user.id, slot, localDay: today }).onConflictDoNothing().returning();
       if (!claimed.length) continue;
 
-      const pick = todaysPick(content.topics, content.tracks, user.track, new Set(mine.map((r) => r.slug)));
+      const pick = todaysPick(content.topics, content.tracks, today, new Set(mine.map((r) => r.slug)));
       const info = { title: pick.title, hook: content.articles[pick.slug].hook, streak: evaluateStreak(mine.map((r) => r.day), today).streak };
       const payload = slot === 'pause'
         ? { title: 'Lexicon', body: PAUSE_TEXT, url: '/' }

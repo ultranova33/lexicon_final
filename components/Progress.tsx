@@ -11,7 +11,9 @@ export default function Progress(props: Props) {
   const [view, setView] = useState(memory.progress.view);
   const [, setDrawn] = useState(0);
   const box = useRef<HTMLDivElement>(null);
-  const track = memory.progress.track || state.user.track;
+  // open on the topic read most recently
+  const last = [...state.reads].sort((a, b) => b.at - a.at)[0];
+  const track = memory.progress.track || props.content.topics.find((t) => t.slug === last?.slug)?.track || props.content.tracks[0].id;
   const redraw = () => setDrawn((n) => n + 1);
   const show = (v: 'map' | 'calendar') => { memory.progress.view = v; delete memory.scroll.progress; setView(v); };
 
@@ -47,9 +49,8 @@ export default function Progress(props: Props) {
 // x positions make the S bend
 const W = 316, X = [52, 104, 264, 212], HEAD = 52, ROW = 72;
 
-function FlowMap({ content, state, store, nav, track, redraw }: Props & { track: string; redraw: () => void }) {
+function FlowMap({ content, state, nav, track, redraw }: Props & { track: string; redraw: () => void }) {
   const p = useProgress(state);
-  const [error, setError] = useState('');
   const tr = content.tracks.find((t) => t.id === track)!;
   const line = content.topics.filter((t) => t.track === track);
   const done = line.filter((t) => p.read.has(t.slug)).length;
@@ -99,11 +100,6 @@ function FlowMap({ content, state, store, nav, track, redraw }: Props & { track:
     }
   }
 
-  const makeDaily = async () => {
-    setError('');
-    try { await store.savePrefs({ track }); } catch (e) { setError((e as Error).message); }
-  };
-
   return (
     <>
       <Scroller selected={track}>
@@ -117,10 +113,6 @@ function FlowMap({ content, state, store, nav, track, redraw }: Props & { track:
       <div className="summary" style={{ '--c': tr.color } as React.CSSProperties}>
         <div className="row"><b>{tr.name}</b><span className="small">{done} of {line.length} read</span></div>
         <div className="mini"><i style={{ width: `${(done / line.length) * 100}%` }} /></div>
-        {state.user.track === track
-          ? <span className="small">Your daily topic</span>
-          : <button className="link" onClick={makeDaily}>Make this my daily topic</button>}
-        {error && <p className="error" role="alert">{error}</p>}
       </div>
       <div className="flow" style={{ '--c': tr.color, height: y } as React.CSSProperties}>
         <svg width={W} height={y} aria-hidden="true">

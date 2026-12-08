@@ -55,6 +55,9 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 43. **Reading design:** Literata for article text, calmer weights, warm neutrals, tighter corners. No paper texture. Surprise Me shows only the die.
 44. **Robotics topic:** 15 articles added, 135 in total.
 
+45. **Daily topic removed** from signup, settings and the map. Readers are free to choose; Home suggests from a different topic each day. Replaces the daily topic in amendment 37.
+46. **Ten more articles per topic** except System design (already 30): 205 in total.
+
 ## Original spec
 
 

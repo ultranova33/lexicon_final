@@ -8,7 +8,7 @@ import { post } from './store';
 
 const SLOT_NAMES = { morning: 'Morning', evening: 'Evening', night: 'Night' };
 
-export default function Profile({ content, state, store, onClose }: Pick<Props, 'content' | 'state' | 'store'> & { onClose: () => void }) {
+export default function Profile({ state, store, onClose }: Pick<Props, 'state' | 'store'> & { onClose: () => void }) {
   const p = useProgress(state);
   const install = useInstall();
   const [theme, choose] = useState<Theme>(savedTheme);
@@ -60,12 +60,6 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
             </button>
           ))}
         </span>
-      </div>
-      <div className="row line">
-        <span>Daily topic</span>
-        <select className="time" value={state.user.track} aria-label="Daily topic" onChange={(e) => attempt(() => store.savePrefs({ track: e.target.value }), 'Saved.')}>
-          {content.tracks.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-        </select>
       </div>
       <div className="row line">
         <span>Streak freeze</span>

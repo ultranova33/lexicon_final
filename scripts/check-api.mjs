@@ -35,7 +35,7 @@ try {
   assert.equal((await stranger('/api/signup', { username: names[0], password }, { Origin: 'https://evil.example' })).status, 403);
   ok('logged out readers get nothing, other origins are blocked');
 
-  const made = await a('/api/signup', { username: names[0].toUpperCase(), password, track: 'dbms', timezone: 'Asia/Kolkata' });
+  const made = await a('/api/signup', { username: names[0].toUpperCase(), password, timezone: 'Asia/Kolkata' });
   assert.equal(made.status, 200);
   assert.match(made.data.recoveryCode, /^\w{4}-\w{4}-\w{4}$/);
   assert.match(made.set, /HttpOnly/i);
@@ -67,11 +67,6 @@ try {
   assert.equal((await b('/api/state')).data.reads.length, 0);
   assert.equal((await b('/api/sync', send)).status, 409);
   ok('one reader cannot see or change another');
-
-  assert.equal((await a('/api/prefs', { track: 'os' })).status, 200);
-  assert.equal((await a('/api/prefs', { track: 'nope' })).status, 400);
-  assert.equal((await a('/api/state')).data.user.track, 'os');
-  ok('daily topic is saved');
 
   assert.equal((await a('/api/push', { endpoint: 'https://localhost/steal', keys: { p256dh: 'a', auth: 'b' } })).status, 400);
   assert.equal((await a('/api/report', { slug: 'acid-properties', note: 'check run, please ignore' })).status, 200);

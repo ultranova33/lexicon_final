@@ -7,7 +7,7 @@ import { Page, useProgress, type Props } from './shared';
 
 export default function Home({ content, state, store, nav, onProfile }: Props & { onProfile: () => void }) {
   const p = useProgress(state);
-  const pick = todaysPick(content.topics, content.tracks, state.user.track, p.read);
+  const pick = todaysPick(content.topics, content.tracks, p.today, p.read);
   const article = content.articles[pick.slug];
   const track = content.tracks.find((t) => t.id === pick.track)!;
   const byte = dailyByte(content.topics, p.today, pick.slug);
@@ -55,6 +55,7 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
             <p className="meta" style={{ '--c': track.color } as React.CSSProperties}><i className="dotc" />{track.name} · {article.minutes} min</p>
             <h2 className="hook">{article.hook}</h2>
             <button className="btn primary" onClick={() => nav.go(`read/${pick.slug}`, 'home')}>Start reading {I.arrow}</button>
+            <button className="text" onClick={() => nav.go('explore')}>Pick something else</button>
           </div>
         </div>
       )}

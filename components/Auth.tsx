@@ -11,7 +11,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
   const [mode, setMode] = useState<Mode>('signup');
   // on iPhone the installed app keeps its own login, so install comes before signup
   const [installFirst, setInstallFirst] = useState(() => isIos() && !isInstalled());
-  const [form, setForm] = useState({ username: '', password: '', code: '', track: content.tracks[0].id });
+  const [form, setForm] = useState({ username: '', password: '', code: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [recovery, setRecovery] = useState('');
@@ -71,11 +71,6 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
         <label className="field">{mode === 'recover' ? 'New password' : 'Password'}
           <input type="password" value={form.password} onChange={set('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={8} />
         </label>
-        {mode === 'signup' && (
-          <label className="field">Start with
-            <select value={form.track} onChange={set('track')}>{content.tracks.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-          </label>
-        )}
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn primary" type="submit" disabled={busy}>
           {busy ? 'One moment' : mode === 'signup' ? 'Create account' : mode === 'login' ? 'Log in' : 'Set new password'}

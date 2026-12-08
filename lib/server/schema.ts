@@ -11,6 +11,7 @@ export const users = pgTable('users', {
   username: text('username').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   recoveryHash: text('recovery_hash').notNull(),
+  // no longer used: readers are not tied to a topic. Kept so the live table needs no migration.
   track: text('track').notNull().default('networking'),
   timezone: text('timezone').notNull().default('Asia/Kolkata'),
   reminders: jsonb('reminders').$type<Reminders>().notNull(),

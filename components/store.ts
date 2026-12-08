@@ -134,7 +134,7 @@ export function useStore() {
     void refresh();
   }, [refresh]);
 
-  const savePrefs = useCallback(async (change: Partial<Pick<State['user'], 'track' | 'reminders'>>) => {
+  const savePrefs = useCallback(async (change: Pick<State['user'], 'reminders'>) => {
     await post('/api/prefs', change);
     setServer((s) => {
       if (!s) return s;

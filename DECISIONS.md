@@ -7,7 +7,7 @@ Choices made where the spec left room, or where a simpler option won.
 3. **Streak and freeze are computed from the reads**, so there is no `streak_days` or `freezes` column to drift out of step. The server records which day each read counts for; one tested module applies the rule on server and device.
 4. **Offline reads queue on the device** and sync later. Each has an id, so sending twice counts once. Reads older than 60 days are not accepted.
 5. **Weak spots** are quiz questions answered wrong. A right answer later clears them. The revision round takes the oldest mistakes first, then random questions from articles already read.
-6. **Today's card follows one "daily topic" in order**, chosen at signup and changeable from the map or settings.
+6. **No daily topic** (owner, 2026-12-08). Today's card suggests a different topic each day, at its earliest unread stop, with "Pick something else". The unused `track` column stays in the database.
 7. **The route popup opens by itself only on a jump ahead** (from Explore, Surprise Me or the map).
 8. **All articles are shown** with no checking label (owner, 2026-12-08), although most were not compared with sources. This relaxes amendment 4. "Report an error" is on every article.
 9. **Article length stays as it is** (owner, 2026-12-08), about 300 words.

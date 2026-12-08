@@ -16,7 +16,7 @@ export type Reminders = Record<Slot, { on: boolean; time: string }>;
 
 export type Read = { slug: string; day: string; at: number };
 export type Weak = { slug: string; q: number; at: number };
-export type Profile = { username: string; track: string; timezone: string; reminders: Reminders };
+export type Profile = { username: string; timezone: string; reminders: Reminders };
 export type State = { user: Profile; reads: Read[]; weak: Weak[]; pushKey: string | null };
 
 /** Things that happen on the device, possibly offline, and are sent to the server later. */

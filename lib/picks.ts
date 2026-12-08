@@ -1,12 +1,19 @@
 import { dayNumber } from './day';
 import type { Topic, Track, Weak } from './types';
 
-/** Today's card follows the reader's topic in order, so it never skips a stop. */
-export function todaysPick(topics: Topic[], tracks: Track[], current: string, read: Set<string>): Topic {
-  const start = Math.max(0, tracks.findIndex((t) => t.id === current));
+/** The next unread stop on one topic's line. */
+export function nextUnread(topics: Topic[], track: string, read: Set<string>): Topic | undefined {
+  return topics.filter((t) => t.track === track).sort((a, b) => a.order - b.order).find((t) => !read.has(t.slug));
+}
+
+/**
+ * Today's suggestion. Nobody is tied to a topic: it moves to a different one each day,
+ * and always offers that topic's earliest unread stop. The reader is free to pick anything else.
+ */
+export function todaysPick(topics: Topic[], tracks: Track[], day: string, read: Set<string>): Topic {
+  const start = dayNumber(day) % tracks.length;
   for (let i = 0; i < tracks.length; i++) {
-    const track = tracks[(start + i) % tracks.length].id;
-    const next = topics.filter((t) => t.track === track).sort((a, b) => a.order - b.order).find((t) => !read.has(t.slug));
+    const next = nextUnread(topics, tracks[(start + i) % tracks.length].id, read);
     if (next) return next;
   }
   return topics[0];

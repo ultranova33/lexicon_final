@@ -12,7 +12,7 @@ export async function loadState(user: User): Promise<State> {
     db().select().from(weak).where(eq(weak.userId, user.id)),
   ]);
   return {
-    user: { username: user.username, track: user.track, timezone: user.timezone, reminders: user.reminders },
+    user: { username: user.username, timezone: user.timezone, reminders: user.reminders },
     reads: done.map((r) => ({ slug: r.slug, day: r.localDay, at: r.completedAt.getTime() })),
     weak: wrong.map((w) => ({ slug: w.slug, q: w.questionIndex, at: w.wrongAt.getTime() })),
     pushKey: process.env.VAPID_PUBLIC_KEY ?? null,

@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { localDay } from '@/lib/day';
 import { makeInline, renderBody } from '@/lib/markdown';
-import { skippedStops, todaysPick } from '@/lib/picks';
+import { nextUnread, skippedStops, todaysPick } from '@/lib/picks';
 import { minimumSeconds } from '@/lib/rules';
 import { celebration } from '@/lib/streak';
 import type { Article, Topic } from '@/lib/types';
@@ -195,7 +196,8 @@ const CONFETTI = ['#FFC53D', '#2BD49A', '#FBF5E9', '#FF8A8A'];
 
 function Finished({ content, state, nav, article, party }: Pick<Props, 'content' | 'state' | 'nav'> & { article: Article; party: number }) {
   const read = new Set(state.reads.map((r) => r.slug)).add(article.slug);
-  const next = todaysPick(content.topics, content.tracks, state.user.track, read);
+  // carry on along the line just read, if it has more
+  const next = nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, localDay(Date.now(), state.user.timezone), read);
   return (
     <div className="win" role="dialog" aria-modal="true" aria-label="Article finished">
       <div className="mid">
