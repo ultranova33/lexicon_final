@@ -149,6 +149,7 @@ export function useStore() {
     await post('/api/logout', { endpoint: subscription?.endpoint });
     await subscription?.unsubscribe().catch(() => {});
     localStorage.removeItem(STATE);
+    localStorage.removeItem('lx.push');
     setServer(null);
     setStatus('out');
   }, []);

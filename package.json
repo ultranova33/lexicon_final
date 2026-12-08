@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:setup": "node scripts/db-setup.mjs",
-    "check:api": "node scripts/check-api.mjs"
+    "check:api": "node scripts/check-api.mjs",
+    "check:reminders": "node scripts/check-reminders.mjs"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

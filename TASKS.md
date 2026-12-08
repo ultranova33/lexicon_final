@@ -29,7 +29,8 @@
 ## 5. Reminders and offline
 - [x] Manifest, service worker, offline reading, reminder settings and sender (tested rules)
 - [ ] Supabase Cron set up (needs the live address)
-- [ ] Push verified on installed iPhone and Android
+- [x] Phone fixes, test-reminder button, service worker tests, local sender check
+- [ ] Push verified on installed iPhone and Android (needs the live site; steps in README)
 
 ## 6. Android APK
 - [ ] Signed APK, assetlinks, download link (needs the live address)
@@ -38,7 +39,7 @@
 Articles ship as a static file, so there is no seed step.
 - [x] All 120 articles written; validator passes (checked: false)
 - [x] Code samples that can run here were run; links checked
-- [ ] Source-by-source checking pass: key facts of 7 networking articles compared with their sources, plus 6 updated from the owner's links; none marked checked, because not every sentence was compared
+- [ ] Source-by-source checking pass (owner: stop here, do not check the other 113): key facts of 7 networking articles compared with their sources, plus 6 updated from the owner's links; none marked checked, because not every sentence was compared
 - [ ] Running count: 120 written / 0 checked
 
 ## 8. Final polish

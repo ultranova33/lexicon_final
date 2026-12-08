@@ -38,6 +38,8 @@ export function useInstall() {
   return available ? async () => { await pendingInstall?.prompt(); pendingInstall = null; setAvailable(false); } : null;
 }
 
+const PUSH_FLAG = 'lx.push'; // set while reminders are wanted on this device
+
 export type PushStatus = 'on' | 'off' | 'blocked' | 'install-first' | 'unsupported';
 
 export async function pushStatus(): Promise<PushStatus> {
@@ -55,14 +57,35 @@ const keyBytes = (base64: string) =>
 /** Call from a button tap: iPhone only asks for permission then. */
 export async function enablePush(publicKey: string) {
   if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications were not allowed.');
+  await subscribe(publicKey);
+}
+
+async function subscribe(publicKey: string) {
   const registration = await navigator.serviceWorker.ready;
   const subscription =
     (await registration.pushManager.getSubscription()) ??
     (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }));
   await post('/api/push', subscription.toJSON());
+  localStorage.setItem(PUSH_FLAG, publicKey);
+}
+
+/**
+ * Phones sometimes replace or drop a subscription. Each time the app opens, tell the server
+ * the current one, so reminders keep arriving.
+ */
+export async function refreshPush(publicKey: string) {
+  if (!localStorage.getItem(PUSH_FLAG) || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (await navigator.serviceWorker?.getRegistration()) await subscribe(publicKey); // no prompt without a tap
+}
+
+export async function sendTestPush() {
+  const subscription = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+  if (!subscription) throw new Error('Turn reminders on for this device first.');
+  await post('/api/push', { test: true, endpoint: subscription.endpoint });
 }
 
 export async function disablePush() {
+  localStorage.removeItem(PUSH_FLAG);
   const subscription = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
   if (!subscription) return;
   await post('/api/push', { remove: true, endpoint: subscription.endpoint });

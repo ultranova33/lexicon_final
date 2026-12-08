@@ -1,5 +1,5 @@
 // Offline reading and push reminders. Hand written on purpose: small and easy to follow.
-const CACHE = 'lexicon-v1';
+const CACHE = 'lexicon-v2';
 const ALWAYS = ['/', '/data/content.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 // Download the whole app and every article on install, so it opens with no signal.
@@ -80,8 +80,9 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title || 'Lexicon', {
       body: data.body || "Today's read is ready.",
       icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
+      badge: '/icons/badge-96.png',
       tag: 'lexicon-reminder',
+      renotify: true, // a newer reminder should still alert
       data: { url: data.url || '/' },
     }),
   );
@@ -96,8 +97,9 @@ self.addEventListener('notificationclick', (event) => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (windows) => {
       const open = windows[0];
       if (!open) return self.clients.openWindow(target.href);
-      await open.focus();
-      return open.navigate(target.href).catch(() => self.clients.openWindow(target.href));
+      // ask the running app to move: navigating a window from here is unreliable on iPhone
+      open.postMessage({ type: 'lexicon-open', hash: target.hash });
+      return open.focus().catch(() => self.clients.openWindow(target.href));
     }),
   );
 });

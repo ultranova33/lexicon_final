@@ -1,13 +1,13 @@
 // Called every 15 minutes by Supabase Cron (db/cron.sql) with a secret header.
-import { eq, inArray } from 'drizzle-orm';
+import { inArray } from 'drizzle-orm';
 import crypto from 'node:crypto';
-import webpush from 'web-push';
 import { dayNumber, localDay, wallClock } from '@/lib/day';
 import { todaysPick } from '@/lib/picks';
 import { dueReminder, PAUSE_TEXT, reminderText } from '@/lib/reminders';
 import { content } from '@/lib/server/content';
 import { db } from '@/lib/server/db';
 import { fail, guard, json } from '@/lib/server/http';
+import { pushReady, sendPush } from '@/lib/server/push';
 import { notificationLog, pushSubscriptions, reads, users } from '@/lib/server/schema';
 import { evaluateStreak } from '@/lib/streak';
 
@@ -24,14 +24,11 @@ function authorised(req: Request) {
 export const POST = (req: Request) =>
   guard(async () => {
     if (!authorised(req)) return fail('Not allowed.', 401);
-    const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, APP_URL } = process.env;
-    if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return fail('Push keys are not set.', 500);
-    const subject = APP_URL?.startsWith('https://') ? APP_URL : 'https://lexicon.invalid';
-    webpush.setVapidDetails(subject, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+    if (!pushReady()) return fail('Push keys are not set.', 500);
 
     const subs = await db().select().from(pushSubscriptions);
     const ids = [...new Set(subs.map((s) => s.userId))];
-    if (!ids.length) return json({ sent: 0 });
+    if (!ids.length) return json({ sent: 0, removed: 0, failed: [] });
     const [people, done, log] = await Promise.all([
       db().select().from(users).where(inArray(users.id, ids)),
       db().select({ userId: reads.userId, slug: reads.slug, day: reads.localDay }).from(reads).where(inArray(reads.userId, ids)),
@@ -40,6 +37,8 @@ export const POST = (req: Request) =>
 
     const now = Date.now();
     let sent = 0;
+    let removed = 0;
+    const failed: (number | null)[] = [];
     for (const user of people) {
       const today = localDay(now, user.timezone);
       const mine = done.filter((r) => r.userId === user.id);
@@ -60,20 +59,16 @@ export const POST = (req: Request) =>
 
       const pick = todaysPick(content.topics, content.tracks, user.track, new Set(mine.map((r) => r.slug)));
       const info = { title: pick.title, hook: content.articles[pick.slug].hook, streak: evaluateStreak(mine.map((r) => r.day), today).streak };
-      const payload = JSON.stringify(
-        slot === 'pause'
-          ? { title: 'Lexicon', body: PAUSE_TEXT, url: '/' }
-          : { title: 'Lexicon', body: reminderText(slot, today, info), url: `/#/read/${pick.slug}` },
-      );
+      const payload = slot === 'pause'
+        ? { title: 'Lexicon', body: PAUSE_TEXT, url: '/' }
+        : { title: 'Lexicon', body: reminderText(slot, today, info), url: `/#/read/${pick.slug}` };
       for (const sub of subs.filter((s) => s.userId === user.id)) {
-        try {
-          await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 3600 });
-          sent++;
-        } catch (error) {
-          const status = (error as { statusCode?: number }).statusCode;
-          if (status === 404 || status === 410) await db().delete(pushSubscriptions).where(eq(pushSubscriptions.endpoint, sub.endpoint));
-        }
+        const result = await sendPush(sub, payload);
+        if (result.ok) sent++;
+        else if (result.gone) removed++;
+        else failed.push(result.status);
       }
     }
-    return json({ sent });
+    // the counts show up in the cron log, which is the first place to look if reminders stop
+    return json({ sent, removed, failed });
   });

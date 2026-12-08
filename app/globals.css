@@ -246,3 +246,8 @@ details p,details a{display:block;margin-top:8px;font-size:15px;line-height:1.5;
 .why.yes{color:var(--green)}.why.no{color:var(--red)}
 :root.dark .why.yes{color:#6FD6A0}:root.dark .why.no{color:#FF8A80}
 .sheet:focus,.sheet:focus-visible{outline:none}
+/* phones */
+button,a,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sheet{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.win{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.win{padding-left:calc(50% - 200px);padding-right:calc(50% - 200px)}}

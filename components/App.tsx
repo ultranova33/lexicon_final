@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Content } from '@/lib/types';
 import Auth from './Auth';
 import { Chip } from './art';
+import { refreshPush } from './device';
 import Explore from './Explore';
 import Home from './Home';
 import { forgetScreens, useNav } from './nav';
@@ -36,6 +37,22 @@ export default function App() {
   }, [loadContent]);
 
   useEffect(() => { setProfile(false); }, [route.page]);
+
+  // a tapped reminder opens its article in the app that is already running
+  const { go } = nav;
+  useEffect(() => {
+    const open = (event: MessageEvent) => {
+      if (event.data?.type !== 'lexicon-open') return;
+      go(String(event.data.hash || '').replace(/^#\/?/, '') || 'home', 'link');
+    };
+    navigator.serviceWorker?.addEventListener('message', open);
+    return () => navigator.serviceWorker?.removeEventListener('message', open);
+  }, [go]);
+
+  const pushKey = store.state?.pushKey;
+  useEffect(() => {
+    if (pushKey) refreshPush(pushKey).catch(() => {}); // offline is fine, it retries next time
+  }, [pushKey]);
 
   if (broken || store.status === 'unreachable') {
     return (

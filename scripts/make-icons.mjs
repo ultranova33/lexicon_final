@@ -12,3 +12,7 @@ for (const [name, size, scale] of [['icon-192', 192, 1], ['icon-512', 512, 1], [
   await sharp(Buffer.from(svg(size, scale))).png().toFile(`public/icons/${name}.png`);
   console.log(name);
 }
+// Android draws the status bar badge from the transparency alone, so it needs a plain white shape
+const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 100 100"><mask id="m"><rect width="100" height="100" fill="#000"/><g fill="#fff">${pins}<rect x="20" y="20" width="60" height="60" rx="13"/></g><path d="M34 47q7-10 14 0M52 47q7-10 14 0" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M38 56q12 18 24 0z" fill="#000"/></mask><rect width="100" height="100" fill="#fff" mask="url(#m)"/></svg>`;
+await sharp(Buffer.from(badge)).png().toFile('public/icons/badge-96.png');
+console.log('badge-96');

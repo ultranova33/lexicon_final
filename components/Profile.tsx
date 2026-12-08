@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { SLOTS } from '@/lib/rules';
 import type { Reminders } from '@/lib/types';
-import { disablePush, enablePush, isInstalled, isIos, pushStatus, savedTheme, setTheme, useInstall, type PushStatus, type Theme } from './device';
+import { disablePush, enablePush, isInstalled, isIos, pushStatus, savedTheme, sendTestPush, setTheme, useInstall, type PushStatus, type Theme } from './device';
 import { Sheet, useProgress, type Props } from './shared';
 import { post } from './store';
 
@@ -81,6 +81,10 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
         {(push === 'on' || push === 'off') && (
           <button className={`btn ${push === 'off' ? 'primary' : ''}`} onClick={toggle}>{push === 'on' ? 'Turn off on this device' : 'Turn on reminders'}</button>
         )}
+        {push === 'on' && (
+          <button className="link" onClick={() => attempt(sendTestPush, 'Sent. It should arrive within a few seconds.')}>Send a test reminder</button>
+        )}
+        {message && <p className="small" role="status">{message}</p>}
         {SLOTS.map((slot) => (
           <div className="row" key={slot}>
             <label className="switch">
@@ -92,7 +96,6 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
           </div>
         ))}
       </div>
-      {message && <p className="small" role="status">{message}</p>}
 
       {!isInstalled() && (
         <div className="line" style={{ paddingTop: 14 }}>

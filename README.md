@@ -23,6 +23,7 @@ npm run content      # validates all articles
 npm run typecheck
 npm test             # streak, freeze, reminder, revision, search and input rules
 npm run check:api    # accounts and saved progress, against a running app and the database
+npm run check:reminders  # the reminder sender, local app only
 ```
 
 ## Put it online (Vercel)
@@ -36,6 +37,19 @@ npm run check:api    # accounts and saved progress, against a running app and th
 
 - **iPhone:** open the site in Safari, Share, Add to Home Screen. Sign up inside the installed app. Reminders need iOS 16.4 or newer.
 - **Android:** open in Chrome and choose Install app.
+### Check reminders on a real phone
+
+Do this after the site is live, on one iPhone and one Android phone.
+
+1. Install the app (steps above), open it from the home screen and log in.
+2. Open settings (your initial, top right) and tap **Turn on reminders**. Allow notifications.
+3. Tap **Send a test reminder**. It should appear within a few seconds. If it fails, the message shows the push service's code.
+4. Lock the phone, send another, and tap it. Lexicon should open.
+5. Set a reminder time a few minutes ahead and do not read that day. It should arrive within 15 minutes of that time (needs `db/cron.sql`).
+6. Read an article, then set another time ahead. Nothing should arrive.
+
+If scheduled reminders do not arrive but the test does, look at the cron job: `select * from cron.job_run_details order by start_time desc limit 5;`
+
 - **Android APK:** needs the live address first. Then `npx @bubblewrap/cli init --manifest https://<your-site>/manifest.webmanifest` and `npx @bubblewrap/cli build`. Put the signing fingerprint in `public/.well-known/assetlinks.json`. Back up the keystore and never commit it.
 
 ## Layout
