@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.lexicon_final.twa",
+      "sha256_cert_fingerprints": ["F9:3D:1B:53:0F:53:4F:31:1A:21:86:FF:79:50:83:78:2A:36:3A:69:02:94:D5:19:31:8F:3B:B3:D5:C3:F8:70"]
+    }
+  }
+]
