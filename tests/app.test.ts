@@ -84,8 +84,9 @@ describe('server input checks', () => {
   const minutes = (slug: string) => (slug === 'x' ? 3 : null);
   const read = { id: 'abcdefgh', type: 'read', slug: 'x', at: now, seconds: 80, wrong: [], right: [0, 1] };
   it('accepts a real read', () => expect(parseEvent(read, minutes, now)).toMatchObject({ slug: 'x' }));
+  it('accepts a very quick read, there is no minimum time', () => expect(parseEvent({ ...read, seconds: 2 }, minutes, now)).toMatchObject({ seconds: 2 }));
   it.each([
-    ['too fast', { seconds: 30 }],
+    ['negative time', { seconds: -1 }],
     ['quiz not answered', { right: [0] }],
     ['same question twice', { right: [0, 0] }],
     ['unknown article', { slug: 'nope' }],

@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { localDay } from '@/lib/day';
 import { makeInline, renderBody } from '@/lib/markdown';
 import { nextUnread, skippedStops, todaysPick } from '@/lib/picks';
-import { minimumSeconds } from '@/lib/rules';
 import { celebration } from '@/lib/streak';
 import type { Article, Topic } from '@/lib/types';
 import { Chip, I } from './art';
@@ -49,10 +48,9 @@ export default function Reader({ content, state, store, nav, topic, article }: P
   }, []);
 
   const left = [0, 1].filter((i) => answers[i] === undefined).length;
-  const wait = Math.max(0, minimumSeconds(article.minutes) - seconds);
-  const ready = scroll.reached && left === 0 && wait === 0;
+  const ready = scroll.reached && left === 0;
   const label = ready ? 'Got it!'
-    : left === 0 ? (scroll.reached ? `Take a moment · ${wait}s` : 'Scroll to the end')
+    : left === 0 ? 'Scroll to the end'
     : scroll.pct > 55 ? `Jump to quiz · ${left} left`
     : 'Keep reading';
 

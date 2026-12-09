@@ -1,6 +1,6 @@
 // Input rules used by the server (and by the forms, for friendly messages).
 import { isTimeZone } from './day';
-import { minimumSeconds, SLOTS } from './rules';
+import { SLOTS } from './rules';
 import type { Reminders, SyncEvent } from './types';
 
 export const normaliseUsername = (v: unknown) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
@@ -38,7 +38,7 @@ export function parseEvent(raw: unknown, minutesOf: (slug: string) => number | n
     const { wrong, right, seconds } = e;
     if (!Array.isArray(wrong) || !Array.isArray(right) || ![...wrong, ...right].every(isQuestion)) return null;
     if (wrong.length + right.length !== 2 || new Set([...wrong, ...right]).size !== 2) return null; // both quiz questions answered
-    if (typeof seconds !== 'number' || !(seconds >= minimumSeconds(minutes))) return null;
+    if (typeof seconds !== 'number' || !(seconds >= 0)) return null; // no minimum reading time
     return { id: e.id, type: 'read', slug: e.slug, at, seconds: Math.min(Math.round(seconds), 7200), wrong: wrong as number[], right: right as number[] };
   }
   return null;

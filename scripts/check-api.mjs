@@ -56,10 +56,6 @@ try {
   assert.equal((await a('/api/state')).data.reads.length, 1);
   ok('a read is saved once, even if sent twice, with its weak spot');
 
-  res = await a('/api/sync', { ...send, events: [{ ...read, id: crypto.randomUUID(), seconds: 5 }] });
-  assert.equal(res.data.reads.length, 1);
-  ok('a read that was too fast is not counted');
-
   res = await a('/api/sync', { ...send, events: [{ id: crypto.randomUUID(), type: 'revise', slug: 'acid-properties', q: 1, correct: true, at: Date.now() }] });
   assert.equal(res.data.weak.length, 0);
   ok('getting it right in revision clears the weak spot');
@@ -68,10 +64,10 @@ try {
   const laptop = client();
   assert.equal((await laptop('/api/login', { username: names[0], password })).status, 200);
   assert.equal((await laptop('/api/state')).data.reads.length, 1);
-  const second = { id: crypto.randomUUID(), type: 'read', slug: 'dns-resolution', at: Date.now(), seconds: 90, wrong: [], right: [0, 1] };
+  const second = { id: crypto.randomUUID(), type: 'read', slug: 'dns-resolution', at: Date.now(), seconds: 3, wrong: [], right: [0, 1] };
   assert.equal((await laptop('/api/sync', { ...send, events: [second] })).status, 200);
   assert.deepEqual((await a('/api/state')).data.reads.map((r) => r.slug).sort(), ['acid-properties', 'dns-resolution']);
-  ok('a second device sees the same progress, and its reads show on the first');
+  ok('a second device sees the same progress, and a very quick read still counts');
 
   assert.equal((await b('/api/state')).data.reads.length, 0);
   assert.equal((await b('/api/sync', send)).status, 409);

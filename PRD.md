@@ -67,6 +67,8 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 
 51. **After an article,** the finish screen offers a big "Another one?" card with the next article's thumbnail; "Done for today" is the quiet option. The service worker now fetches the article list fresh when online (cache `lexicon-v3`), so new articles show on the next open.
 
+52. **No minimum reading time.** The "Take a moment" wait is gone and the server accepts a read of any length. Reaching the end and answering both questions are still needed.
+
 ## Original spec
 
 
@@ -163,7 +165,7 @@ Case studies always end in an Incident.
 - Finish button: “Punch my ticket”. It shows “You can now explain: (the idea)”, fills the station, and offers “Done for today” first and “One more” second.
 
 #### Completion and streak rules
-- An article counts as read when the user reaches the end, has spent at least 40% of the estimated time, and answers the quiz. Wrong answers still count.
+- An article counts as read when the user reaches the end and answers the quiz (no minimum time, see amendment 52). Wrong answers still count.
 - A reading day is one or more completed articles.
 - The day rolls over at 03:00 in the user’s time zone, so late-night reading counts for the day before.
 - Heatmap shades: 0, 1, 2, and 3 or more articles.
