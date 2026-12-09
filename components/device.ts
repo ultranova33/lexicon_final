@@ -62,9 +62,15 @@ export async function enablePush(publicKey: string) {
 
 async function subscribe(publicKey: string) {
   const registration = await navigator.serviceWorker.ready;
-  const subscription =
-    (await registration.pushManager.getSubscription()) ??
-    (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }));
+  const key = keyBytes(publicKey);
+  let existing = await registration.pushManager.getSubscription();
+  // a subscription made with another key can never receive our messages (the push service answers 403), so replace it
+  const old = existing?.options.applicationServerKey;
+  if (existing && old && !(old.byteLength === key.length && new Uint8Array(old).every((b, i) => b === key[i]))) {
+    await existing.unsubscribe();
+    existing = null;
+  }
+  const subscription = existing ?? (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }));
   await post('/api/push', subscription.toJSON());
   localStorage.setItem(PUSH_FLAG, publicKey);
 }
