@@ -198,6 +198,8 @@ function Finished({ content, state, nav, article, party }: Pick<Props, 'content'
   const read = new Set(state.reads.map((r) => r.slug)).add(article.slug);
   // carry on along the line just read, if it has more
   const next = nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, localDay(Date.now(), state.user.timezone), read);
+  const nextArticle = content.articles[next.slug];
+  const nextTrack = content.tracks.find((t) => t.id === next.track)!;
   return (
     <div className="win" role="dialog" aria-modal="true" aria-label="Article finished">
       <div className="mid">
@@ -206,8 +208,16 @@ function Finished({ content, state, nav, article, party }: Pick<Props, 'content'
         <h2>{article.explain}</h2>
         {party > 0 && <p className="party">{party} day streak!</p>}
       </div>
-      <button className="btn" autoFocus onClick={() => nav.go('home', 'article', true)}>Done for today</button>
-      <button className="text" onClick={() => nav.go(`read/${next.slug}`, 'article', true)}>Read one more</button>
+      <button className="more" onClick={() => nav.go(`read/${next.slug}`, 'article', true)}>
+        <span className="thumb"><Chip /></span>
+        <span className="txt">
+          <b>Another one?</b>
+          <small>{nextTrack.name} · {nextArticle.minutes} min</small>
+          <span>{nextArticle.hook}</span>
+        </span>
+        {I.arrow}
+      </button>
+      <button className="text" autoFocus onClick={() => nav.go('home', 'article', true)}>Done for today</button>
       {party > 0 && Array.from({ length: 28 }, (_, i) => (
         <i key={i} className="bit" style={{ left: `${(i * 37) % 100}%`, background: CONFETTI[i % 4], animationDelay: `${(i % 7) / 10}s` }} />
       ))}

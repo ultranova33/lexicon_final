@@ -1,5 +1,5 @@
 // Offline reading and push reminders. Hand written on purpose: small and easy to follow.
-const CACHE = 'lexicon-v2';
+const CACHE = 'lexicon-v3';
 const ALWAYS = ['/', '/data/content.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 // Download the whole app and every article on install, so it opens with no signal.
@@ -39,11 +39,11 @@ async function store(request, response) {
   return response;
 }
 
-// the page: freshest if the network answers quickly, saved copy on patchy signal
-async function page(event) {
-  const fresh = fetch(event.request).then((r) => store('/', r));
+// the page and the articles: freshest if the network answers quickly, saved copy on patchy signal
+async function page(event, key = '/') {
+  const fresh = fetch(event.request).then((r) => store(key, r));
   event.waitUntil(fresh.catch(() => {}));
-  const saved = await caches.match('/');
+  const saved = await caches.match(key);
   if (!saved) return fresh;
   const slow = new Promise((resolve) => setTimeout(() => resolve(saved), 3000));
   return Promise.race([fresh.then((r) => (r.ok ? r : saved)), slow]).catch(() => saved);
@@ -62,6 +62,9 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/_next/static/')) {
     // file names change when contents change
     event.respondWith(caches.match(request).then((hit) => hit || fetch(request).then((r) => store(request, r))));
+  } else if (url.pathname === '/data/content.json') {
+    // new articles must show up on the next open, not the one after
+    event.respondWith(page(event, request));
   } else if (url.pathname.startsWith('/data/') || url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest') {
     const fresh = fetch(request).then((r) => store(request, r));
     event.waitUntil(fresh.catch(() => {}));

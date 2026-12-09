@@ -65,6 +65,8 @@ Version 1.1, 8 December 2026. The amendments below are the owner's decisions and
 
 50. **Before launch:** Vercel Web Analytics (visitor counts only), server region Mumbai next to the database, and at most 40 sign ups per network every 15 minutes.
 
+51. **After an article,** the finish screen offers a big "Another one?" card with the next article's thumbnail; "Done for today" is the quiet option. The service worker now fetches the article list fresh when online (cache `lexicon-v3`), so new articles show on the next open.
+
 ## Original spec
 
 
