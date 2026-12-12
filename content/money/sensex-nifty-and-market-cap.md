@@ -74,7 +74,6 @@
    }
   }
  ],
- "checked": false,
  "sourced": false,
  "card": {
   "sector": "Money basics",

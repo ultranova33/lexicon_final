@@ -603,10 +603,19 @@ Indus Towers|2|mobile towers rental tenants telecom
 Zee|1|tv channels broadcasting entertainment essel
 """),
 }
+# Explore groups the Business tracks into a few sectors so the list stays short
+GROUP = {k: g for g, ids in {
+    "Start here": ["money"],
+    "Tech and AI": ["software", "ai", "cloudsec", "chips", "media"],
+    "Finance": ["finfra", "banks", "trading"],
+    "Industry and energy": ["groups", "industrial", "energy", "auto", "defence", "logistics", "realty"],
+    "Consumer, travel and health": ["consumer", "travel", "health"],
+}.items() for k in ids}
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 tracks, topics = [], []
-for key, (name, color, block) in {**T, **B}.items():
-    tracks.append({"id": key, "name": name, "color": color, "mode": "biz" if key in B else "tech"}); sub = None; n = 0
+ORDER = list(GROUP)
+for key, (name, color, block) in {**T, **dict(sorted(B.items(), key=lambda kv: ORDER.index(kv[0])))}.items():
+    tracks.append({"id": key, "name": name, "color": color, "mode": "biz" if key in B else "tech", **({"group": GROUP[key]} if key in GROUP else {})}); sub = None; n = 0
     for line in block.strip().split('\n'):
         if line.startswith('# '): sub = line[2:]; continue
         title, level, kw = line.split('|'); n += 1

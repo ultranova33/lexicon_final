@@ -70,7 +70,6 @@
    }
   }
  ],
- "checked": false,
  "sourced": false,
  "card": {
   "name": "ASML",

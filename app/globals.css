@@ -444,3 +444,7 @@ article h1,.btn.primary{font-weight:800}
 .tile.read{background:color-mix(in srgb,var(--c) 18%,var(--surface));border-color:var(--c)}
 .tile.weak{border-style:dashed}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.sector{display:flex;flex-direction:column;gap:8px}
+.topics{gap:14px}
+.sector .sub{margin:6px 0 0}

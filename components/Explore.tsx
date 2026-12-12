@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { effectiveMode, visibleTracks } from '@/lib/modes';
 import { findAbbr, searchTopics } from '@/lib/search';
-import type { Topic } from '@/lib/types';
+import type { Topic, Track } from '@/lib/types';
 import { I } from './art';
 import { memory } from './nav';
 import { ModeSwitch, Page, Scroller, useProgress, type Props } from './shared';
@@ -22,8 +22,11 @@ export default function Explore({ content, state, store, nav }: Props) {
   const q = query.trim();
   const mode = effectiveMode(state.user.mode, content.tracks);
   const side = mode === 'biz' ? origin : '';
-  // Indian means the article's company card lists India; money basics have no company so they drop out of either filter.
-  const keep = (t: Topic) => !side || ((content.articles[t.slug]?.card?.country ?? '').includes('India') === (side === 'in') && !!content.articles[t.slug]?.card);
+  // Indian means the company card lists India. Money basics have no company, so they show under both.
+  const keep = (t: Topic) => {
+    const card = content.articles[t.slug]?.card;
+    return !side || !card || (card.country ?? '').includes('India') === (side === 'in');
+  };
   const tracks = visibleTracks(content.tracks, mode).filter((t) => !side || content.topics.some((x) => x.track === t.id && keep(x)));
   const filter = tracks.some((t) => t.id === picked) ? picked : '';
   const ask = mode === 'biz' ? BIZ_ASK : ASK;
@@ -54,23 +57,30 @@ export default function Explore({ content, state, store, nav }: Props) {
       </div>
     ));
   } else {
+    const card = (track: Track) => {
+      const all = content.topics.filter((t) => t.track === track.id && keep(t));
+      const done = all.filter((t) => p.read.has(t.slug)).length;
+      return (
+        <button key={track.id} className="card topic" style={{ '--c': track.color } as React.CSSProperties} onClick={() => choose(track.id)}>
+          <em />
+          <span className="what">
+            <b>{track.name}</b>
+            <span className="mini"><i style={{ width: `${(done / all.length) * 100}%` }} /></span>
+          </span>
+          <span className="small">{done} of {all.length}</span>
+          {I.right}
+        </button>
+      );
+    };
+    const groups = [...new Set(tracks.map((t) => t.group ?? ''))];
     results = (
       <div className="topics">
-        {tracks.map((track) => {
-          const all = content.topics.filter((t) => t.track === track.id && keep(t));
-          const done = all.filter((t) => p.read.has(t.slug)).length;
-          return (
-            <button key={track.id} className="card topic" style={{ '--c': track.color } as React.CSSProperties} onClick={() => choose(track.id)}>
-              <em />
-              <span className="what">
-                <b>{track.name}</b>
-                <span className="mini"><i style={{ width: `${(done / all.length) * 100}%` }} /></span>
-              </span>
-              <span className="small">{done} of {all.length}</span>
-              {I.right}
-            </button>
-          );
-        })}
+        {groups.map((g) => (
+          <div key={g} className="sector">
+            {g && groups.length > 1 && <p className="sub">{g}</p>}
+            {tracks.filter((t) => (t.group ?? '') === g).map(card)}
+          </div>
+        ))}
       </div>
     );
   }
@@ -93,13 +103,13 @@ export default function Explore({ content, state, store, nav }: Props) {
           ))}
         </div>
       )}
-      <Scroller>
+      {(mode !== 'biz' || filter || q) && <Scroller>
         {[{ id: '', name: 'All', color: '' }, ...tracks].map((t) => (
           <button key={t.id} className={`pill${filter === t.id ? ' on' : ''}`} aria-pressed={filter === t.id} onClick={() => choose(t.id)}>
             {t.id && <i className="dotc" style={{ '--c': t.color } as React.CSSProperties} />}{t.name}
           </button>
         ))}
-      </Scroller>
+      </Scroller>}
       {!q && !filter && (
         <div style={{ flex: 'none' }}>
           <p className="small">Try asking</p>

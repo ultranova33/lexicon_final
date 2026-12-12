@@ -66,7 +66,6 @@
    }
   }
  ],
- "checked": false,
  "sourced": false,
  "card": {
   "name": "Larsen and Toubro",

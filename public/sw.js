@@ -1,5 +1,5 @@
 // Offline reading and push reminders. Hand written on purpose: small and easy to follow.
-const CACHE = 'lexicon-v3';
+const CACHE = 'lexicon-v4';
 const ALWAYS = ['/', '/data/content.json', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 // Download the whole app and every article on install, so it opens with no signal.
