@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { hasBiz, MODE_LABELS, NOTICE_TEXT } from '@/lib/modes';
+import { hasBiz, MODE_LABELS, NOTICE_TEXT, onSide } from '@/lib/modes';
 import { SLOTS } from '@/lib/rules';
 import type { Reminders } from '@/lib/types';
 import { disablePush, enablePush, isInstalled, pushStatus, savedTheme, sendTestPush, setTheme, type PushStatus, type Theme } from './device';
@@ -51,6 +51,8 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
     <Sheet label="Your settings" onClose={onClose}>
       <h2>Settings</h2>
       <p className="small">Signed in as {state.user.username}</p>
+
+      <Stats content={content} state={state} />
 
       <div className="row line" style={{ marginTop: 10 }}>
         <span>Theme</span>
@@ -125,5 +127,31 @@ export default function Profile({ content, state, store, onClose }: Pick<Props, 
         Log out{store.pending > 0 ? ' (unsent reads stay on this device)' : ''}
       </button>
     </Sheet>
+  );
+}
+
+/** Lifetime reading: total read, and how much of everything in Lexicon has been read, by side. */
+function Stats({ content, state }: Pick<Props, 'content' | 'state'>) {
+  const slugs = [...new Set(state.reads.map((r) => r.slug))].filter((s) => content.articles[s]);
+  const rows = [
+    { label: 'Tech', read: onSide(content, slugs, 'tech').length, of: onSide(content, content.topics.map((t) => t.slug), 'tech').length },
+    ...(hasBiz(content.tracks) ? [{ label: 'Business', read: onSide(content, slugs, 'biz').length, of: onSide(content, content.topics.map((t) => t.slug), 'biz').length }] : []),
+  ];
+  const all = rows.reduce((n, r) => n + r.of, 0);
+  return (
+    <div className="stat line" style={{ paddingTop: 14 }}>
+      <p>Your reading</p>
+      <div className="row" style={{ alignItems: 'baseline', margin: '6px 0 10px' }}>
+        <span><b className="big">{slugs.length}</b> <span className="small">articles read in all</span></span>
+        <span className="small">{all ? Math.round((slugs.length / all) * 100) : 0}% of {all}</span>
+      </div>
+      {rows.map((r) => (
+        <div key={r.label} className="bar">
+          <span className="small">{r.label}</span>
+          <span className="progress"><i style={{ width: `${r.of ? Math.max(2, (r.read / r.of) * 100) : 0}%` }} /></span>
+          <span className="small">{r.read} of {r.of}</span>
+        </div>
+      ))}
+    </div>
   );
 }

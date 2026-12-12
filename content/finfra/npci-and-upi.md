@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "You pay a street vendor in seconds with a scan. Who built the road your money just travelled?",
+ "hook": "You pay a street vendor in seconds with UPI. Who is NPCI, the body that built that road?",
  "byte": "NPCI is a not-for-profit body that runs UPI and other payment rails in India.",
  "teaser": "Next: the first of the big tech companies.",
  "explain": "who runs UPI and why it is not a bank",
@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "NPCI",
+  "sector": "Payments",
+  "does": "Runs the shared systems behind UPI, RuPay and FASTag.",
+  "facts": [
+   [
+    "Set up",
+    "2008"
+   ],
+   [
+    "Type",
+    "Not-for-profit company owned by banks"
+   ],
+   [
+    "Runs",
+    "UPI, RuPay, FASTag, IMPS"
+   ]
+  ],
+  "country": "India"
+ }
 }
 ---
 

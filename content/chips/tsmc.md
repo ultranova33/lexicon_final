@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "The most advanced chips in your phone are probably made on one island. Which one, and by whom?",
+ "hook": "The most advanced chips in your phone are probably made by TSMC, on one island. Why?",
  "byte": "TSMC makes chips designed by other companies and does not sell its own brand.",
  "teaser": "Next: an Indian giant that insures a huge number of lives.",
  "explain": "what a foundry is and why TSMC matters",
@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "TSMC",
+  "sector": "Chips",
+  "does": "Makes chips that other companies design.",
+  "facts": [
+   [
+    "Founded",
+    "1987"
+   ],
+   [
+    "Model",
+    "Foundry, no chip brand of its own"
+   ],
+   [
+    "Headquarters",
+    "Hsinchu"
+   ]
+  ],
+  "country": "Taiwan"
+ }
 }
 ---
 

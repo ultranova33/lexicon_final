@@ -71,7 +71,25 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "sector": "Money basics",
+  "does": "A small slice of ownership in a company.",
+  "facts": [
+   [
+    "Traded on",
+    "Stock exchanges"
+   ],
+   [
+    "You can earn",
+    "Price gains and dividends"
+   ],
+   [
+    "You can lose",
+    "Some or all of what you put in"
+   ]
+  ]
+ }
 }
 ---
 

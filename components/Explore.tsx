@@ -21,7 +21,7 @@ export default function Explore({ content, state, store, nav }: Props) {
   const mode = effectiveMode(state.user.mode, content.tracks);
   const tracks = visibleTracks(content.tracks, mode);
   const filter = tracks.some((t) => t.id === picked) ? picked : '';
-  const ask = mode === 'biz' ? BIZ_ASK : mode === 'both' ? [ASK[0], BIZ_ASK[0], BIZ_ASK[2]] : ASK;
+  const ask = mode === 'biz' ? BIZ_ASK : ASK;
 
   const item = (t: Topic) => {
     const track = content.tracks.find((x) => x.id === t.track)!;

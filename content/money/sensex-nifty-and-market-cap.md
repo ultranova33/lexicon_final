@@ -75,7 +75,25 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "sector": "Money basics",
+  "does": "A score that tracks a group of big listed companies.",
+  "facts": [
+   [
+    "Sensex",
+    "30 companies, BSE"
+   ],
+   [
+    "Nifty 50",
+    "50 companies, NSE"
+   ],
+   [
+    "Market cap",
+    "Share price times number of shares"
+   ]
+  ]
+ }
 }
 ---
 

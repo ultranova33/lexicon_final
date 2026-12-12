@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { hasBiz, MODE_LABELS } from '@/lib/modes';
 import type { Content } from '@/lib/types';
-import { Chip } from './art';
+import { Agent, Chip } from './art';
 import { isInstalled, isIos } from './device';
 import Install, { IosSteps } from './Install';
 import { deviceTimeZone, post } from './store';
@@ -13,7 +13,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
   const [mode, setMode] = useState<Mode>('signup');
   // on iPhone the installed app keeps its own login, so install comes before signup
   const [installFirst, setInstallFirst] = useState(() => isIos() && !isInstalled());
-  const [form, setForm] = useState({ username: '', password: '', code: '', mode: 'both' });
+  const [form, setForm] = useState({ username: '', password: '', code: '', mode: 'tech' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [recovery, setRecovery] = useState('');
@@ -27,6 +27,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
     setError('');
     try {
       const data = await post<{ recoveryCode?: string }>(`/api/${mode}`, { ...form, timezone: deviceTimeZone() });
+      if (mode === 'signup') localStorage.setItem('lx.newbiz', '5');
       if (data.recoveryCode) setRecovery(data.recoveryCode);
       else onDone();
     } catch (err) {
@@ -70,12 +71,15 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
         </label>
         {mode === 'signup' && hasBiz(content.tracks) && (
           <div className="field">What do you want to read?
-            <span className="seg modes" style={{ marginTop: 6 }}>
-              {MODE_LABELS.map(([m, label]) => (
-                <button type="button" key={m} className={form.mode === m ? 'on' : ''} aria-pressed={form.mode === m} onClick={() => setForm({ ...form, mode: m })}>{label}</button>
-              ))}
+            <span className="pick">
+              <button type="button" className={form.mode === 'tech' ? 'on' : ''} aria-pressed={form.mode === 'tech'} onClick={() => setForm({ ...form, mode: 'tech' })}>
+                <span className="art"><Chip /></span><b>Tech</b><small>Networks, databases, AI and how software works</small>
+              </button>
+              <button type="button" className={`biz${form.mode === 'biz' ? ' on' : ''}`} aria-pressed={form.mode === 'biz'} onClick={() => setForm({ ...form, mode: 'biz' })}>
+                <span className="art"><Agent blue /></span><b>Business</b><small>The big companies behind your world</small>
+              </button>
             </span>
-            <span className="small" style={{ marginTop: 6 }}>You can change this any time.</span>
+            <span className="small" style={{ marginTop: 6 }}>You can switch any time. Your streak carries over.</span>
           </div>
         )}
         {error && <p className="error" role="alert">{error}</p>}
@@ -94,7 +98,6 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
     <section className="screen">
       <div className="content">
         <div className="auth">
-          <Chip />
           <span className="logo">lexicon</span>
           {body}
           {!installFirst && !recovery && !isInstalled() && (

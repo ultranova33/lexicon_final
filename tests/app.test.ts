@@ -114,15 +114,25 @@ describe('search', () => {
 });
 
 describe('modes', () => {
-  it('keeps each side to its own tracks and alternates with Both', async () => {
-    const { sidesToday, effectiveMode, visibleTracks } = await import('@/lib/modes');
+  it('keeps each side to its own tracks and stays on its own side', async () => {
+    const { effectiveMode, visibleTracks } = await import('@/lib/modes');
     const biz = allTracks.filter((t) => t.mode === 'biz');
     expect(biz.length).toBeGreaterThan(0);
     expect(visibleTracks(allTracks, 'biz')).toEqual(biz);
     expect(visibleTracks(allTracks, 'tech').some((t) => t.mode === 'biz')).toBe(false);
-    expect(sidesToday('both', '2026-12-08')[0]).not.toBe(sidesToday('both', '2026-12-09')[0]);
     expect(effectiveMode('biz', tracks)).toBe('tech'); // no business tracks in the list: stay on tech
     expect(todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track).toBe(biz[0].id === todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track ? biz[0].id : todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track);
     expect(allTracks.find((t) => t.id === todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track)?.mode).toBe('biz');
+  });
+});
+
+describe('revision stays on one side', () => {
+  it('keeps Tech and Business questions apart', async () => {
+    const { onSide } = await import('@/lib/modes');
+    const bizSlug = topics.find((t) => allTracks.find((x) => x.id === t.track)?.mode === 'biz')!.slug;
+    const techSlug = topics.find((t) => allTracks.find((x) => x.id === t.track)?.mode !== 'biz')!.slug;
+    expect(onSide(content, [bizSlug, techSlug], 'biz')).toEqual([bizSlug]);
+    expect(onSide(content, [bizSlug, techSlug], 'tech')).toEqual([techSlug]);
+    expect(onSide(content, ['not-a-slug'], 'tech')).toEqual([]);
   });
 });

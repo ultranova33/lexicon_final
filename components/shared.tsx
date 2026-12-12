@@ -125,15 +125,31 @@ export function Scroller({ children, selected }: { children: React.ReactNode; se
   );
 }
 
-/** Tech, Business or Both. Hidden until there are Business articles to read. */
+/** Tech or Business, with a sliding highlight. Hidden until there are Business articles to read. */
 export function ModeSwitch({ content, state, store }: Pick<Props, 'content' | 'state' | 'store'>) {
   if (!hasBiz(content.tracks)) return null;
   const mode = state.user.mode;
   return (
-    <div className="seg modes" role="group" aria-label="What to read">
+    <div className="switch2" data-at={mode === 'biz' ? 1 : 0} role="group" aria-label="What to read">
+      <span className="glide" />
       {MODE_LABELS.map(([m, label]) => (
         <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => mode !== m && void store.savePrefs({ mode: m }).catch(() => {})}>{label}</button>
       ))}
     </div>
   );
+}
+
+/** Marks the page so Business gets its own colours. */
+export function useSide(mode: string) {
+  useEffect(() => {
+    document.documentElement.dataset.side = mode;
+    return () => { delete document.documentElement.dataset.side; };
+  }, [mode]);
+}
+
+/** Heatmap colour for a day: blue for Tech, navy for Business, green when both were read. */
+export function daySide(slugs: string[] | undefined, content: Content): '' | 's-t' | 's-b' | 's-x' {
+  if (!slugs?.length) return '';
+  const sides = new Set(slugs.map((s) => (content.tracks.find((t) => t.id === content.topics.find((x) => x.slug === s)?.track)?.mode === 'biz' ? 'b' : 't')));
+  return sides.size > 1 ? 's-x' : sides.has('b') ? 's-b' : 's-t';
 }

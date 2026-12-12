@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { effectiveMode, onSide } from '@/lib/modes';
 import { pickRevision } from '@/lib/picks';
-import { Chip, I } from './art';
+import { Agent, Chip, I } from './art';
 import Question from './Question';
 import type { Props } from './shared';
 import { newId } from './store';
@@ -9,7 +10,12 @@ import { newId } from './store';
 /** Five questions: past mistakes first, then a mix from what has been read. */
 export default function Revise({ content, state, store, nav }: Props) {
   // chosen once, so answering does not reshuffle the round
-  const [items] = useState(() => pickRevision(state.weak, state.reads.map((r) => r.slug).filter((s) => content.articles[s])));
+  const side = effectiveMode(state.user.mode, content.tracks);
+  const [items] = useState(() => {
+    // only the side being read: a Tech round never pulls in Business questions, and the other way round
+    const mine = new Set(onSide(content, [...state.weak.map((w) => w.slug), ...state.reads.map((r) => r.slug)], side));
+    return pickRevision(state.weak.filter((w) => mine.has(w.slug)), state.reads.map((r) => r.slug).filter((s) => content.articles[s] && mine.has(s)));
+  });
   const [at, setAt] = useState(0);
   const [answered, setAnswered] = useState<boolean | null>(null);
   const [right, setRight] = useState(0);
@@ -33,11 +39,11 @@ export default function Revise({ content, state, store, nav }: Props) {
       {!items.length ? (
         <div className="content centre">
           <h1 className="title">Nothing to revise yet</h1>
-          <p>Finish an article and its questions will show up here.</p>
+          <p>Finish {side === 'biz' ? 'a Business' : 'a Tech'} article and its questions will show up here.</p>
         </div>
       ) : !item ? (
         <div className="content centre">
-          <div style={{ width: 140, height: 140 }}><Chip /></div>
+          <div style={{ width: 140, height: 140 }}>{side === 'biz' ? <Agent /> : <Chip />}</div>
           <h1 className="title">{right} of {items.length} right</h1>
           <p>{right === items.length ? 'Clean round.' : 'The ones you missed will come back next time.'}</p>
         </div>

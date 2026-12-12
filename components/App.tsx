@@ -12,7 +12,7 @@ import Profile from './Profile';
 import Progress from './Progress';
 import Reader from './Reader';
 import Revise from './Revise';
-import { Shell } from './shared';
+import { Shell, useSide } from './shared';
 import { useStore } from './store';
 
 export default function App() {
@@ -49,6 +49,8 @@ export default function App() {
     navigator.serviceWorker?.addEventListener('message', open);
     return () => navigator.serviceWorker?.removeEventListener('message', open);
   }, [go]);
+
+  useSide(content && store.state ? effectiveMode(store.state.user.mode, content.tracks) : 'tech');
 
   const pushKey = store.state?.pushKey;
   useEffect(() => {

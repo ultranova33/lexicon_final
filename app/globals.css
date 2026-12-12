@@ -354,3 +354,81 @@ article h1,.btn.primary{font-weight:800}
 .band.biz{background:#1D1A33}
 :root.dark .band.biz{background:#26233F}
 .win .more .thumb.biz{background:#1D1A33}
+
+/* Business gets its own colours: navy and gold */
+.logo small{font-size:14px;margin-left:7px;opacity:.7}
+.switch2{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;padding:4px;border-radius:18px;background:var(--soft);border:2px solid var(--line)}
+.switch2 .glide{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:13px;background:var(--blue);transition:transform .32s var(--spring)}
+.switch2[data-at="1"] .glide{transform:translateX(100%)}
+.switch2 button{position:relative;min-height:44px;border-radius:13px;font-weight:800;font-size:16px;transition:color .2s}
+.switch2 button.on{color:#fff}
+.myb{flex:none;padding:2px 2px 0}
+.myb h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.myb h1 em{font-style:normal;background:var(--blue);color:var(--on);padding:0 7px;border-radius:8px}
+.myb p{margin-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.mybintro{display:grid;gap:10px;text-align:left}
+.mybintro .chip{width:96px;height:96px;justify-self:center;animation:none}
+.mybintro h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.mybintro h2 em{font-style:normal;background:var(--blue);color:var(--on);padding:0 6px;border-radius:7px}
+.mybintro ul{display:grid;gap:8px;padding-left:18px;line-height:1.4;font-size:15px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pick button{display:grid;justify-items:center;gap:4px;padding:14px 10px 12px;text-align:center;border-radius:20px;border:2px solid var(--line);background:var(--surface);box-shadow:0 4px 0 var(--shadow);transition:transform .15s}
+.pick button .chip{width:76px;height:76px;animation:none}
+.pick button b{font-size:19px;font-weight:800}
+.pick button small{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.pick button.on{background:var(--blue);border-color:var(--blue)}
+.pick button.on b,.pick button.on small{color:#fff}
+.pick button.biz.on{background:#232A5C;border-color:#232A5C}
+
+.home .logo{font-size:25px;white-space:nowrap}
+.logo small{font-size:18px;margin-left:6px;opacity:1;color:var(--ink)}
+
+/* Round two: one palette, vibrant Business yellow, a lighter header tag */
+.logo small{font-family:var(--ui);font-weight:500;font-size:16px;letter-spacing:.01em;margin-left:7px}
+.pick button{background:var(--surface);border:2px solid var(--line)}
+.pick .art{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--h1);overflow:hidden}
+.pick button .chip{width:72px;height:72px}
+.pick button.on{background:var(--blue);border-color:var(--line)}
+.pick button.biz.on{background:var(--blue);border-color:var(--line)}
+
+/* Round three: navy Business, side colours in the heatmap, company card */
+:root{--on:#fff;--heat-t:#3D45E0;--heat-b:#E8731A;--heat-x:#1F9D55;--heat-bt:#fff}
+:root.dark{--heat-t:#4B55EB;--heat-b:#F08A2E;--heat-x:#2FB36A;--heat-bt:#fff}
+:root[data-side=biz]{--blue:#16214F;--soft:#E8E8EE}
+:root.dark[data-side=biz]{--blue:#F4EFE3;--on:#16214F;--soft:#27272D}
+:root[data-side=biz] .home{--soft:#E8E8EE}
+:root.dark[data-side=biz] .home{--soft:#27272D}
+:root[data-side=biz] :is(.btn.primary,.me,.seg button.on,.switch2 button.on,.tabs button.on,.home .streak){color:var(--on)}
+:root[data-side=biz] .home .streak{background:var(--blue)}
+.s-t,.s-b,.s-x{color:#fff}
+.s-t{background:var(--heat-t)}.s-b{background:var(--heat-b);color:var(--heat-bt)}.s-x{background:var(--heat-x)}
+.week i.s-t{background:var(--heat-t)}.week i.s-b{background:var(--heat-b);color:var(--heat-bt)}.week i.s-x{background:var(--heat-x)}
+.year i.s-t{background:var(--heat-t)}.year i.s-b{background:var(--heat-b)}.year i.s-x{background:var(--heat-x)}
+.legend i.s-t{background:var(--heat-t)}.legend i.s-b{background:var(--heat-b)}.legend i.s-x{background:var(--heat-x)}
+.home .band.biz .chip{width:136px;height:136px;right:12px;bottom:-18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tags span{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);border:1.5px solid var(--edge)}
+.tags span:first-child{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.does{margin:-4px 0 14px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.35}
+.glance{margin:14px 0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.glance div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:9px 12px;border-bottom:1.5px solid var(--edge);font-size:14px;line-height:1.35}
+.glance div:last-child{border:0}
+.glance dt{font-weight:800;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+.glance dd{font-weight:600}
+.disc{margin:16px 0;padding:11px 13px;border-radius:14px;border:2px solid var(--line);background:var(--soft);font-size:13.5px;line-height:1.4}
+.newbiz{display:flex;gap:12px;align-items:center;flex:none;padding:12px 14px}
+.newbiz .chip{width:64px;height:64px;flex:none;animation:none}
+.newbiz b{font-size:16px}
+.newbiz p{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 8px}
+.newbiz .row{justify-content:flex-start;gap:12px}
+.newbiz .btn{min-height:40px;width:auto;font-size:14px;padding:0 14px;border-radius:12px}
+.newbiz .text{width:auto;margin:0;min-height:40px}
+.home .newbiz{flex:none;height:auto;min-height:0}
+.newbiz>div{flex:1;min-width:0}
+.newbiz .btn{flex:none;white-space:nowrap}
+.home .hook mark.co{background:var(--blue);color:var(--on);padding:0 7px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.stat .big{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.stat .bar{display:grid;grid-template-columns:64px 1fr 74px;gap:10px;align-items:center;margin-top:6px}
+.stat .bar .small:last-child{text-align:right}
+.stat .progress{position:static;height:10px;flex:none}

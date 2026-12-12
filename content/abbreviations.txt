@@ -250,3 +250,28 @@ AMD|Advanced Micro Devices|A company that designs processors and graphics chips.
 IMPS|Immediate Payment Service|A round the clock bank to bank transfer service.
 BSE|Bombay Stock Exchange|One of India's two main stock exchanges.
 NSE|National Stock Exchange|India's other main stock exchange.
+SUV|Sport Utility Vehicle|A tall car with room for people and luggage.
+CNG|Compressed Natural Gas|A cleaner fuel some cars run on.
+SBI|State Bank of India|India's largest bank by assets.
+EV|Electric Vehicle|A car driven by an electric motor and a battery.
+AUM|Assets Under Management|The total money a firm looks after for clients.
+ETF|Exchange Traded Fund|A fund that trades on an exchange like a share.
+HDFC|Housing Development Finance Corporation|The home loan lender that merged into HDFC Bank in 2023.
+NPA|Non Performing Asset|A loan the borrower has stopped repaying.
+ASML|Advanced Semiconductor Materials Lithography|The Dutch maker of chip printing machines.
+EUV|Extreme Ultraviolet|Very short wavelength light used to print the smallest chip circuits.
+CUDA|Compute Unified Device Architecture|Nvidia's platform for programming its GPUs.
+NASA|National Aeronautics and Space Administration|The United States space agency.
+TV|Television|A screen that shows broadcast or streamed programmes.
+MSCI|Morgan Stanley Capital International|The index provider, once part of Morgan Stanley.
+SEBI|Securities and Exchange Board of India|India's securities market regulator.
+DRHP|Draft Red Herring Prospectus|The draft offer document a company files before an IPO.
+SIP|Systematic Investment Plan|Investing a fixed amount at regular intervals.
+AMC|Asset Management Company|The company that runs a mutual fund.
+NAV|Net Asset Value|The price of one unit of a fund.
+NSDL|National Securities Depository Limited|One of India's two depositories.
+CDSL|Central Depository Services Limited|India's other depository.
+EPS|Earnings Per Share|Profit divided by the number of shares.
+ROE|Return on Equity|Profit as a share of the owners' money in the business.
+IT|Information Technology|The use of computers and software to run and build things.
+TCS|Tata Consultancy Services|A large Indian IT services company.

@@ -13,7 +13,7 @@ export const users = pgTable('users', {
   recoveryHash: text('recovery_hash').notNull(),
   // no longer used: readers are not tied to a topic. Kept so the live table needs no migration.
   track: text('track').notNull().default('networking'),
-  // what the reader chose to read: tech, biz or both
+  // what the reader chose to read: tech or biz
   mode: text('mode').notNull().default('tech'),
   timezone: text('timezone').notNull().default('Asia/Kolkata'),
   reminders: jsonb('reminders').$type<Reminders>().notNull(),

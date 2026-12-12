@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Most people have used a Microsoft product today without knowing. Where does it hide?",
+ "hook": "Most people have used Microsoft today without knowing it. Where does it hide?",
  "byte": "Microsoft earns from software subscriptions, cloud services and more, not just Windows.",
  "teaser": "Next: the company that actually builds the chips.",
  "explain": "how Microsoft makes money beyond Windows",
@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "Microsoft",
+  "sector": "Software and cloud",
+  "does": "Sells software, cloud services and devices.",
+  "facts": [
+   [
+    "Founded",
+    "1975"
+   ],
+   [
+    "Headquarters",
+    "Redmond, Washington"
+   ],
+   [
+    "Known for",
+    "Windows, Office, Azure"
+   ]
+  ],
+  "country": "United States"
+ }
 }
 ---
 

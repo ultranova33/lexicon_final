@@ -83,6 +83,36 @@
    "name": "Business groups",
    "color": "#9C36B5",
    "mode": "biz"
+  },
+  {
+   "id": "defence",
+   "name": "Defence and aerospace",
+   "color": "#B5651D",
+   "mode": "biz"
+  },
+  {
+   "id": "auto",
+   "name": "Automotive",
+   "color": "#C2410C",
+   "mode": "biz"
+  },
+  {
+   "id": "energy",
+   "name": "Energy and materials",
+   "color": "#7C5E10",
+   "mode": "biz"
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer and retail",
+   "color": "#A8285F",
+   "mode": "biz"
+  },
+  {
+   "id": "logistics",
+   "name": "Logistics and shipping",
+   "color": "#3B5BA5",
+   "mode": "biz"
   }
  ],
  "topics": [
@@ -1950,6 +1980,78 @@
    "keywords": "index bse nse sensex nifty 50 market capitalisation large mid small cap"
   },
   {
+   "track": "money",
+   "sub": "Shares and indices",
+   "order": 3,
+   "title": "IPOs: how a company goes public",
+   "slug": "ipos-how-a-company-goes-public",
+   "level": 1,
+   "keywords": "ipo initial public offering listing price band subscription allotment drhp"
+  },
+  {
+   "track": "money",
+   "sub": "How the market works",
+   "order": 4,
+   "title": "NSE, BSE, SEBI and how a trade happens",
+   "slug": "nse-bse-sebi-and-how-a-trade-happens",
+   "level": 1,
+   "keywords": "exchange broker demat depository nsdl cdsl settlement regulator order"
+  },
+  {
+   "track": "money",
+   "sub": "Reading the numbers",
+   "order": 5,
+   "title": "Reading a profit and loss statement",
+   "slug": "reading-a-profit-and-loss-statement",
+   "level": 1,
+   "keywords": "revenue sales expenses operating profit net profit margin income statement"
+  },
+  {
+   "track": "money",
+   "sub": "Reading the numbers",
+   "order": 6,
+   "title": "P/E, EPS and other ratios",
+   "slug": "p-e-eps-and-other-ratios",
+   "level": 1,
+   "keywords": "price earnings eps valuation roe debt equity ratio"
+  },
+  {
+   "track": "money",
+   "sub": "Reading the numbers",
+   "order": 7,
+   "title": "Dividends, bonus, splits and buybacks",
+   "slug": "dividends-bonus-splits-and-buybacks",
+   "level": 1,
+   "keywords": "dividend bonus shares stock split buyback record date payout"
+  },
+  {
+   "track": "money",
+   "sub": "Ways to invest",
+   "order": 8,
+   "title": "Mutual funds, SIPs and index funds",
+   "slug": "mutual-funds-sips-and-index-funds",
+   "level": 1,
+   "keywords": "mutual fund sip nav amc index fund etf expense ratio"
+  },
+  {
+   "track": "money",
+   "sub": "Ways to invest",
+   "order": 9,
+   "title": "F&O, scams and why most traders lose",
+   "slug": "f-o-scams-and-why-most-traders-lose",
+   "level": 1,
+   "keywords": "futures options derivatives leverage tips finfluencer fraud lot expiry"
+  },
+  {
+   "track": "money",
+   "sub": "Business structures",
+   "order": 10,
+   "title": "Holding companies and group structures",
+   "slug": "holding-companies-and-group-structures",
+   "level": 1,
+   "keywords": "holding subsidiary promoter conglomerate group cross holding"
+  },
+  {
    "track": "finfra",
    "sub": "Global giants",
    "order": 1,
@@ -1960,8 +2062,35 @@
   },
   {
    "track": "finfra",
-   "sub": "Indian giants",
+   "sub": "Global giants",
    "order": 2,
+   "title": "Mastercard",
+   "slug": "mastercard",
+   "level": 1,
+   "keywords": "card payments network issuer acquirer interchange debit credit"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "MSCI",
+   "slug": "msci",
+   "level": 2,
+   "keywords": "index provider msci world emerging markets license fees benchmark"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Moody's",
+   "slug": "moody-s",
+   "level": 2,
+   "keywords": "credit rating agency bond rating default sp fitch issuer"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 5,
    "title": "NPCI and UPI",
    "slug": "npci-and-upi",
    "level": 1,
@@ -1977,6 +2106,42 @@
    "keywords": "windows office azure cloud software subscription linkedin github openai"
   },
   {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Apple",
+   "slug": "apple",
+   "level": 1,
+   "keywords": "iphone mac ipad app store services ecosystem hardware cupertino"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Alphabet",
+   "slug": "alphabet",
+   "level": 1,
+   "keywords": "google search youtube android advertising cloud waymo"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Amazon",
+   "slug": "amazon",
+   "level": 1,
+   "keywords": "ecommerce marketplace aws cloud prime advertising logistics"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "Infosys",
+   "slug": "infosys",
+   "level": 1,
+   "keywords": "it services bengaluru outsourcing clients exports software consulting"
+  },
+  {
    "track": "chips",
    "sub": "Global giants",
    "order": 1,
@@ -1986,13 +2151,67 @@
    "keywords": "chip foundry semiconductor taiwan fabrication apple nvidia fab"
   },
   {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Nvidia",
+   "slug": "nvidia",
+   "level": 2,
+   "keywords": "gpu graphics ai data center cuda chips fabless"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "ASML",
+   "slug": "asml",
+   "level": 2,
+   "keywords": "lithography euv machines netherlands chip equipment semiconductor"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "BlackRock",
+   "slug": "blackrock",
+   "level": 2,
+   "keywords": "asset manager etf ishares aum aladdin fund investor"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Vanguard",
+   "slug": "vanguard",
+   "level": 2,
+   "keywords": "index fund bogle low cost investor owned fund manager"
+  },
+  {
    "track": "banks",
    "sub": "Indian giants",
-   "order": 1,
+   "order": 3,
    "title": "LIC",
    "slug": "lic",
    "level": 1,
    "keywords": "life insurance corporation insurer investor policy premium government"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 4,
+   "title": "SBI",
+   "slug": "sbi",
+   "level": 1,
+   "keywords": "state bank of india public sector bank branches loans deposits"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "HDFC Bank",
+   "slug": "hdfc-bank",
+   "level": 1,
+   "keywords": "private bank merger hdfc loans deposits retail banking"
   },
   {
    "track": "groups",
@@ -2002,6 +2221,105 @@
    "slug": "tata-sons",
    "level": 1,
    "keywords": "tata group holding company trust conglomerate steel salt cars"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 2,
+   "title": "Reliance Industries",
+   "slug": "reliance-industries",
+   "level": 2,
+   "keywords": "reliance jio retail refinery oil to chemicals ambani telecom"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Lockheed Martin",
+   "slug": "lockheed-martin",
+   "level": 2,
+   "keywords": "defence f-35 missiles space government contractor"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Boeing",
+   "slug": "boeing",
+   "level": 2,
+   "keywords": "aircraft jets commercial defence space seattle backlog"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Airbus",
+   "slug": "airbus",
+   "level": 2,
+   "keywords": "aircraft a320 europe toulouse commercial defence helicopters"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Toyota",
+   "slug": "toyota",
+   "level": 1,
+   "keywords": "cars hybrid lean production system japan manufacturing"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Tesla",
+   "slug": "tesla",
+   "level": 2,
+   "keywords": "electric vehicles ev battery charging software energy"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 3,
+   "title": "Maruti Suzuki",
+   "slug": "maruti-suzuki",
+   "level": 1,
+   "keywords": "cars suzuki gurugram small car market share dealers"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Saudi Aramco",
+   "slug": "saudi-aramco",
+   "level": 2,
+   "keywords": "oil crude exports saudi arabia energy dividend government"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Walmart",
+   "slug": "walmart",
+   "level": 1,
+   "keywords": "retail stores everyday low prices supply chain flipkart"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Costco",
+   "slug": "costco",
+   "level": 1,
+   "keywords": "membership warehouse retail kirkland bulk low prices"
+  },
+  {
+   "track": "logistics",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Maersk",
+   "slug": "maersk",
+   "level": 2,
+   "keywords": "shipping containers ports freight logistics denmark"
   }
  ]
 }

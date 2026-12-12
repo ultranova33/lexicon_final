@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { localDay } from '@/lib/day';
 import { makeInline, renderBody } from '@/lib/markdown';
-import { effectiveMode, NOTICE_SHORT, NOTICE_TEXT, NOTICE_VERSION, sideOf, sidesToday } from '@/lib/modes';
+import { NOTICE_KEY, NOTICE_SHORT, NOTICE_TEXT, NOTICE_VERSION, sideOf } from '@/lib/modes';
 import { nextUnread, skippedStops, todaysPick } from '@/lib/picks';
 import { celebration } from '@/lib/streak';
 import type { Article, Topic } from '@/lib/types';
@@ -11,7 +11,6 @@ import Question from './Question';
 import { Sheet, useProgress, type Props } from './shared';
 import { newId, post } from './store';
 
-const NOTICE = 'lx.notice';
 type Open = { type: 'route' } | { type: 'notice' } | { type: 'abbr'; key: string } | { type: 'report' } | null;
 
 export default function Reader({ content, state, store, nav, topic, article }: Props & { topic: Topic; article: Article }) {
@@ -20,7 +19,7 @@ export default function Reader({ content, state, store, nav, topic, article }: P
   const biz = content.tracks.find((t) => t.id === topic.track)?.mode === 'biz';
   // business reads have no fixed order, so no route; the first one opens with the education-only notice
   const [sheet, setSheet] = useState<Open>(() => {
-    if (biz) return localStorage.getItem(NOTICE) === NOTICE_VERSION ? null : { type: 'notice' };
+    if (biz) return localStorage.getItem(NOTICE_KEY) === NOTICE_VERSION ? null : { type: 'notice' };
     return ['explore', 'surprise', 'map'].includes(nav.route.from) && !p.read.has(topic.slug) && skippedStops(content.topics, topic, p.read).length
       ? { type: 'route' } : null;
   });
@@ -93,6 +92,14 @@ export default function Reader({ content, state, store, nav, topic, article }: P
       <article className="content" ref={page} onScroll={measure} onClick={tapAbbr}>
         <h1>{article.title}</h1>
         <p className="lead" dangerouslySetInnerHTML={{ __html: lead }} />
+        {article.card && (
+          <dl className="glance" aria-label="At a glance">
+            <div><dt>Sector</dt><dd>{article.card.sector}</dd></div>
+            {article.card.country && <div><dt>Home</dt><dd>{article.card.country}</dd></div>}
+            <div><dt>What it does</dt><dd>{article.card.does}</dd></div>
+            {article.card.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
         <div dangerouslySetInnerHTML={{ __html: before }} />
         <Question data={article.blocks[0].data} label="Predict first" retry />
         <div dangerouslySetInnerHTML={{ __html: after }} />
@@ -104,15 +111,15 @@ export default function Reader({ content, state, store, nav, topic, article }: P
           <summary>Words to know</summary>
           {article.glossary.map((g) => <p key={g.term}><b>{g.term}:</b> {g.def}</p>)}
         </details>
-        <details>
-          <summary>Go deeper</summary>
+        {biz && <p className="disc" role="note"><b>Education only.</b> {NOTICE_SHORT}</p>}
+        <details open={biz}>
+          <summary>{biz ? 'Check the sources' : 'Go deeper'}</summary>
           {article.sources.filter((s) => /^https?:\/\//.test(s.url)).map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
           ))}
         </details>
         <button className="link small" onClick={() => setSheet({ type: 'report' })}>Report an error</button>
         <p className="note" style={{ marginTop: 14 }}>{article.teaser}</p>
-        {biz && <p className="small" style={{ marginTop: 10 }}>{NOTICE_SHORT}</p>}
       </article>
 
       <div className="foot">
@@ -135,7 +142,7 @@ export default function Reader({ content, state, store, nav, topic, article }: P
         <Sheet label="Before you read" onClose={() => setSheet(null)}>
           <h2>Education only</h2>
           <p style={{ margin: '10px 0 18px', lineHeight: 1.5 }}>{NOTICE_TEXT}</p>
-          <button className="btn primary" onClick={() => { localStorage.setItem(NOTICE, NOTICE_VERSION); setSheet(null); }}>I understand</button>
+          <button className="btn primary" onClick={() => { localStorage.setItem(NOTICE_KEY, NOTICE_VERSION); setSheet(null); }}>I understand</button>
         </Sheet>
       )}
       {sheet?.type === 'report' && <Report slug={topic.slug} onClose={() => setSheet(null)} />}
@@ -211,12 +218,9 @@ function Finished({ content, state, nav, article, party }: Pick<Props, 'content'
   const read = new Set(state.reads.map((r) => r.slug)).add(article.slug);
   // carry on along the line just read, if it has more
   const day = localDay(Date.now(), state.user.timezone);
-  const mode = effectiveMode(state.user.mode, content.tracks);
   const here = sideOf(content.tracks.find((t) => t.id === article.track));
-  // reading both sides: the nudge is the other one
-  const next = mode === 'both'
-    ? todaysPick(content.topics, content.tracks, day, read, here === 'tech' ? 'biz' : 'tech')
-    : nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, day, read, sidesToday(mode, day)[0]);
+  // the nudge stays on the side being read, so a Business read is followed by another Business one
+  const next = nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, day, read, here);
   const bizHere = here === 'biz';
   const nextArticle = content.articles[next.slug];
   const nextTrack = content.tracks.find((t) => t.id === next.track)!;

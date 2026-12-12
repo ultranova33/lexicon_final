@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Almost every Indian family knows the name. What does the Life Insurance Corporation really do?",
+ "hook": "Almost every Indian family knows LIC. What does the Life Insurance Corporation really do?",
  "byte": "LIC is one of India's largest insurers and also one of its largest investors.",
  "teaser": "Next: a group that has run businesses for over 150 years.",
  "explain": "how an insurer earns and why it invests",
@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "LIC",
+  "sector": "Insurance",
+  "does": "Sells life insurance and invests the premiums.",
+  "facts": [
+   [
+    "Founded",
+    "1956"
+   ],
+   [
+    "Listed",
+    "2022"
+   ],
+   [
+    "Biggest owner",
+    "Government of India"
+   ]
+  ],
+  "country": "India"
+ }
 }
 ---
 

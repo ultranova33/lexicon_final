@@ -13,7 +13,7 @@ export const POST = signedIn(async (user, body) => {
     change.reminders = reminders;
   }
   if (body.mode !== undefined) {
-    if (!isMode(body.mode)) return fail('Pick Tech, Business or Both.');
+    if (!isMode(body.mode)) return fail('Pick Tech or Business.');
     change.mode = body.mode;
   }
   if (Object.keys(change).length) await db().update(users).set(change).where(eq(users.id, user.id));

@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Salt, steel, cars, tea and software, under one name. How does that work?",
+ "hook": "Salt, steel, cars, tea and software, all under Tata Sons. How does that work?",
  "byte": "Tata Sons is the holding company of the Tata group. Charitable trusts own most of it.",
  "teaser": "More giants are coming in the next phase.",
  "explain": "what a holding company is and who owns Tata Sons",
@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "Tata Sons",
+  "sector": "Business group",
+  "does": "Holds stakes in the companies of the Tata group.",
+  "facts": [
+   [
+    "Group started",
+    "1868"
+   ],
+   [
+    "Headquarters",
+    "Mumbai"
+   ],
+   [
+    "Main owners",
+    "Tata charitable trusts"
+   ]
+  ],
+  "country": "India"
+ }
 }
 ---
 

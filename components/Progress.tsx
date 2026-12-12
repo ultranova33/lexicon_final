@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { addDays, weekday } from '@/lib/day';
-import { effectiveMode, visibleTracks } from '@/lib/modes';
+import { effectiveMode, onSide, visibleTracks } from '@/lib/modes';
 import { revisionSize } from '@/lib/picks';
 import type { Track } from '@/lib/types';
 import { I } from './art';
 import { memory } from './nav';
-import { Scroller, useProgress, type Props } from './shared';
+import { Scroller, useProgress, type Props, daySide } from './shared';
 
 export default function Progress(props: Props) {
   const { state, nav } = props;
@@ -17,6 +17,8 @@ export default function Progress(props: Props) {
   const last = [...state.reads].sort((a, b) => b.at - a.at)[0];
   const mode = effectiveMode(state.user.mode, props.content.tracks);
   const tracks = visibleTracks(props.content.tracks, mode);
+  const readHere = onSide(props.content, state.reads.map((r) => r.slug), mode);
+  const weakHere = onSide(props.content, state.weak.map((w) => w.slug), mode).length;
   const has = (id?: string) => tracks.some((t) => t.id === id);
   const lastTrack = props.content.topics.find((t) => t.slug === last?.slug)?.track;
   const track = has(memory.progress.track) ? memory.progress.track : has(lastTrack) ? lastTrack! : tracks[0].id;
@@ -42,9 +44,9 @@ export default function Progress(props: Props) {
         <button role="tab" aria-selected={view === 'map'} className={view === 'map' ? 'on' : ''} onClick={() => show('map')}>{tracks.every((t) => t.mode === 'biz') ? 'Topics' : 'Flow map'}</button>
         <button role="tab" aria-selected={view === 'calendar'} className={view === 'calendar' ? 'on' : ''} onClick={() => show('calendar')}>Calendar</button>
       </div>
-      {state.reads.length > 0 && (
+      {readHere.length > 0 && (
         <button className="btn" onClick={() => nav.go('revise', 'map')}>
-          Revise {revisionSize(new Set(state.reads.map((r) => r.slug)))}{state.weak.length > 0 && ` · ${state.weak.length} weak ${state.weak.length === 1 ? 'spot' : 'spots'}`}
+          Revise {revisionSize(new Set(readHere))}{weakHere > 0 && ` · ${weakHere} weak ${weakHere === 1 ? 'spot' : 'spots'}`}
         </button>
       )}
       {view === 'map' ? <FlowMap {...props} track={track} tracks={tracks} redraw={redraw} /> : <Calendar {...props} redraw={redraw} />}
@@ -143,8 +145,7 @@ function Calendar({ content, state, redraw }: Props & { redraw: () => void }) {
   const month = memory.progress.month || `${p.today.slice(0, 7)}-01`;
   const picked = memory.progress.day || p.today;
   const cls = (day: string) => {
-    const n = p.perDay.get(day)?.length ?? 0;
-    return n ? `l${Math.min(n, 3)}` : p.streak.frozen.has(day) ? 'ice' : '';
+    return daySide(p.perDay.get(day), content) || (p.streak.frozen.has(day) ? 'ice' : '');
   };
   const shift = (by: number) => {
     const d = new Date(`${month}T00:00:00Z`);
@@ -197,7 +198,7 @@ function Calendar({ content, state, redraw }: Props & { redraw: () => void }) {
         </div>
       </div>
       <div className="legend">
-        <span><i className="l1" />1 read</span><span><i className="l2" />2</span><span><i className="l3" />3 or more</span><span><i className="ice" />freeze used</span>
+        <span><i className="s-t" />Tech</span><span><i className="s-b" />Business</span><span><i className="s-x" />Both</span><span><i className="ice" />freeze used</span>
       </div>
       <p className="note">{format(picked, { day: 'numeric', month: 'short' })}: {detail}</p>
       <p className="small">Last 12 months</p>

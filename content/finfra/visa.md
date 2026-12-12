@@ -71,7 +71,27 @@
   }
  ],
  "checked": false,
- "sourced": false
+ "sourced": false,
+ "card": {
+  "name": "Visa",
+  "sector": "Payments",
+  "does": "Runs the card network that links banks and shops.",
+  "facts": [
+   [
+    "Founded",
+    "1958, as BankAmericard"
+   ],
+   [
+    "Earns from",
+    "Fees on payments, not loans"
+   ],
+   [
+    "Listed on",
+    "NYSE"
+   ]
+  ],
+  "country": "United States"
+ }
 }
 ---
 

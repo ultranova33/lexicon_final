@@ -282,28 +282,82 @@ B = {
 # Shares and indices
 What a share is|1|stock equity ownership company listed shareholder dividend
 Sensex, Nifty and market cap|1|index bse nse sensex nifty 50 market capitalisation large mid small cap
+IPOs: how a company goes public|1|ipo initial public offering listing price band subscription allotment drhp
+# How the market works
+NSE, BSE, SEBI and how a trade happens|1|exchange broker demat depository nsdl cdsl settlement regulator order
+# Reading the numbers
+Reading a profit and loss statement|1|revenue sales expenses operating profit net profit margin income statement
+P/E, EPS and other ratios|1|price earnings eps valuation roe debt equity ratio
+Dividends, bonus, splits and buybacks|1|dividend bonus shares stock split buyback record date payout
+# Ways to invest
+Mutual funds, SIPs and index funds|1|mutual fund sip nav amc index fund etf expense ratio
+F&O, scams and why most traders lose|1|futures options derivatives leverage tips finfluencer fraud lot expiry
+# Business structures
+Holding companies and group structures|1|holding subsidiary promoter conglomerate group cross holding
 """),
 "finfra": ("Finance infrastructure", "#1F7A8C", """
 # Global giants
 Visa|1|card payments network interchange bank merchant swipe mastercard
+Mastercard|1|card payments network issuer acquirer interchange debit credit
+MSCI|2|index provider msci world emerging markets license fees benchmark
+Moody's|2|credit rating agency bond rating default sp fitch issuer
 # Indian giants
 NPCI and UPI|1|upi payments rupay national payments corporation bank transfer qr fastag
 """),
 "software": ("Software and internet", "#5B5BD6", """
 # Global giants
 Microsoft|1|windows office azure cloud software subscription linkedin github openai
+Apple|1|iphone mac ipad app store services ecosystem hardware cupertino
+Alphabet|1|google search youtube android advertising cloud waymo
+Amazon|1|ecommerce marketplace aws cloud prime advertising logistics
+# Indian giants
+Infosys|1|it services bengaluru outsourcing clients exports software consulting
 """),
 "chips": ("Chips and hardware", "#0B7285", """
 # Global giants
 TSMC|2|chip foundry semiconductor taiwan fabrication apple nvidia fab
+Nvidia|2|gpu graphics ai data center cuda chips fabless
+ASML|2|lithography euv machines netherlands chip equipment semiconductor
 """),
 "banks": ("Banks, insurers and big owners", "#2B8A3E", """
+# Global giants
+BlackRock|2|asset manager etf ishares aum aladdin fund investor
+Vanguard|2|index fund bogle low cost investor owned fund manager
 # Indian giants
 LIC|1|life insurance corporation insurer investor policy premium government
+SBI|1|state bank of india public sector bank branches loans deposits
+HDFC Bank|1|private bank merger hdfc loans deposits retail banking
 """),
 "groups": ("Business groups", "#9C36B5", """
 # Indian giants
 Tata Sons|1|tata group holding company trust conglomerate steel salt cars
+Reliance Industries|2|reliance jio retail refinery oil to chemicals ambani telecom
+"""),
+"defence": ("Defence and aerospace", "#B5651D", """
+# Global giants
+Lockheed Martin|2|defence f-35 missiles space government contractor
+Boeing|2|aircraft jets commercial defence space seattle backlog
+Airbus|2|aircraft a320 europe toulouse commercial defence helicopters
+"""),
+"auto": ("Automotive", "#C2410C", """
+# Global giants
+Toyota|1|cars hybrid lean production system japan manufacturing
+Tesla|2|electric vehicles ev battery charging software energy
+# Indian giants
+Maruti Suzuki|1|cars suzuki gurugram small car market share dealers
+"""),
+"energy": ("Energy and materials", "#7C5E10", """
+# Global giants
+Saudi Aramco|2|oil crude exports saudi arabia energy dividend government
+"""),
+"consumer": ("Consumer and retail", "#A8285F", """
+# Global giants
+Walmart|1|retail stores everyday low prices supply chain flipkart
+Costco|1|membership warehouse retail kirkland bulk low prices
+"""),
+"logistics": ("Logistics and shipping", "#3B5BA5", """
+# Global giants
+Maersk|2|shipping containers ports freight logistics denmark
 """),
 }
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
