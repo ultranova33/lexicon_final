@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { effectiveMode, visibleTracks } from '@/lib/modes';
 import type { Content } from '@/lib/types';
 import Auth from './Auth';
-import { Chip } from './art';
+import { Logo } from './art';
 import { refreshPush } from './device';
 import Explore from './Explore';
 import Home from './Home';
@@ -69,7 +69,7 @@ export default function App() {
     );
   }
   if (!content || store.status === 'loading') {
-    return <main className="app"><section className="screen centre" aria-busy="true"><div style={{ width: 120, height: 120 }}><Chip /></div></section></main>;
+    return <main className="app"><section className="screen centre" aria-busy="true"><div className="boot" style={{ width: 120, height: 120 }}><Logo /></div></section></main>;
   }
   if (store.status === 'out' || !store.state) {
     return <main className="app"><Auth content={content} onDone={() => { forgetScreens(); nav.go('home', 'home', true); void store.refresh(); }} /></main>;

@@ -85,3 +85,17 @@ export const Agent = ({ blue = false }: { blue?: boolean }) => (
     <path d="M44 43h12" stroke="#14152B" strokeWidth="2.8" strokeLinecap="round" />
   </svg>
 );
+
+// The app icon: dark L with a flame. Used on the loading screen so it matches the home screen icon.
+export const Logo = () => (
+  <svg viewBox="0 0 100 100" role="img" aria-label="Lexicon">
+    <rect width="100" height="100" rx="22" fill="#FFC53D" />
+    <g transform="translate(50 50) translate(-50 -47)">
+      <path d="M30 44 H50 V72 H70 V88 H30 Z" fill="#1D1A33" />
+      <g className="flame" transform="translate(40 26) scale(.6)">
+        <path d="M0 -34 C6 -18 22 -10 22 8 C22 22 12 32 0 32 C-12 32 -22 22 -22 8 C-22 -2 -16 -8 -12 -16 C-10 -8 -6 -6 -4 -8 C-6 -18 -4 -28 0 -34 Z" fill="#E8362B" stroke="#1D1A33" strokeWidth="5" strokeLinejoin="round" />
+        <path d="M0 -6 C4 2 12 6 12 16 C12 24 6 30 0 30 C-6 30 -12 24 -12 16 C-12 8 -4 6 0 -6 Z" fill="#FBF5E9" transform="translate(0 3) scale(.8)" />
+      </g>
+    </g>
+  </svg>
+);
