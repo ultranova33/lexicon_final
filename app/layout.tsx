@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   title: 'Lexicon',
   description: 'One short tech read a day, for students and working professionals.',
   appleWebApp: { capable: true, title: 'Lexicon', statusBarStyle: 'default' },
-  icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
+  // ?v changes when the icon does, so browsers drop the old cached tab icon
+  icons: { icon: [{ url: '/icons/favicon-32.png?v=2', sizes: '32x32', type: 'image/png' }, { url: '/icons/favicon-48.png?v=2', sizes: '48x48', type: 'image/png' }, { url: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }], shortcut: '/icons/favicon-32.png?v=2', apple: '/icons/apple-touch-icon.png?v=2' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#FBF5E9' };
 

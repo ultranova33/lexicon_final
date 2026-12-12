@@ -11,5 +11,7 @@ await out('icon-512.png', 512, 1.0);
 await out('icon-192.png', 192, 1.0);
 await out('apple-touch-icon.png', 180, 1.0);
 await out('maskable-512.png', 512, 0.72);
+await out('favicon-32.png', 32, 1.0);
+await out('favicon-48.png', 48, 1.0);
 await out('badge-96.png', 96, 1.05, false);
 console.log('icons written');
