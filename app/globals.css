@@ -410,7 +410,7 @@ article h1,.btn.primary{font-weight:800}
 .tags span{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);border:1.5px solid var(--edge)}
 .tags span:first-child{background:var(--blue);border-color:var(--blue);color:var(--on)}
 .does{margin:-4px 0 14px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.35}
-.glance{margin:14px 0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.glance{margin-block:14px;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
 .glance div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:9px 12px;border-bottom:1.5px solid var(--edge);font-size:14px;line-height:1.35}
 .glance div:last-child{border:0}
 .glance dt{font-weight:800;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
