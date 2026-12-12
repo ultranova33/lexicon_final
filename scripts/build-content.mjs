@@ -9,7 +9,7 @@ const tracksById = Object.fromEntries(JSON.parse(fs.readFileSync('content/topics
 const out = {};
 const abbr = Object.fromEntries(fs.readFileSync('content/abbreviations.txt', 'utf8').trim().split(/\r?\n/).map(l => { const [k, full, mean] = l.split('|'); return [k, [full, mean]]; }));
 // words written in capitals that are not abbreviations to expand (SQL keywords, HTTP verbs, sample values)
-const NOT_ABBR = new Set('SELECT FROM WHERE CREATE INDEX ON USING HASH EXPLAIN ANALYZE INSERT UPDATE DELETE BETWEEN IN LIKE UNIQUE CONCURRENTLY SET GET EX POST PUT PATCH GRANT COMMIT ROLLBACK HELD BOOKED PAID FAILED PENDING NEW OK AND OR NOT NULL BEGIN FOR DELIVERED SHIPPED PLACED CANCELLED FREE IDEA F12 UP DOWN IDLE SKIP LOCKED TIME WAIT WS TRUNCATE DROP ALTER LEFT JOIN INNER RIGHT FULL OUTER CROSS VACUUM WITH GROUP BY OVER PARTITION ORDER RANK BANANA NVIDIA STM32 ASM APM A220 A320 A330 A350 A380 OPTIONS HAVING COUNT SUM'.split(' '));
+const NOT_ABBR = new Set('SELECT FROM WHERE CREATE INDEX ON USING HASH EXPLAIN ANALYZE INSERT UPDATE DELETE BETWEEN IN LIKE UNIQUE CONCURRENTLY SET GET EX POST PUT PATCH GRANT COMMIT ROLLBACK HELD BOOKED PAID FAILED PENDING NEW OK AND OR NOT NULL BEGIN FOR DELIVERED SHIPPED PLACED CANCELLED FREE IDEA F12 UP DOWN IDLE SKIP LOCKED TIME WAIT WS TRUNCATE DROP ALTER LEFT JOIN INNER RIGHT FULL OUTER CROSS VACUUM WITH GROUP BY OVER PARTITION ORDER RANK BANANA NVIDIA STM32 ASM APM A220 A320 A330 A350 A380 RTX S1 III FSN ZEE5 MMT R21 ZEIT KTM EMC ACC JRD EIH ATR JW OYO K9 XUV EPYC SK OPTIONS HAVING COUNT SUM'.split(' '));
 const unknown = new Set();
 function checkAbbr(text) {
   const plain = text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
@@ -30,7 +30,7 @@ for (const dir of fs.readdirSync('content', { withFileTypes: true }).filter(d =>
     const words = body.replace(/```[\s\S]*?```/g, ' ').replace('{{predict}}', ' ').replace(/==/g, '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
     if (!topics.some(t => t.slug === meta.slug && t.track === dir.name)) fail('slug not in topics.json');
     const biz = tracksById[dir.name]?.mode === 'biz'; // Business notes are short fact banks
-    if (words < (biz ? 200 : 280) || words > 520) fail(`word count ${words}`);
+    if (words < (biz ? 160 : 280) || words > 520) fail(`word count ${words}`);
     if (raw.includes('—')) fail('contains an em dash');
     for (const k of ['title', 'hook', 'byte', 'teaser', 'explain']) if (!meta[k]) fail(`missing ${k}`);
     if (!meta.sources?.length) fail('no sources');

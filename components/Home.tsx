@@ -129,6 +129,6 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
 /** The company's name, highlighted where it appears in the hook. */
 function withName(hook: string, name: string) {
   const at = hook.indexOf(name);
-  if (at < 0) return hook;
+  if (at < 0) return <><mark className="co">{name}</mark>: {hook}</>;
   return <>{hook.slice(0, at)}<mark className="co">{name}</mark>{hook.slice(at + name.length)}</>;
 }

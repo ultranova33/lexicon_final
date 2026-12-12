@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "Billions of rupees move when a company is added to an index. Who decides which ones?",
+ "hook": "Billions of rupees move when MSCI adds a company to an index. Who decides which ones?",
  "byte": "MSCI builds stock indices. Funds that track them buy and sell when the index changes.",
  "teaser": "Next: the firm that grades borrowers.",
  "explain": "what an index provider does and why index changes move money",

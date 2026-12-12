@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "A bank branch in almost every Indian district, run by a government owned lender. Which one?",
+ "hook": "SBI has a branch in almost every Indian district and is run by a government owned lender. What makes it so big?",
  "byte": "SBI is India's largest bank. Its history goes back to 1806, and the Government of India is its main owner.",
  "teaser": "Next: the private bank that merged with its own parent.",
  "explain": "what makes SBI the largest bank and what it means to be state owned",

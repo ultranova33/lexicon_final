@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "A company borrows money and a letter grade decides how much interest it pays. Who gives the grade?",
+ "hook": "A letter grade from Moody's decides how much interest a borrower pays. Who gives it that power?",
  "byte": "Moody's grades how likely borrowers are to repay. The grade is an opinion, and borrowers usually pay for it.",
  "teaser": "Next: the giants of consumer technology.",
  "explain": "what a credit rating is and how rating firms earn",

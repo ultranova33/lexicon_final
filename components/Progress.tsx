@@ -41,7 +41,7 @@ export default function Progress(props: Props) {
     <div className="content stack" ref={box} onScroll={(e) => { memory.scroll.progress = e.currentTarget.scrollTop; }}>
       <h1 className="title">Progress</h1>
       <div className="seg" role="tablist">
-        <button role="tab" aria-selected={view === 'map'} className={view === 'map' ? 'on' : ''} onClick={() => show('map')}>{tracks.every((t) => t.mode === 'biz') ? 'Topics' : 'Flow map'}</button>
+        <button role="tab" aria-selected={view === 'map'} className={view === 'map' ? 'on' : ''} onClick={() => show('map')}>{mode === 'biz' ? 'Collection' : 'Flow map'}</button>
         <button role="tab" aria-selected={view === 'calendar'} className={view === 'calendar' ? 'on' : ''} onClick={() => show('calendar')}>Calendar</button>
       </div>
       {readHere.length > 0 && (
@@ -49,7 +49,7 @@ export default function Progress(props: Props) {
           Revise {revisionSize(new Set(readHere))}{weakHere > 0 && ` · ${weakHere} weak ${weakHere === 1 ? 'spot' : 'spots'}`}
         </button>
       )}
-      {view === 'map' ? <FlowMap {...props} track={track} tracks={tracks} redraw={redraw} /> : <Calendar {...props} redraw={redraw} />}
+      {view === 'calendar' ? <Calendar {...props} redraw={redraw} /> : mode === 'biz' ? <Collection {...props} tracks={tracks} /> : <FlowMap {...props} track={track} tracks={tracks} redraw={redraw} />}
     </div>
   );
 }
@@ -122,7 +122,7 @@ function FlowMap({ content, state, nav, track, tracks, redraw }: Props & { track
         <div className="row"><b>{tr.name}</b><span className="small">{done} of {line.length} read</span></div>
         <div className="mini"><i style={{ width: `${(done / line.length) * 100}%` }} /></div>
       </div>
-      {tr.mode === 'biz' ? <BizList content={content} state={state} nav={nav} track={track} /> : <div className="flow" style={{ '--c': tr.color, height: y } as React.CSSProperties}>
+      <div className="flow" style={{ '--c': tr.color, height: y } as React.CSSProperties}>
         <svg width={W} height={y} aria-hidden="true">
           {stops.slice(1).map((b, i) => {
             const a = stops[i];
@@ -131,7 +131,7 @@ function FlowMap({ content, state, nav, track, tracks, redraw }: Props & { track
           })}
         </svg>
         {rows}
-      </div>}
+      </div>
     </>
   );
 }
@@ -207,25 +207,34 @@ function Calendar({ content, state, redraw }: Props & { redraw: () => void }) {
   );
 }
 
-// Business topics have no fixed order, so they are a plain list instead of a route.
-function BizList({ content, state, nav, track }: Pick<Props, 'content' | 'state' | 'nav'> & { track: string }) {
+// Business has no route to follow, so progress is a collection: every company is a tile that fills in once read.
+function Collection({ content, state, nav, tracks }: Pick<Props, 'content' | 'state' | 'nav'> & { tracks: Track[] }) {
   const p = useProgress(state);
-  const tr = content.tracks.find((t) => t.id === track)!;
-  const line = content.topics.filter((t) => t.track === track);
+  const ids = new Set(tracks.map((t) => t.id));
+  const all = content.topics.filter((t) => ids.has(t.track));
+  const done = all.filter((t) => p.read.has(t.slug)).length;
   return (
-    <div style={{ flex: 'none', '--c': tr.color } as React.CSSProperties}>
-      {[...new Set(line.map((t) => t.sub))].map((sub) => (
-        <div key={sub}>
-          <p className="sub">{sub}</p>
-          {line.filter((t) => t.sub === sub).map((t) => (
-            <button key={t.slug} className="item" onClick={() => nav.go(`read/${t.slug}`, 'map')}>
-              <span className="num">{p.read.has(t.slug) ? '✓' : '•'}</span>
-              <span style={{ flex: 1 }}><b>{t.title}</b>{p.weak.has(t.slug) && <span className="small">Missed a question</span>}</span>
-              {I.right}
-            </button>
-          ))}
-        </div>
-      ))}
-    </div>
+    <>
+      <div className="summary" style={{ '--c': 'var(--ink)' } as React.CSSProperties}>
+        <div className="row"><b>Your collection</b><span className="small">{done} of {all.length} read</span></div>
+        <div className="mini"><i style={{ width: `${all.length ? (done / all.length) * 100 : 0}%` }} /></div>
+      </div>
+      {tracks.map((tr) => {
+        const line = all.filter((t) => t.track === tr.id);
+        const n = line.filter((t) => p.read.has(t.slug)).length;
+        return (
+          <section key={tr.id} className="coll" style={{ '--c': tr.color } as React.CSSProperties}>
+            <h3><i className="dotc" />{tr.name}<span>{n} of {line.length}</span></h3>
+            <div className="tiles">
+              {line.map((t) => (
+                <button key={t.slug} className={`tile${p.read.has(t.slug) ? ' read' : ''}${p.weak.has(t.slug) ? ' weak' : ''}`} onClick={() => nav.go(`read/${t.slug}`, 'map')}>
+                  {p.read.has(t.slug) && <span aria-hidden="true">✓ </span>}{t.title}{p.weak.has(t.slug) && <span className="sr"> (missed a question)</span>}
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 }

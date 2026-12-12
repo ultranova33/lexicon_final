@@ -275,3 +275,100 @@ EPS|Earnings Per Share|Profit divided by the number of shares.
 ROE|Return on Equity|Profit as a share of the owners' money in the business.
 IT|Information Technology|The use of computers and software to run and build things.
 TCS|Tata Consultancy Services|A large Indian IT services company.
+BYD|Build Your Dreams|A Chinese maker of batteries and electric cars.
+TVS|T. V. Sundaram Iyengar and Sons|The founder's name behind the TVS group.
+TELCO|Tata Engineering and Locomotive Company|The early name of Tata Motors.
+EMI|Equated Monthly Instalment|A fixed amount paid each month on a loan.
+NBFC|Non Banking Financial Company|A company that lends but is not a bank.
+GEICO|Government Employees Insurance Company|A large US car insurer owned by Berkshire Hathaway.
+BNSF|Burlington Northern Santa Fe|A large North American railroad.
+HSBC|Hongkong and Shanghai Banking Corporation|The bank's original name.
+ICICI|Industrial Credit and Investment Corporation of India|The development lender that gave the bank its name.
+ING|Internationale Nederlanden Groep|A Dutch banking group.
+RISC|Reduced Instruction Set Computer|A type of processor design built on simple instructions.
+CDMA|Code Division Multiple Access|A way of sharing a radio channel among many phones.
+DRAM|Dynamic Random Access Memory|The main working memory in computers.
+HUL|Hindustan Unilever Limited|India's largest consumer goods company.
+GSK|GlaxoSmithKline|A British drug and consumer health company.
+FMCG|Fast Moving Consumer Goods|Everyday items bought often, such as soap and snacks.
+LVMH|Louis Vuitton Moet Hennessy|The French luxury goods group.
+BAE|British Aerospace|The start of the name BAE Systems.
+UK|United Kingdom|England, Scotland, Wales and Northern Ireland.
+GE|General Electric|A large US industrial group.
+LNG|Liquefied Natural Gas|Gas cooled into a liquid so it can be shipped.
+IHS|Information Handling Services|A data company bought by S&P Global.
+SWIFT|Society for Worldwide Interbank Financial Telecommunication|The network banks use to send payment messages.
+ITC|Imperial Tobacco Company|The original name of India's ITC Limited.
+EPC|Engineering, Procurement and Construction|A contract where one firm designs, buys and builds a project.
+GLP|Glucagon Like Peptide|A hormone that some diabetes and weight drugs copy.
+COVID|Coronavirus Disease|The illness behind the 2020 pandemic.
+DHL|Dalsey, Hillblom and Lynn|The founders whose initials form the name.
+UPS|United Parcel Service|A US parcel delivery company.
+ESPN|Entertainment and Sports Programming Network|A US sports broadcaster.
+HCL|Hindustan Computers Limited|The original name of HCLTech.
+DVD|Digital Versatile Disc|A disc that stores films and data.
+HR|Human Resources|The team that looks after hiring and staff.
+SAP|Systems, Applications and Products|A German maker of business software.
+ERP|Enterprise Resource Planning|Software that runs a company's main operations.
+IBM|International Business Machines|A US technology and computing company.
+CA|Computer Associates|The earlier name of CA Technologies.
+MAN|Maschinenfabrik Augsburg Nuernberg|A German truck and bus maker.
+SEAT|Sociedad Espanola de Automoviles de Turismo|A Spanish car brand in the Volkswagen group.
+VLSI|Very Large Scale Integration|Putting very many circuits on one chip.
+IRDAI|Insurance Regulatory and Development Authority of India|The regulator of insurers in India.
+QSR|Quick Service Restaurant|A fast food chain such as a pizza or burger brand.
+NTPC|National Thermal Power Corporation|India's largest power generator.
+HIV|Human Immunodeficiency Virus|The virus that causes AIDS.
+AC|Air Conditioner|A machine that cools a room.
+ARPU|Average Revenue Per User|What a telecom firm earns per customer in a month.
+BSNL|Bharat Sanchar Nigam Limited|India's state owned telecom company.
+DLF|Delhi Land and Finance|The real estate developer's original name.
+GIC|Government of Singapore Investment Corporation|A Singapore state investor.
+RERA|Real Estate Regulatory Authority|The law and bodies that regulate home sales in India.
+NCR|National Capital Region|Delhi and the cities around it.
+IHCL|Indian Hotels Company Limited|The company behind the Taj hotels.
+KFC|Kentucky Fried Chicken|A US fried chicken chain.
+HP|Hindustan Petroleum|An Indian fuel company, also HP Gas.
+LG|Lucky Goldstar|A Korean maker of electronics and appliances.
+VS|Visual Studio|Microsoft's code editor family, as in VS Code.
+UC|University of California|A group of public universities, such as UC Berkeley.
+CIA|Central Intelligence Agency|The US foreign intelligence agency.
+AIP|Artificial Intelligence Platform|Palantir's layer for using AI on company data.
+USDC|USD Coin|A stablecoin meant to hold the value of one US dollar.
+IIT|Indian Institute of Technology|A group of top Indian engineering colleges.
+ADP|Automatic Data Processing|A large US payroll and HR company.
+CRM|Customer Relationship Management|Software to track customers and sales.
+HRT|Hudson River Trading|The trading firm, often shortened to HRT.
+AG|Aktiengesellschaft|German for a public limited company.
+AMG|Aufrecht, Melcher, Grossaspach|The performance arm of Mercedes-Benz, named for its founders.
+EQ|Electric Intelligence|Mercedes-Benz's electric car range.
+BAIC|Beijing Automotive Industry Corporation|A Chinese state owned carmaker.
+BMW|Bayerische Motoren Werke|A German luxury carmaker.
+UTI|Unit Trust of India|A state backed fund house that helped found Axis Bank.
+NAND|Not AND|A type of flash memory used for storage.
+HBM|High Bandwidth Memory|Stacked memory chips placed beside AI processors.
+ONGC|Oil and Natural Gas Corporation|India's largest oil and gas producer.
+HPCL|Hindustan Petroleum Corporation Limited|An Indian refiner and fuel seller.
+BEL|Bharat Electronics Limited|India's state owned defence electronics maker.
+HAL|Hindustan Aeronautics Limited|India's state owned aircraft and helicopter maker.
+EVM|Electronic Voting Machine|The machine used to cast votes in Indian elections.
+BHP|Broken Hill Proprietary|The Australian mining company's original name.
+BPCL|Bharat Petroleum Corporation Limited|An Indian refiner and fuel seller.
+LPG|Liquefied Petroleum Gas|The gas sold in cylinders for cooking.
+SME|Small and Medium Enterprise|A small or mid sized business.
+HPV|Human Papillomavirus|A virus that a vaccine protects against.
+UNICEF|United Nations Children's Fund|The UN agency that buys vaccines for children.
+RAN|Radio Access Network|The antennas and radios that connect phones to a network.
+AGR|Adjusted Gross Revenue|The revenue base on which telecom firms owe the government.
+JSW|Jindal South West|The Jindal group's steel and energy company name.
+SAIL|Steel Authority of India Limited|India's state owned steel maker.
+LSE|London Stock Exchange|The main exchange in the United Kingdom.
+GM|General Motors|A large US carmaker.
+VECV|VE Commercial Vehicles|The Eicher and Volvo truck and bus venture.
+SECI|Solar Energy Corporation of India|A government agency that buys renewable power.
+GRSE|Garden Reach Shipbuilders and Engineers|An Indian state owned shipyard.
+BALCO|Bharat Aluminium Company|An Indian aluminium producer owned by Vedanta.
+NALCO|National Aluminium Company|A state owned Indian aluminium producer.
+ATC|American Tower Corporation|A large US tower company.
+PSMC|Powerchip Semiconductor Manufacturing Corporation|A Taiwanese chip maker.
+HMD|Human Mobile Devices|The company that makes Nokia branded phones.

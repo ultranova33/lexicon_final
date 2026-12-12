@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "One company sells you petrol, your mobile data and your groceries. What is it?",
+ "hook": "Reliance Industries sells you petrol, mobile data and groceries. How did one company get here?",
  "byte": "Reliance Industries grew from textiles into oil, telecom and retail, with Jio and Reliance Retail as large units.",
  "teaser": "Next: the country's largest bank.",
  "explain": "how Reliance's oil, telecom and retail businesses fit together",

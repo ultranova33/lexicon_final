@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "Its biggest customer is a government. What does that do to how the company works?",
+ "hook": "Lockheed Martin's biggest customer is a government. What does that do to how the company works?",
  "byte": "Lockheed Martin builds fighter jets, missiles and space systems, mostly for governments.",
  "teaser": "Next: the aircraft maker with a global duopoly.",
  "explain": "how a defence contractor earns and why governments are its main buyer",

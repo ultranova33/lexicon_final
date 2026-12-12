@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "One company pumps a large share of the world's oil, and its profits help run a country. What is it?",
+ "hook": "Saudi Aramco pumps a large share of the world's oil, and its profits help run a country. How?",
  "byte": "Saudi Aramco is the state oil company of Saudi Arabia. It listed on the stock exchange in 2019, but the government kept control.",
  "teaser": "Next: back home, a group that owns phones, petrol and shops.",
  "explain": "how a state oil company earns and how its IPO worked",

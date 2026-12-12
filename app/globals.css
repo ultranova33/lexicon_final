@@ -432,3 +432,15 @@ article h1,.btn.primary{font-weight:800}
 .stat .bar{display:grid;grid-template-columns:64px 1fr 74px;gap:10px;align-items:center;margin-top:6px}
 .stat .bar .small:last-child{text-align:right}
 .stat .progress{position:static;height:10px;flex:none}
+
+.origin{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;flex:none}
+.origin .pill{justify-content:center;padding:0 8px}
+
+.coll{flex:none}
+.coll h3{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:15px}
+.coll h3 span{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted,#6b6b7b)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{padding:8px 11px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;text-align:left}
+.tile.read{background:color-mix(in srgb,var(--c) 18%,var(--surface));border-color:var(--c)}
+.tile.weak{border-style:dashed}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -301,8 +301,25 @@ Visa|1|card payments network interchange bank merchant swipe mastercard
 Mastercard|1|card payments network issuer acquirer interchange debit credit
 MSCI|2|index provider msci world emerging markets license fees benchmark
 Moody's|2|credit rating agency bond rating default sp fitch issuer
+PayPal|1|online payments wallet checkout merchants venmo
+SWIFT|2|international bank messaging cross border payments network
+S&P Global|2|ratings index sp 500 data credit benchmarks
+Stripe|2|online payments api developers merchants collison
+Adyen|2|payments processing acquiring netherlands merchants
+Plaid|2|bank account linking open banking api fintech
+Coinbase|2|crypto exchange bitcoin custody staking fees
+Ramp|2|corporate cards spend management expenses
+Brex|2|corporate cards startups spend software
 # Indian giants
 NPCI and UPI|1|upi payments rupay national payments corporation bank transfer qr fastag
+NSE|1|national stock exchange nifty trading clearing derivatives
+BSE|1|bombay stock exchange sensex oldest listing
+Razorpay|2|payment gateway merchants upi startups bengaluru
+Zerodha|1|discount broker trading app kite nithin kamath
+Groww|1|investing app mutual funds stocks broker bengaluru
+Juspay|3|payments orchestration checkout upi apps
+PhonePe|1|upi payments app walmart wallet merchants qr
+Paytm|1|payments app wallet one97 upi merchants soundbox
 """),
 "software": ("Software and internet", "#5B5BD6", """
 # Global giants
@@ -310,54 +327,280 @@ Microsoft|1|windows office azure cloud software subscription linkedin github ope
 Apple|1|iphone mac ipad app store services ecosystem hardware cupertino
 Alphabet|1|google search youtube android advertising cloud waymo
 Amazon|1|ecommerce marketplace aws cloud prime advertising logistics
+Meta|1|facebook instagram whatsapp advertising social media metaverse
+Accenture|2|consulting it services outsourcing global ireland
+Cognizant|2|it services nasdaq chennai us clients
+Tencent|2|wechat games cloud china social
+Rippling|2|hr payroll it software saas employees
+Salesforce|2|crm cloud subscription slack agentforce
+Oracle|2|database cloud enterprise software licences larry ellison
+Netflix|1|streaming subscription content originals subscribers
+Uber|1|ride hailing gig drivers marketplace delivery
+Alibaba|2|china ecommerce taobao cloud marketplace jack ma
+SAP|2|enterprise software erp germany business software
 # Indian giants
 Infosys|1|it services bengaluru outsourcing clients exports software consulting
+TCS|1|tata consultancy services it services exports largest employer
+Wipro|1|it services bengaluru azim premji consulting
+HCLTech|1|it services noida engineering services shiv nadar
+Tech Mahindra|1|it services telecom clients mahindra pune
+LTIMindtree|2|it services larsen merger mindtree lti
+Flipkart|1|ecommerce marketplace walmart big billion days bengaluru
+Zomato|1|food delivery eternal blinkit quick commerce restaurants
+Swiggy|1|food delivery instamart quick commerce bengaluru
+Meesho|2|ecommerce resellers zero commission low price bengaluru
+Zoho|2|enterprise software suite chennai bootstrapped sridhar vembu
+Freshworks|2|saas customer support crm chennai freshdesk
+InMobi|3|mobile advertising adtech bengaluru glance
+Chargebee|3|subscription billing saas recurring revenue
 """),
 "chips": ("Chips and hardware", "#0B7285", """
 # Global giants
 TSMC|2|chip foundry semiconductor taiwan fabrication apple nvidia fab
 Nvidia|2|gpu graphics ai data center cuda chips fabless
 ASML|2|lithography euv machines netherlands chip equipment semiconductor
+Intel|2|processors cpu foundry x86 fab chips
+AMD|2|processors graphics ryzen epyc fabless chips
+Samsung Electronics|2|memory phones displays korea chips galaxy
+Qualcomm|2|snapdragon mobile chips licensing patents modem
+Broadcom|3|networking chips vmware connectivity acquisitions
+Arm|2|chip design licensing architecture smartphones royalties
+Micron Technology|2|memory dram nand hbm idaho sanand
+Foxconn|2|iphone contract manufacturer hon hai taiwan assembly
+Dell Technologies|1|laptops servers pcs direct sales enterprise
+Lenovo|1|laptops pcs thinkpad china motorola servers
+# Indian giants
+Tata Electronics|2|semiconductor iphone assembly hosur dholera tata
 """),
 "banks": ("Banks, insurers and big owners", "#2B8A3E", """
 # Global giants
 BlackRock|2|asset manager etf ishares aum aladdin fund investor
 Vanguard|2|index fund bogle low cost investor owned fund manager
+JPMorgan Chase|2|bank investment banking cards loans largest us bank
+Goldman Sachs|2|investment bank trading advisory mergers wall street
+HSBC|2|global bank hong kong london trade finance asia
+Berkshire Hathaway|2|buffett holding company insurance geico investments
+Blackstone|3|private equity real estate alternative assets funds
+Morgan Stanley|2|investment bank wealth management etrade wall street
+Citigroup|2|bank global citi credit cards sells india retail
+Bank of America|2|us bank consumer loans merrill lynch
+American Express|2|cards premium closed loop merchants
 # Indian giants
 LIC|1|life insurance corporation insurer investor policy premium government
 SBI|1|state bank of india public sector bank branches loans deposits
 HDFC Bank|1|private bank merger hdfc loans deposits retail banking
+ICICI Bank|1|private bank retail loans digital banking icici
+Kotak Mahindra Bank|1|private bank uday kotak retail wealth
+Bajaj Finance|2|nbfc consumer loans emi finance lending
+Axis Bank|1|private bank citibank india retail mumbai
+Bank of Baroda|1|public sector bank baroda gujarat merger vijaya dena
+HDFC Life|1|life insurance private insurer premium policies hdfc
 """),
 "groups": ("Business groups", "#9C36B5", """
 # Indian giants
 Tata Sons|1|tata group holding company trust conglomerate steel salt cars
 Reliance Industries|2|reliance jio retail refinery oil to chemicals ambani telecom
+Aditya Birla Group|2|group cement metals textiles telecom birla
+Mahindra Group|2|tractors suv farm equipment it group anand mahindra
+Larsen and Toubro|2|engineering construction infrastructure projects defence
+Adani Group|2|ports airports energy cement gautam adani conglomerate
+ITC|1|cigarettes fmcg hotels agri paper conglomerate
 """),
 "defence": ("Defence and aerospace", "#B5651D", """
 # Global giants
 Lockheed Martin|2|defence f-35 missiles space government contractor
 Boeing|2|aircraft jets commercial defence space seattle backlog
 Airbus|2|aircraft a320 europe toulouse commercial defence helicopters
+RTX|3|raytheon pratt whitney collins engines missiles defence
+Northrop Grumman|3|b-21 bomber defence space systems contractor
+BAE Systems|3|uk defence ships submarines fighter jets
+SpaceX|2|rockets starlink reusable launch falcon space
+Anduril|2|defence autonomous drones lattice software startup
+# Indian giants
+HAL|2|hindustan aeronautics tejas helicopters fighter jets public sector
+BEL|2|bharat electronics radar defence electronics public sector
+Mazagon Dock|3|shipyard warships submarines navy mumbai
 """),
 "auto": ("Automotive", "#C2410C", """
 # Global giants
 Toyota|1|cars hybrid lean production system japan manufacturing
 Tesla|2|electric vehicles ev battery charging software energy
+Volkswagen|2|cars germany audi porsche brands group
+Porsche|2|sports cars 911 stuttgart luxury volkswagen ipo
+Mercedes-Benz|2|luxury cars stuttgart amg daimler
+Honda|1|motorcycles cars japan activa civic
+BMW|2|luxury cars bavaria mini rolls royce
+BYD|2|china electric vehicles batteries hybrid
+Ford|2|cars trucks model t assembly line pickup
+Hyundai|2|korea cars kia electric vehicles
 # Indian giants
 Maruti Suzuki|1|cars suzuki gurugram small car market share dealers
+Tata Motors|1|cars trucks jaguar land rover electric nexon
+Hero MotoCorp|1|two wheelers motorcycles scooters splendor hero honda
+Bajaj Auto|1|motorcycles pulsar three wheelers ktm pune exports
+TVS Motor|1|two wheelers scooters jupiter apache chennai
+Eicher Motors|2|royal enfield motorcycles vecv trucks
+Ashok Leyland|2|trucks buses hinduja commercial vehicles
+Ola Electric|2|electric scooters s1 gigafactory startup
+Ather Energy|2|electric scooters 450 bengaluru startup
 """),
 "energy": ("Energy and materials", "#7C5E10", """
 # Global giants
 Saudi Aramco|2|oil crude exports saudi arabia energy dividend government
+ExxonMobil|2|oil gas integrated major refining chemicals us
+Shell|2|oil gas lng integrated major energy transition
+Rio Tinto|2|mining iron ore copper aluminium materials
+BHP|2|mining iron ore copper coal australia
+Chevron|2|oil gas us major integrated permian
+# Indian giants
+Indian Oil|1|petrol diesel refining lpg indane public sector pumps
+Coal India|1|coal mining public sector power plants kolkata
+ONGC|1|oil gas exploration public sector bombay high
+NTPC|1|power generation electricity thermal coal public sector
+Tata Power|1|electricity solar wind distribution mumbai ev charging
+Hindalco|2|aluminium copper novelis birla metals
+Vedanta|2|zinc aluminium oil mining agarwal metals
+JSW Steel|2|steel jindal vijayanagar capacity
+BPCL|1|bharat petroleum refining bharatgas fuel public sector
+HPCL|1|hindustan petroleum refining hp gas fuel
+Adani Green Energy|2|solar wind renewable power adani khavda
+Tata Steel|1|steel jamshedpur blast furnace corus europe
+UltraTech Cement|1|cement aditya birla construction capacity
+"""),
+"travel": ("Travel and hospitality", "#0E7C86", """
+# Indian giants
+IndiGo|1|airline low cost aircraft interglobe fleet
+Air India|1|airline tata group vistara merger flag carrier
+IHCL|1|taj hotels indian hotels company luxury
+OYO|2|budget hotels aggregator startup
+MakeMyTrip|1|online travel agency flights hotels gurugram
+IRCTC|1|railway ticketing catering public sector
+# Global giants
+Marriott|1|hotels franchise management fees brands
+Airbnb|2|homestays marketplace hosts rentals booking
+Booking Holdings|2|booking com hotels online travel agency
+"""),
+"realty": ("Real estate", "#8A5A44", """
+# Indian giants
+DLF|1|real estate gurugram apartments commercial rental
+Macrotech Developers|2|lodha mumbai housing developer
+"""),
+"ai": ("AI and data", "#6D28D9", """
+# Global giants
+Palantir|2|data analytics government foundry gotham ai platform
+Databricks|2|lakehouse spark data ai analytics platform
+OpenAI|1|chatgpt gpt ai models api microsoft
+Anthropic|1|claude ai safety models api
+Scale AI|3|data labelling ai training data
+Hugging Face|2|open source models hub transformers
+Snowflake|2|cloud data warehouse consumption pricing
+MongoDB|2|document database atlas nosql
+Confluent|3|kafka data streaming real time
+Redis|3|in memory database cache open source
+Datadog|2|observability monitoring logs cloud
+CoreWeave|3|gpu cloud ai compute nvidia data centers
+Cursor|2|ai code editor anysphere developers
+"""),
+"cloudsec": ("Cloud, security and dev tools", "#0369A1", """
+# Global giants
+Cloudflare|2|cdn ddos dns network security edge
+CrowdStrike|2|cybersecurity endpoint falcon outage
+Palo Alto Networks|2|firewall cybersecurity cloud security platform
+Okta|2|identity single sign on login security
+Wiz|3|cloud security google acquisition
+Vercel|2|nextjs frontend hosting developers deployment
+GitLab|2|devops code hosting open core remote
+Atlassian|2|jira confluence trello teams software
+Figma|2|design collaboration browser adobe
+ServiceNow|2|workflow it service management enterprise
+Postman|3|api testing developers platform
+BrowserStack|3|software testing devices browsers cloud
+"""),
+"trading": ("Trading and markets", "#1B4965", """
+# Global giants
+Jane Street|3|market maker quant trading etf sebi
+Hudson River Trading|3|algorithmic trading market making
+Two Sigma|3|quant hedge fund data science
+Jump Trading|3|high frequency trading market making
+Citadel Securities|3|market maker retail orders liquidity
 """),
 "consumer": ("Consumer and retail", "#A8285F", """
 # Global giants
 Walmart|1|retail stores everyday low prices supply chain flipkart
 Costco|1|membership warehouse retail kirkland bulk low prices
+Nestle|2|food brands maggi nescafe switzerland consumer goods
+Coca-Cola|1|soft drinks bottlers syrup brands concentrate
+LVMH|2|luxury louis vuitton brands fashion france
+McDonald's|1|fast food franchise real estate restaurants
+Procter and Gamble|1|pampers gillette ariel tide pantene fmcg
+Colgate-Palmolive|1|toothpaste oral care brands dentists
+PepsiCo|1|pepsi lays snacks drinks quaker frito
+Starbucks|1|coffee cafes seattle tata starbucks stores
+Nike|1|shoes sportswear swoosh jordan brand outsourcing
+Inditex|2|zara fast fashion spain retail supply chain
+Unilever|1|dove lipton ben jerrys hul parent fmcg
+# Indian giants
+HUL|1|hindustan unilever fmcg soaps brands distribution
+Titan|1|watches jewellery tanishq tata retail
+Britannia|1|biscuits good day marie bakery
+Tata Consumer Products|1|tea salt tata sampann coffee tetley
+Dabur|1|ayurveda honey chyawanprash real juice
+Amul|1|dairy cooperative milk gcmmf anand farmers
+Asian Paints|1|paints decorative colour dealers tinting
+Pidilite|1|fevicol adhesives sealants dr fixit
+Trent|1|zudio westside fashion retail tata
+DMart|1|avenue supermarts supermarkets low prices radhakishan damani
+Bata India|1|footwear shoes stores retail
+Jubilant FoodWorks|1|dominos pizza delivery franchise
+Nykaa|2|beauty ecommerce stores fsn falguni nayar
+Marico|1|parachute saffola coconut oil hair oil
+Haldiram's|1|snacks namkeen sweets family business
+Lenskart|2|eyewear stores online chain glasses
 """),
 "logistics": ("Logistics and shipping", "#3B5BA5", """
 # Global giants
 Maersk|2|shipping containers ports freight logistics denmark
+DHL|2|express parcels logistics germany deutsche post
+FedEx|2|express parcels air freight delivery network
+# Indian giants
+Delhivery|2|logistics ecommerce parcels gurugram
+"""),
+"industrial": ("Industrial and mechanical", "#4A6572", """
+# Global giants
+Caterpillar|2|construction machinery mining dealers equipment
+Siemens|2|automation electrification rail germany industry
+Honeywell|2|aerospace building automation industrial conglomerate
+# Indian giants
+Havells|1|fans switches cables electricals lloyd
+Voltas|1|air conditioners cooling tata engineering
+"""),
+"health": ("Health and pharma", "#C0392B", """
+# Global giants
+Johnson and Johnson|2|healthcare medical devices pharma consumer
+Pfizer|2|pharma vaccines drugs patents research
+Novo Nordisk|2|diabetes insulin denmark pharma obesity
+Eli Lilly|2|mounjaro zepbound diabetes obesity insulin pharma
+# Indian giants
+Sun Pharma|2|pharma generics india drugs exports
+Serum Institute|2|vaccines pune covishield adar poonawalla
+Dr. Reddy's|2|generics hyderabad pharma us exports
+Biocon|2|biosimilars insulin kiran mazumdar shaw
+Cipla|1|generics hiv drugs inhalers mumbai
+Apollo Hospitals|1|hospitals pharmacy healthcare chain chennai
+"""),
+"media": ("Media and telecom", "#7B2CBF", """
+# Global giants
+Disney|2|media theme parks streaming studios franchises
+Sony|2|electronics playstation music pictures japan
+Spotify|2|music streaming subscription royalties sweden
+Ericsson|2|telecom equipment 5g networks sweden
+Nokia|2|telecom equipment networks finland phones
+# Indian giants
+Reliance Jio|1|telecom 4g data tariffs digital services
+Bharti Airtel|1|telecom mobile network africa arpu spectrum
+Vodafone Idea|1|telecom vi debt aditya birla spectrum
+Indus Towers|2|mobile towers rental tenants telecom
+Zee|1|tv channels broadcasting entertainment essel
 """),
 }
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')

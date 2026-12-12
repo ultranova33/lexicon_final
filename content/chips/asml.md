@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "The most advanced chips in the world are printed by machines from one company. Which one?",
+ "hook": "The most advanced chips in the world are printed by ASML machines. Why can nobody else make them?",
  "byte": "ASML builds the lithography machines that print circuits onto chips. For the newest chips, it is the only supplier.",
  "teaser": "Next: the companies that manage the world's savings.",
  "explain": "what a lithography machine does and why ASML is hard to replace",

@@ -103,6 +103,36 @@
    "mode": "biz"
   },
   {
+   "id": "travel",
+   "name": "Travel and hospitality",
+   "color": "#0E7C86",
+   "mode": "biz"
+  },
+  {
+   "id": "realty",
+   "name": "Real estate",
+   "color": "#8A5A44",
+   "mode": "biz"
+  },
+  {
+   "id": "ai",
+   "name": "AI and data",
+   "color": "#6D28D9",
+   "mode": "biz"
+  },
+  {
+   "id": "cloudsec",
+   "name": "Cloud, security and dev tools",
+   "color": "#0369A1",
+   "mode": "biz"
+  },
+  {
+   "id": "trading",
+   "name": "Trading and markets",
+   "color": "#1B4965",
+   "mode": "biz"
+  },
+  {
    "id": "consumer",
    "name": "Consumer and retail",
    "color": "#A8285F",
@@ -112,6 +142,24 @@
    "id": "logistics",
    "name": "Logistics and shipping",
    "color": "#3B5BA5",
+   "mode": "biz"
+  },
+  {
+   "id": "industrial",
+   "name": "Industrial and mechanical",
+   "color": "#4A6572",
+   "mode": "biz"
+  },
+  {
+   "id": "health",
+   "name": "Health and pharma",
+   "color": "#C0392B",
+   "mode": "biz"
+  },
+  {
+   "id": "media",
+   "name": "Media and telecom",
+   "color": "#7B2CBF",
    "mode": "biz"
   }
  ],
@@ -2089,12 +2137,165 @@
   },
   {
    "track": "finfra",
-   "sub": "Indian giants",
+   "sub": "Global giants",
    "order": 5,
+   "title": "PayPal",
+   "slug": "paypal",
+   "level": 1,
+   "keywords": "online payments wallet checkout merchants venmo"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "SWIFT",
+   "slug": "swift",
+   "level": 2,
+   "keywords": "international bank messaging cross border payments network"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "S&P Global",
+   "slug": "s-p-global",
+   "level": 2,
+   "keywords": "ratings index sp 500 data credit benchmarks"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Stripe",
+   "slug": "stripe",
+   "level": 2,
+   "keywords": "online payments api developers merchants collison"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Adyen",
+   "slug": "adyen",
+   "level": 2,
+   "keywords": "payments processing acquiring netherlands merchants"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Plaid",
+   "slug": "plaid",
+   "level": 2,
+   "keywords": "bank account linking open banking api fintech"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Coinbase",
+   "slug": "coinbase",
+   "level": 2,
+   "keywords": "crypto exchange bitcoin custody staking fees"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "Ramp",
+   "slug": "ramp",
+   "level": 2,
+   "keywords": "corporate cards spend management expenses"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 13,
+   "title": "Brex",
+   "slug": "brex",
+   "level": 2,
+   "keywords": "corporate cards startups spend software"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 14,
    "title": "NPCI and UPI",
    "slug": "npci-and-upi",
    "level": 1,
    "keywords": "upi payments rupay national payments corporation bank transfer qr fastag"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 15,
+   "title": "NSE",
+   "slug": "nse",
+   "level": 1,
+   "keywords": "national stock exchange nifty trading clearing derivatives"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 16,
+   "title": "BSE",
+   "slug": "bse",
+   "level": 1,
+   "keywords": "bombay stock exchange sensex oldest listing"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "Razorpay",
+   "slug": "razorpay",
+   "level": 2,
+   "keywords": "payment gateway merchants upi startups bengaluru"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Zerodha",
+   "slug": "zerodha",
+   "level": 1,
+   "keywords": "discount broker trading app kite nithin kamath"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "Groww",
+   "slug": "groww",
+   "level": 1,
+   "keywords": "investing app mutual funds stocks broker bengaluru"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 20,
+   "title": "Juspay",
+   "slug": "juspay",
+   "level": 3,
+   "keywords": "payments orchestration checkout upi apps"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 21,
+   "title": "PhonePe",
+   "slug": "phonepe",
+   "level": 1,
+   "keywords": "upi payments app walmart wallet merchants qr"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 22,
+   "title": "Paytm",
+   "slug": "paytm",
+   "level": 1,
+   "keywords": "payments app wallet one97 upi merchants soundbox"
   },
   {
    "track": "software",
@@ -2134,12 +2335,228 @@
   },
   {
    "track": "software",
-   "sub": "Indian giants",
+   "sub": "Global giants",
    "order": 5,
+   "title": "Meta",
+   "slug": "meta",
+   "level": 1,
+   "keywords": "facebook instagram whatsapp advertising social media metaverse"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Accenture",
+   "slug": "accenture",
+   "level": 2,
+   "keywords": "consulting it services outsourcing global ireland"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Cognizant",
+   "slug": "cognizant",
+   "level": 2,
+   "keywords": "it services nasdaq chennai us clients"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Tencent",
+   "slug": "tencent",
+   "level": 2,
+   "keywords": "wechat games cloud china social"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Rippling",
+   "slug": "rippling",
+   "level": 2,
+   "keywords": "hr payroll it software saas employees"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Salesforce",
+   "slug": "salesforce",
+   "level": 2,
+   "keywords": "crm cloud subscription slack agentforce"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Oracle",
+   "slug": "oracle",
+   "level": 2,
+   "keywords": "database cloud enterprise software licences larry ellison"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "Netflix",
+   "slug": "netflix",
+   "level": 1,
+   "keywords": "streaming subscription content originals subscribers"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 13,
+   "title": "Uber",
+   "slug": "uber",
+   "level": 1,
+   "keywords": "ride hailing gig drivers marketplace delivery"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 14,
+   "title": "Alibaba",
+   "slug": "alibaba",
+   "level": 2,
+   "keywords": "china ecommerce taobao cloud marketplace jack ma"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 15,
+   "title": "SAP",
+   "slug": "sap",
+   "level": 2,
+   "keywords": "enterprise software erp germany business software"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 16,
    "title": "Infosys",
    "slug": "infosys",
    "level": 1,
    "keywords": "it services bengaluru outsourcing clients exports software consulting"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "TCS",
+   "slug": "tcs",
+   "level": 1,
+   "keywords": "tata consultancy services it services exports largest employer"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Wipro",
+   "slug": "wipro",
+   "level": 1,
+   "keywords": "it services bengaluru azim premji consulting"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "HCLTech",
+   "slug": "hcltech",
+   "level": 1,
+   "keywords": "it services noida engineering services shiv nadar"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 20,
+   "title": "Tech Mahindra",
+   "slug": "tech-mahindra",
+   "level": 1,
+   "keywords": "it services telecom clients mahindra pune"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 21,
+   "title": "LTIMindtree",
+   "slug": "ltimindtree",
+   "level": 2,
+   "keywords": "it services larsen merger mindtree lti"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 22,
+   "title": "Flipkart",
+   "slug": "flipkart",
+   "level": 1,
+   "keywords": "ecommerce marketplace walmart big billion days bengaluru"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 23,
+   "title": "Zomato",
+   "slug": "zomato",
+   "level": 1,
+   "keywords": "food delivery eternal blinkit quick commerce restaurants"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 24,
+   "title": "Swiggy",
+   "slug": "swiggy",
+   "level": 1,
+   "keywords": "food delivery instamart quick commerce bengaluru"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 25,
+   "title": "Meesho",
+   "slug": "meesho",
+   "level": 2,
+   "keywords": "ecommerce resellers zero commission low price bengaluru"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 26,
+   "title": "Zoho",
+   "slug": "zoho",
+   "level": 2,
+   "keywords": "enterprise software suite chennai bootstrapped sridhar vembu"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 27,
+   "title": "Freshworks",
+   "slug": "freshworks",
+   "level": 2,
+   "keywords": "saas customer support crm chennai freshdesk"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 28,
+   "title": "InMobi",
+   "slug": "inmobi",
+   "level": 3,
+   "keywords": "mobile advertising adtech bengaluru glance"
+  },
+  {
+   "track": "software",
+   "sub": "Indian giants",
+   "order": 29,
+   "title": "Chargebee",
+   "slug": "chargebee",
+   "level": 3,
+   "keywords": "subscription billing saas recurring revenue"
   },
   {
    "track": "chips",
@@ -2169,6 +2586,105 @@
    "keywords": "lithography euv machines netherlands chip equipment semiconductor"
   },
   {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Intel",
+   "slug": "intel",
+   "level": 2,
+   "keywords": "processors cpu foundry x86 fab chips"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "AMD",
+   "slug": "amd",
+   "level": 2,
+   "keywords": "processors graphics ryzen epyc fabless chips"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Samsung Electronics",
+   "slug": "samsung-electronics",
+   "level": 2,
+   "keywords": "memory phones displays korea chips galaxy"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Qualcomm",
+   "slug": "qualcomm",
+   "level": 2,
+   "keywords": "snapdragon mobile chips licensing patents modem"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Broadcom",
+   "slug": "broadcom",
+   "level": 3,
+   "keywords": "networking chips vmware connectivity acquisitions"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Arm",
+   "slug": "arm",
+   "level": 2,
+   "keywords": "chip design licensing architecture smartphones royalties"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Micron Technology",
+   "slug": "micron-technology",
+   "level": 2,
+   "keywords": "memory dram nand hbm idaho sanand"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Foxconn",
+   "slug": "foxconn",
+   "level": 2,
+   "keywords": "iphone contract manufacturer hon hai taiwan assembly"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "Dell Technologies",
+   "slug": "dell-technologies",
+   "level": 1,
+   "keywords": "laptops servers pcs direct sales enterprise"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 13,
+   "title": "Lenovo",
+   "slug": "lenovo",
+   "level": 1,
+   "keywords": "laptops pcs thinkpad china motorola servers"
+  },
+  {
+   "track": "chips",
+   "sub": "Indian giants",
+   "order": 14,
+   "title": "Tata Electronics",
+   "slug": "tata-electronics",
+   "level": 2,
+   "keywords": "semiconductor iphone assembly hosur dholera tata"
+  },
+  {
    "track": "banks",
    "sub": "Global giants",
    "order": 1,
@@ -2188,8 +2704,89 @@
   },
   {
    "track": "banks",
-   "sub": "Indian giants",
+   "sub": "Global giants",
    "order": 3,
+   "title": "JPMorgan Chase",
+   "slug": "jpmorgan-chase",
+   "level": 2,
+   "keywords": "bank investment banking cards loans largest us bank"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Goldman Sachs",
+   "slug": "goldman-sachs",
+   "level": 2,
+   "keywords": "investment bank trading advisory mergers wall street"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "HSBC",
+   "slug": "hsbc",
+   "level": 2,
+   "keywords": "global bank hong kong london trade finance asia"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Berkshire Hathaway",
+   "slug": "berkshire-hathaway",
+   "level": 2,
+   "keywords": "buffett holding company insurance geico investments"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Blackstone",
+   "slug": "blackstone",
+   "level": 3,
+   "keywords": "private equity real estate alternative assets funds"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Morgan Stanley",
+   "slug": "morgan-stanley",
+   "level": 2,
+   "keywords": "investment bank wealth management etrade wall street"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Citigroup",
+   "slug": "citigroup",
+   "level": 2,
+   "keywords": "bank global citi credit cards sells india retail"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Bank of America",
+   "slug": "bank-of-america",
+   "level": 2,
+   "keywords": "us bank consumer loans merrill lynch"
+  },
+  {
+   "track": "banks",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "American Express",
+   "slug": "american-express",
+   "level": 2,
+   "keywords": "cards premium closed loop merchants"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 12,
    "title": "LIC",
    "slug": "lic",
    "level": 1,
@@ -2198,7 +2795,7 @@
   {
    "track": "banks",
    "sub": "Indian giants",
-   "order": 4,
+   "order": 13,
    "title": "SBI",
    "slug": "sbi",
    "level": 1,
@@ -2207,11 +2804,65 @@
   {
    "track": "banks",
    "sub": "Indian giants",
-   "order": 5,
+   "order": 14,
    "title": "HDFC Bank",
    "slug": "hdfc-bank",
    "level": 1,
    "keywords": "private bank merger hdfc loans deposits retail banking"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 15,
+   "title": "ICICI Bank",
+   "slug": "icici-bank",
+   "level": 1,
+   "keywords": "private bank retail loans digital banking icici"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 16,
+   "title": "Kotak Mahindra Bank",
+   "slug": "kotak-mahindra-bank",
+   "level": 1,
+   "keywords": "private bank uday kotak retail wealth"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "Bajaj Finance",
+   "slug": "bajaj-finance",
+   "level": 2,
+   "keywords": "nbfc consumer loans emi finance lending"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Axis Bank",
+   "slug": "axis-bank",
+   "level": 1,
+   "keywords": "private bank citibank india retail mumbai"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "Bank of Baroda",
+   "slug": "bank-of-baroda",
+   "level": 1,
+   "keywords": "public sector bank baroda gujarat merger vijaya dena"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 20,
+   "title": "HDFC Life",
+   "slug": "hdfc-life",
+   "level": 1,
+   "keywords": "life insurance private insurer premium policies hdfc"
   },
   {
    "track": "groups",
@@ -2230,6 +2881,51 @@
    "slug": "reliance-industries",
    "level": 2,
    "keywords": "reliance jio retail refinery oil to chemicals ambani telecom"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 3,
+   "title": "Aditya Birla Group",
+   "slug": "aditya-birla-group",
+   "level": 2,
+   "keywords": "group cement metals textiles telecom birla"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 4,
+   "title": "Mahindra Group",
+   "slug": "mahindra-group",
+   "level": 2,
+   "keywords": "tractors suv farm equipment it group anand mahindra"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "Larsen and Toubro",
+   "slug": "larsen-and-toubro",
+   "level": 2,
+   "keywords": "engineering construction infrastructure projects defence"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 6,
+   "title": "Adani Group",
+   "slug": "adani-group",
+   "level": 2,
+   "keywords": "ports airports energy cement gautam adani conglomerate"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 7,
+   "title": "ITC",
+   "slug": "itc",
+   "level": 1,
+   "keywords": "cigarettes fmcg hotels agri paper conglomerate"
   },
   {
    "track": "defence",
@@ -2259,6 +2955,78 @@
    "keywords": "aircraft a320 europe toulouse commercial defence helicopters"
   },
   {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "RTX",
+   "slug": "rtx",
+   "level": 3,
+   "keywords": "raytheon pratt whitney collins engines missiles defence"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Northrop Grumman",
+   "slug": "northrop-grumman",
+   "level": 3,
+   "keywords": "b-21 bomber defence space systems contractor"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "BAE Systems",
+   "slug": "bae-systems",
+   "level": 3,
+   "keywords": "uk defence ships submarines fighter jets"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "SpaceX",
+   "slug": "spacex",
+   "level": 2,
+   "keywords": "rockets starlink reusable launch falcon space"
+  },
+  {
+   "track": "defence",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Anduril",
+   "slug": "anduril",
+   "level": 2,
+   "keywords": "defence autonomous drones lattice software startup"
+  },
+  {
+   "track": "defence",
+   "sub": "Indian giants",
+   "order": 9,
+   "title": "HAL",
+   "slug": "hal",
+   "level": 2,
+   "keywords": "hindustan aeronautics tejas helicopters fighter jets public sector"
+  },
+  {
+   "track": "defence",
+   "sub": "Indian giants",
+   "order": 10,
+   "title": "BEL",
+   "slug": "bel",
+   "level": 2,
+   "keywords": "bharat electronics radar defence electronics public sector"
+  },
+  {
+   "track": "defence",
+   "sub": "Indian giants",
+   "order": 11,
+   "title": "Mazagon Dock",
+   "slug": "mazagon-dock",
+   "level": 3,
+   "keywords": "shipyard warships submarines navy mumbai"
+  },
+  {
    "track": "auto",
    "sub": "Global giants",
    "order": 1,
@@ -2278,12 +3046,156 @@
   },
   {
    "track": "auto",
-   "sub": "Indian giants",
+   "sub": "Global giants",
    "order": 3,
+   "title": "Volkswagen",
+   "slug": "volkswagen",
+   "level": 2,
+   "keywords": "cars germany audi porsche brands group"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Porsche",
+   "slug": "porsche",
+   "level": 2,
+   "keywords": "sports cars 911 stuttgart luxury volkswagen ipo"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Mercedes-Benz",
+   "slug": "mercedes-benz",
+   "level": 2,
+   "keywords": "luxury cars stuttgart amg daimler"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Honda",
+   "slug": "honda",
+   "level": 1,
+   "keywords": "motorcycles cars japan activa civic"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "BMW",
+   "slug": "bmw",
+   "level": 2,
+   "keywords": "luxury cars bavaria mini rolls royce"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "BYD",
+   "slug": "byd",
+   "level": 2,
+   "keywords": "china electric vehicles batteries hybrid"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Ford",
+   "slug": "ford",
+   "level": 2,
+   "keywords": "cars trucks model t assembly line pickup"
+  },
+  {
+   "track": "auto",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Hyundai",
+   "slug": "hyundai",
+   "level": 2,
+   "keywords": "korea cars kia electric vehicles"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 11,
    "title": "Maruti Suzuki",
    "slug": "maruti-suzuki",
    "level": 1,
    "keywords": "cars suzuki gurugram small car market share dealers"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 12,
+   "title": "Tata Motors",
+   "slug": "tata-motors",
+   "level": 1,
+   "keywords": "cars trucks jaguar land rover electric nexon"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 13,
+   "title": "Hero MotoCorp",
+   "slug": "hero-motocorp",
+   "level": 1,
+   "keywords": "two wheelers motorcycles scooters splendor hero honda"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 14,
+   "title": "Bajaj Auto",
+   "slug": "bajaj-auto",
+   "level": 1,
+   "keywords": "motorcycles pulsar three wheelers ktm pune exports"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 15,
+   "title": "TVS Motor",
+   "slug": "tvs-motor",
+   "level": 1,
+   "keywords": "two wheelers scooters jupiter apache chennai"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 16,
+   "title": "Eicher Motors",
+   "slug": "eicher-motors",
+   "level": 2,
+   "keywords": "royal enfield motorcycles vecv trucks"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "Ashok Leyland",
+   "slug": "ashok-leyland",
+   "level": 2,
+   "keywords": "trucks buses hinduja commercial vehicles"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Ola Electric",
+   "slug": "ola-electric",
+   "level": 2,
+   "keywords": "electric scooters s1 gigafactory startup"
+  },
+  {
+   "track": "auto",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "Ather Energy",
+   "slug": "ather-energy",
+   "level": 2,
+   "keywords": "electric scooters 450 bengaluru startup"
   },
   {
    "track": "energy",
@@ -2293,6 +3205,537 @@
    "slug": "saudi-aramco",
    "level": 2,
    "keywords": "oil crude exports saudi arabia energy dividend government"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "ExxonMobil",
+   "slug": "exxonmobil",
+   "level": 2,
+   "keywords": "oil gas integrated major refining chemicals us"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Shell",
+   "slug": "shell",
+   "level": 2,
+   "keywords": "oil gas lng integrated major energy transition"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Rio Tinto",
+   "slug": "rio-tinto",
+   "level": 2,
+   "keywords": "mining iron ore copper aluminium materials"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "BHP",
+   "slug": "bhp",
+   "level": 2,
+   "keywords": "mining iron ore copper coal australia"
+  },
+  {
+   "track": "energy",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Chevron",
+   "slug": "chevron",
+   "level": 2,
+   "keywords": "oil gas us major integrated permian"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 7,
+   "title": "Indian Oil",
+   "slug": "indian-oil",
+   "level": 1,
+   "keywords": "petrol diesel refining lpg indane public sector pumps"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 8,
+   "title": "Coal India",
+   "slug": "coal-india",
+   "level": 1,
+   "keywords": "coal mining public sector power plants kolkata"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 9,
+   "title": "ONGC",
+   "slug": "ongc",
+   "level": 1,
+   "keywords": "oil gas exploration public sector bombay high"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 10,
+   "title": "NTPC",
+   "slug": "ntpc",
+   "level": 1,
+   "keywords": "power generation electricity thermal coal public sector"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 11,
+   "title": "Tata Power",
+   "slug": "tata-power",
+   "level": 1,
+   "keywords": "electricity solar wind distribution mumbai ev charging"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 12,
+   "title": "Hindalco",
+   "slug": "hindalco",
+   "level": 2,
+   "keywords": "aluminium copper novelis birla metals"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 13,
+   "title": "Vedanta",
+   "slug": "vedanta",
+   "level": 2,
+   "keywords": "zinc aluminium oil mining agarwal metals"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 14,
+   "title": "JSW Steel",
+   "slug": "jsw-steel",
+   "level": 2,
+   "keywords": "steel jindal vijayanagar capacity"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 15,
+   "title": "BPCL",
+   "slug": "bpcl",
+   "level": 1,
+   "keywords": "bharat petroleum refining bharatgas fuel public sector"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 16,
+   "title": "HPCL",
+   "slug": "hpcl",
+   "level": 1,
+   "keywords": "hindustan petroleum refining hp gas fuel"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "Adani Green Energy",
+   "slug": "adani-green-energy",
+   "level": 2,
+   "keywords": "solar wind renewable power adani khavda"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Tata Steel",
+   "slug": "tata-steel",
+   "level": 1,
+   "keywords": "steel jamshedpur blast furnace corus europe"
+  },
+  {
+   "track": "energy",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "UltraTech Cement",
+   "slug": "ultratech-cement",
+   "level": 1,
+   "keywords": "cement aditya birla construction capacity"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 1,
+   "title": "IndiGo",
+   "slug": "indigo",
+   "level": 1,
+   "keywords": "airline low cost aircraft interglobe fleet"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 2,
+   "title": "Air India",
+   "slug": "air-india",
+   "level": 1,
+   "keywords": "airline tata group vistara merger flag carrier"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 3,
+   "title": "IHCL",
+   "slug": "ihcl",
+   "level": 1,
+   "keywords": "taj hotels indian hotels company luxury"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 4,
+   "title": "OYO",
+   "slug": "oyo",
+   "level": 2,
+   "keywords": "budget hotels aggregator startup"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "MakeMyTrip",
+   "slug": "makemytrip",
+   "level": 1,
+   "keywords": "online travel agency flights hotels gurugram"
+  },
+  {
+   "track": "travel",
+   "sub": "Indian giants",
+   "order": 6,
+   "title": "IRCTC",
+   "slug": "irctc",
+   "level": 1,
+   "keywords": "railway ticketing catering public sector"
+  },
+  {
+   "track": "travel",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Marriott",
+   "slug": "marriott",
+   "level": 1,
+   "keywords": "hotels franchise management fees brands"
+  },
+  {
+   "track": "travel",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Airbnb",
+   "slug": "airbnb",
+   "level": 2,
+   "keywords": "homestays marketplace hosts rentals booking"
+  },
+  {
+   "track": "travel",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Booking Holdings",
+   "slug": "booking-holdings",
+   "level": 2,
+   "keywords": "booking com hotels online travel agency"
+  },
+  {
+   "track": "realty",
+   "sub": "Indian giants",
+   "order": 1,
+   "title": "DLF",
+   "slug": "dlf",
+   "level": 1,
+   "keywords": "real estate gurugram apartments commercial rental"
+  },
+  {
+   "track": "realty",
+   "sub": "Indian giants",
+   "order": 2,
+   "title": "Macrotech Developers",
+   "slug": "macrotech-developers",
+   "level": 2,
+   "keywords": "lodha mumbai housing developer"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Palantir",
+   "slug": "palantir",
+   "level": 2,
+   "keywords": "data analytics government foundry gotham ai platform"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Databricks",
+   "slug": "databricks",
+   "level": 2,
+   "keywords": "lakehouse spark data ai analytics platform"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "OpenAI",
+   "slug": "openai",
+   "level": 1,
+   "keywords": "chatgpt gpt ai models api microsoft"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Anthropic",
+   "slug": "anthropic",
+   "level": 1,
+   "keywords": "claude ai safety models api"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Scale AI",
+   "slug": "scale-ai",
+   "level": 3,
+   "keywords": "data labelling ai training data"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Hugging Face",
+   "slug": "hugging-face",
+   "level": 2,
+   "keywords": "open source models hub transformers"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Snowflake",
+   "slug": "snowflake",
+   "level": 2,
+   "keywords": "cloud data warehouse consumption pricing"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "MongoDB",
+   "slug": "mongodb",
+   "level": 2,
+   "keywords": "document database atlas nosql"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Confluent",
+   "slug": "confluent",
+   "level": 3,
+   "keywords": "kafka data streaming real time"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Redis",
+   "slug": "redis",
+   "level": 3,
+   "keywords": "in memory database cache open source"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Datadog",
+   "slug": "datadog",
+   "level": 2,
+   "keywords": "observability monitoring logs cloud"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "CoreWeave",
+   "slug": "coreweave",
+   "level": 3,
+   "keywords": "gpu cloud ai compute nvidia data centers"
+  },
+  {
+   "track": "ai",
+   "sub": "Global giants",
+   "order": 13,
+   "title": "Cursor",
+   "slug": "cursor",
+   "level": 2,
+   "keywords": "ai code editor anysphere developers"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Cloudflare",
+   "slug": "cloudflare",
+   "level": 2,
+   "keywords": "cdn ddos dns network security edge"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "CrowdStrike",
+   "slug": "crowdstrike",
+   "level": 2,
+   "keywords": "cybersecurity endpoint falcon outage"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Palo Alto Networks",
+   "slug": "palo-alto-networks",
+   "level": 2,
+   "keywords": "firewall cybersecurity cloud security platform"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Okta",
+   "slug": "okta",
+   "level": 2,
+   "keywords": "identity single sign on login security"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Wiz",
+   "slug": "wiz",
+   "level": 3,
+   "keywords": "cloud security google acquisition"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "Vercel",
+   "slug": "vercel",
+   "level": 2,
+   "keywords": "nextjs frontend hosting developers deployment"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "GitLab",
+   "slug": "gitlab",
+   "level": 2,
+   "keywords": "devops code hosting open core remote"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Atlassian",
+   "slug": "atlassian",
+   "level": 2,
+   "keywords": "jira confluence trello teams software"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "Figma",
+   "slug": "figma",
+   "level": 2,
+   "keywords": "design collaboration browser adobe"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "ServiceNow",
+   "slug": "servicenow",
+   "level": 2,
+   "keywords": "workflow it service management enterprise"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Postman",
+   "slug": "postman",
+   "level": 3,
+   "keywords": "api testing developers platform"
+  },
+  {
+   "track": "cloudsec",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "BrowserStack",
+   "slug": "browserstack",
+   "level": 3,
+   "keywords": "software testing devices browsers cloud"
+  },
+  {
+   "track": "trading",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Jane Street",
+   "slug": "jane-street",
+   "level": 3,
+   "keywords": "market maker quant trading etf sebi"
+  },
+  {
+   "track": "trading",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Hudson River Trading",
+   "slug": "hudson-river-trading",
+   "level": 3,
+   "keywords": "algorithmic trading market making"
+  },
+  {
+   "track": "trading",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Two Sigma",
+   "slug": "two-sigma",
+   "level": 3,
+   "keywords": "quant hedge fund data science"
+  },
+  {
+   "track": "trading",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Jump Trading",
+   "slug": "jump-trading",
+   "level": 3,
+   "keywords": "high frequency trading market making"
+  },
+  {
+   "track": "trading",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Citadel Securities",
+   "slug": "citadel-securities",
+   "level": 3,
+   "keywords": "market maker retail orders liquidity"
   },
   {
    "track": "consumer",
@@ -2313,6 +3756,249 @@
    "keywords": "membership warehouse retail kirkland bulk low prices"
   },
   {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Nestle",
+   "slug": "nestle",
+   "level": 2,
+   "keywords": "food brands maggi nescafe switzerland consumer goods"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Coca-Cola",
+   "slug": "coca-cola",
+   "level": 1,
+   "keywords": "soft drinks bottlers syrup brands concentrate"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "LVMH",
+   "slug": "lvmh",
+   "level": 2,
+   "keywords": "luxury louis vuitton brands fashion france"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 6,
+   "title": "McDonald's",
+   "slug": "mcdonald-s",
+   "level": 1,
+   "keywords": "fast food franchise real estate restaurants"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 7,
+   "title": "Procter and Gamble",
+   "slug": "procter-and-gamble",
+   "level": 1,
+   "keywords": "pampers gillette ariel tide pantene fmcg"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 8,
+   "title": "Colgate-Palmolive",
+   "slug": "colgate-palmolive",
+   "level": 1,
+   "keywords": "toothpaste oral care brands dentists"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 9,
+   "title": "PepsiCo",
+   "slug": "pepsico",
+   "level": 1,
+   "keywords": "pepsi lays snacks drinks quaker frito"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 10,
+   "title": "Starbucks",
+   "slug": "starbucks",
+   "level": 1,
+   "keywords": "coffee cafes seattle tata starbucks stores"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 11,
+   "title": "Nike",
+   "slug": "nike",
+   "level": 1,
+   "keywords": "shoes sportswear swoosh jordan brand outsourcing"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 12,
+   "title": "Inditex",
+   "slug": "inditex",
+   "level": 2,
+   "keywords": "zara fast fashion spain retail supply chain"
+  },
+  {
+   "track": "consumer",
+   "sub": "Global giants",
+   "order": 13,
+   "title": "Unilever",
+   "slug": "unilever",
+   "level": 1,
+   "keywords": "dove lipton ben jerrys hul parent fmcg"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 14,
+   "title": "HUL",
+   "slug": "hul",
+   "level": 1,
+   "keywords": "hindustan unilever fmcg soaps brands distribution"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 15,
+   "title": "Titan",
+   "slug": "titan",
+   "level": 1,
+   "keywords": "watches jewellery tanishq tata retail"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 16,
+   "title": "Britannia",
+   "slug": "britannia",
+   "level": 1,
+   "keywords": "biscuits good day marie bakery"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 17,
+   "title": "Tata Consumer Products",
+   "slug": "tata-consumer-products",
+   "level": 1,
+   "keywords": "tea salt tata sampann coffee tetley"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 18,
+   "title": "Dabur",
+   "slug": "dabur",
+   "level": 1,
+   "keywords": "ayurveda honey chyawanprash real juice"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 19,
+   "title": "Amul",
+   "slug": "amul",
+   "level": 1,
+   "keywords": "dairy cooperative milk gcmmf anand farmers"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 20,
+   "title": "Asian Paints",
+   "slug": "asian-paints",
+   "level": 1,
+   "keywords": "paints decorative colour dealers tinting"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 21,
+   "title": "Pidilite",
+   "slug": "pidilite",
+   "level": 1,
+   "keywords": "fevicol adhesives sealants dr fixit"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 22,
+   "title": "Trent",
+   "slug": "trent",
+   "level": 1,
+   "keywords": "zudio westside fashion retail tata"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 23,
+   "title": "DMart",
+   "slug": "dmart",
+   "level": 1,
+   "keywords": "avenue supermarts supermarkets low prices radhakishan damani"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 24,
+   "title": "Bata India",
+   "slug": "bata-india",
+   "level": 1,
+   "keywords": "footwear shoes stores retail"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 25,
+   "title": "Jubilant FoodWorks",
+   "slug": "jubilant-foodworks",
+   "level": 1,
+   "keywords": "dominos pizza delivery franchise"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 26,
+   "title": "Nykaa",
+   "slug": "nykaa",
+   "level": 2,
+   "keywords": "beauty ecommerce stores fsn falguni nayar"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 27,
+   "title": "Marico",
+   "slug": "marico",
+   "level": 1,
+   "keywords": "parachute saffola coconut oil hair oil"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 28,
+   "title": "Haldiram's",
+   "slug": "haldiram-s",
+   "level": 1,
+   "keywords": "snacks namkeen sweets family business"
+  },
+  {
+   "track": "consumer",
+   "sub": "Indian giants",
+   "order": 29,
+   "title": "Lenskart",
+   "slug": "lenskart",
+   "level": 2,
+   "keywords": "eyewear stores online chain glasses"
+  },
+  {
    "track": "logistics",
    "sub": "Global giants",
    "order": 1,
@@ -2320,6 +4006,258 @@
    "slug": "maersk",
    "level": 2,
    "keywords": "shipping containers ports freight logistics denmark"
+  },
+  {
+   "track": "logistics",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "DHL",
+   "slug": "dhl",
+   "level": 2,
+   "keywords": "express parcels logistics germany deutsche post"
+  },
+  {
+   "track": "logistics",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "FedEx",
+   "slug": "fedex",
+   "level": 2,
+   "keywords": "express parcels air freight delivery network"
+  },
+  {
+   "track": "logistics",
+   "sub": "Indian giants",
+   "order": 4,
+   "title": "Delhivery",
+   "slug": "delhivery",
+   "level": 2,
+   "keywords": "logistics ecommerce parcels gurugram"
+  },
+  {
+   "track": "industrial",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Caterpillar",
+   "slug": "caterpillar",
+   "level": 2,
+   "keywords": "construction machinery mining dealers equipment"
+  },
+  {
+   "track": "industrial",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Siemens",
+   "slug": "siemens",
+   "level": 2,
+   "keywords": "automation electrification rail germany industry"
+  },
+  {
+   "track": "industrial",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Honeywell",
+   "slug": "honeywell",
+   "level": 2,
+   "keywords": "aerospace building automation industrial conglomerate"
+  },
+  {
+   "track": "industrial",
+   "sub": "Indian giants",
+   "order": 4,
+   "title": "Havells",
+   "slug": "havells",
+   "level": 1,
+   "keywords": "fans switches cables electricals lloyd"
+  },
+  {
+   "track": "industrial",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "Voltas",
+   "slug": "voltas",
+   "level": 1,
+   "keywords": "air conditioners cooling tata engineering"
+  },
+  {
+   "track": "health",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Johnson and Johnson",
+   "slug": "johnson-and-johnson",
+   "level": 2,
+   "keywords": "healthcare medical devices pharma consumer"
+  },
+  {
+   "track": "health",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Pfizer",
+   "slug": "pfizer",
+   "level": 2,
+   "keywords": "pharma vaccines drugs patents research"
+  },
+  {
+   "track": "health",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Novo Nordisk",
+   "slug": "novo-nordisk",
+   "level": 2,
+   "keywords": "diabetes insulin denmark pharma obesity"
+  },
+  {
+   "track": "health",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Eli Lilly",
+   "slug": "eli-lilly",
+   "level": 2,
+   "keywords": "mounjaro zepbound diabetes obesity insulin pharma"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 5,
+   "title": "Sun Pharma",
+   "slug": "sun-pharma",
+   "level": 2,
+   "keywords": "pharma generics india drugs exports"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 6,
+   "title": "Serum Institute",
+   "slug": "serum-institute",
+   "level": 2,
+   "keywords": "vaccines pune covishield adar poonawalla"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 7,
+   "title": "Dr. Reddy's",
+   "slug": "dr-reddy-s",
+   "level": 2,
+   "keywords": "generics hyderabad pharma us exports"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 8,
+   "title": "Biocon",
+   "slug": "biocon",
+   "level": 2,
+   "keywords": "biosimilars insulin kiran mazumdar shaw"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 9,
+   "title": "Cipla",
+   "slug": "cipla",
+   "level": 1,
+   "keywords": "generics hiv drugs inhalers mumbai"
+  },
+  {
+   "track": "health",
+   "sub": "Indian giants",
+   "order": 10,
+   "title": "Apollo Hospitals",
+   "slug": "apollo-hospitals",
+   "level": 1,
+   "keywords": "hospitals pharmacy healthcare chain chennai"
+  },
+  {
+   "track": "media",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Disney",
+   "slug": "disney",
+   "level": 2,
+   "keywords": "media theme parks streaming studios franchises"
+  },
+  {
+   "track": "media",
+   "sub": "Global giants",
+   "order": 2,
+   "title": "Sony",
+   "slug": "sony",
+   "level": 2,
+   "keywords": "electronics playstation music pictures japan"
+  },
+  {
+   "track": "media",
+   "sub": "Global giants",
+   "order": 3,
+   "title": "Spotify",
+   "slug": "spotify",
+   "level": 2,
+   "keywords": "music streaming subscription royalties sweden"
+  },
+  {
+   "track": "media",
+   "sub": "Global giants",
+   "order": 4,
+   "title": "Ericsson",
+   "slug": "ericsson",
+   "level": 2,
+   "keywords": "telecom equipment 5g networks sweden"
+  },
+  {
+   "track": "media",
+   "sub": "Global giants",
+   "order": 5,
+   "title": "Nokia",
+   "slug": "nokia",
+   "level": 2,
+   "keywords": "telecom equipment networks finland phones"
+  },
+  {
+   "track": "media",
+   "sub": "Indian giants",
+   "order": 6,
+   "title": "Reliance Jio",
+   "slug": "reliance-jio",
+   "level": 1,
+   "keywords": "telecom 4g data tariffs digital services"
+  },
+  {
+   "track": "media",
+   "sub": "Indian giants",
+   "order": 7,
+   "title": "Bharti Airtel",
+   "slug": "bharti-airtel",
+   "level": 1,
+   "keywords": "telecom mobile network africa arpu spectrum"
+  },
+  {
+   "track": "media",
+   "sub": "Indian giants",
+   "order": 8,
+   "title": "Vodafone Idea",
+   "slug": "vodafone-idea",
+   "level": 1,
+   "keywords": "telecom vi debt aditya birla spectrum"
+  },
+  {
+   "track": "media",
+   "sub": "Indian giants",
+   "order": 9,
+   "title": "Indus Towers",
+   "slug": "indus-towers",
+   "level": 2,
+   "keywords": "mobile towers rental tenants telecom"
+  },
+  {
+   "track": "media",
+   "sub": "Indian giants",
+   "order": 10,
+   "title": "Zee",
+   "slug": "zee",
+   "level": 1,
+   "keywords": "tv channels broadcasting entertainment essel"
   }
  ]
 }

@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Why does one store chain sell so much at such small profit on each sale?",
+ "hook": "Walmart sells so much at such a small profit on each sale. How does it still win?",
  "byte": "Walmart sells a very large amount at low prices and low margins, and its supply chain is the real product.",
  "teaser": "Next: a shop that earns from membership.",
  "explain": "how everyday low prices and a tight supply chain work together",

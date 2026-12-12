@@ -115,12 +115,12 @@ export function Scroller({ children, selected }: { children: React.ReactNode; se
     addEventListener('resize', measure);
     return () => removeEventListener('resize', measure);
   }, [selected]);
-  const move = (by: number) => row.current?.scrollBy({ left: by, behavior: 'smooth' });
+  const move = (dir: number) => { const el = row.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: 'smooth' }); };
   return (
     <div className="scroller">
-      <button className="nudge left" aria-label="Scroll left" hidden={!edge.left} onClick={() => move(-180)}>{I.back}</button>
+      <button className="nudge left" aria-label="Scroll left" hidden={!edge.left} onClick={() => move(-1)}>{I.back}</button>
       <div className="chips" ref={row} onScroll={measure}>{children}</div>
-      <button className="nudge right" aria-label="More topics" hidden={!edge.right} onClick={() => move(180)}>{I.right}</button>
+      <button className="nudge right" aria-label="More topics" hidden={!edge.right} onClick={() => move(1)}>{I.right}</button>
     </div>
   );
 }

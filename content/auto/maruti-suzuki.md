@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Millions of Indian families bought their first car from one brand. Which?",
+ "hook": "Millions of Indian families bought their first car from Maruti Suzuki. Why that brand?",
  "byte": "Maruti Suzuki has been India's largest car maker by volume for decades. Suzuki of Japan holds a majority.",
  "teaser": "That is Phase 1. More companies arrive in the next phase.",
  "explain": "how a joint venture became the market leader",

@@ -9,6 +9,7 @@ import { ModeSwitch, Page, Scroller, useProgress, type Props } from './shared';
 
 const ASK = ['why is my query slow', 'charged twice for one order', 'running out of memory'];
 const BIZ_ASK = ['who makes the chips', 'how does a card network earn', 'what is a holding company'];
+const ORIGINS = [['', 'All companies'], ['in', 'Indian'], ['world', 'Global']] as const;
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
 export default function Explore({ content, state, store, nav }: Props) {
@@ -17,9 +18,13 @@ export default function Explore({ content, state, store, nav }: Props) {
   const [picked, setFilter] = useState(memory.explore.filter);
   const type = (v: string) => { memory.explore.query = v; setQuery(v); };
   const choose = (v: string) => { memory.explore.filter = v; setFilter(v); };
+  const [origin, setOrigin] = useState('');
   const q = query.trim();
   const mode = effectiveMode(state.user.mode, content.tracks);
-  const tracks = visibleTracks(content.tracks, mode);
+  const side = mode === 'biz' ? origin : '';
+  // Indian means the article's company card lists India; money basics have no company so they drop out of either filter.
+  const keep = (t: Topic) => !side || ((content.articles[t.slug]?.card?.country ?? '').includes('India') === (side === 'in') && !!content.articles[t.slug]?.card);
+  const tracks = visibleTracks(content.tracks, mode).filter((t) => !side || content.topics.some((x) => x.track === t.id && keep(x)));
   const filter = tracks.some((t) => t.id === picked) ? picked : '';
   const ask = mode === 'biz' ? BIZ_ASK : ASK;
 
@@ -36,12 +41,12 @@ export default function Explore({ content, state, store, nav }: Props) {
 
   let results: React.ReactNode;
   if (q) {
-    const hits = searchTopics(q, content).filter((t) => !filter || t.track === filter);
+    const hits = searchTopics(q, content).filter((t) => (!filter || t.track === filter) && keep(t));
     results = hits.length
       ? hits.map(item)
       : <p className="small" style={{ margin: '20px 0' }}>Nothing for that yet. Try a simpler word{filter ? ' or tap All' : ''}.</p>;
   } else if (filter) {
-    const line = content.topics.filter((t) => t.track === filter);
+    const line = content.topics.filter((t) => t.track === filter && keep(t));
     results = line.map((t, i) => (
       <div key={t.slug}>
         {t.sub !== line[i - 1]?.sub && <p className="sub">{t.sub}</p>}
@@ -52,7 +57,7 @@ export default function Explore({ content, state, store, nav }: Props) {
     results = (
       <div className="topics">
         {tracks.map((track) => {
-          const all = content.topics.filter((t) => t.track === track.id);
+          const all = content.topics.filter((t) => t.track === track.id && keep(t));
           const done = all.filter((t) => p.read.has(t.slug)).length;
           return (
             <button key={track.id} className="card topic" style={{ '--c': track.color } as React.CSSProperties} onClick={() => choose(track.id)}>
@@ -81,6 +86,13 @@ export default function Explore({ content, state, store, nav }: Props) {
       {q && findAbbr(q, content.abbr).map((k) => (
         <div className="def" key={k}><b>{k}</b> <span>{content.abbr[k][0]}</span><p>{content.abbr[k][1]}</p></div>
       ))}
+      {mode === 'biz' && (
+        <div className="origin" role="group" aria-label="Show companies">
+          {ORIGINS.map(([id, name]) => (
+            <button key={id} className={`pill${origin === id ? ' on' : ''}`} aria-pressed={origin === id} onClick={() => setOrigin(id)}>{name}</button>
+          ))}
+        </div>
+      )}
       <Scroller>
         {[{ id: '', name: 'All', color: '' }, ...tracks].map((t) => (
           <button key={t.id} className={`pill${filter === t.id ? ' on' : ''}`} aria-pressed={filter === t.id} onClick={() => choose(t.id)}>

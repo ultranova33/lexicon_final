@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "Most big firms exist to make money for their owners. What if the owners are the customers?",
+ "hook": "Most big firms exist to make money for their owners. At Vanguard, the owners are the customers. How?",
  "byte": "Vanguard is owned by its funds, and the funds by their investors, so profit is turned into lower fees.",
  "teaser": "Next: a giant that sells almost everything, in stores.",
  "explain": "how Vanguard's ownership shapes its fees and why it popularised index funds",

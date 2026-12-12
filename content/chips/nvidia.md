@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "A company that started with video game graphics now sits inside the machines that train AI. How did that happen?",
+ "hook": "Nvidia started with video game graphics and now sits inside the machines that train AI. How?",
  "byte": "Nvidia designs GPUs and the software to program them. It makes no chips itself.",
  "teaser": "Next: the company without which those chips could not be made.",
  "explain": "why GPUs suit AI and why Nvidia is called fabless",

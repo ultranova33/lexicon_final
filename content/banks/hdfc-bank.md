@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "A bank merged with its own parent and became one of the largest in the world. How?",
+ "hook": "HDFC Bank merged with its own parent and became one of the largest banks in the world. How?",
  "byte": "HDFC Bank is India's largest private sector bank. In 2023 its parent, HDFC Ltd, merged into it.",
  "teaser": "Next: the IT firm that exports people's time.",
  "explain": "how the 2023 merger changed HDFC Bank",

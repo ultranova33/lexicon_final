@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "Most of what you own crossed an ocean in a steel box. Who owns the ships?",
+ "hook": "Most of what you own crossed an ocean in a steel box. How does Maersk move it?",
  "byte": "Maersk is one of the largest container shipping lines, and runs ports and logistics too.",
  "teaser": "Next: the oil giant that funds a country.",
  "explain": "how container shipping works and how Maersk earns",

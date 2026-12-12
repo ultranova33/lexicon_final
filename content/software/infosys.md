@@ -8,7 +8,7 @@
  "level": 1,
  "category": "How it works",
  "minutes": 3,
- "hook": "Seven people started it with a small sum in a flat in Pune. Today it employs hundreds of thousands. What does it sell?",
+ "hook": "Seven people started Infosys with a small sum. Today it employs hundreds of thousands. What does it sell?",
  "byte": "Infosys sells technology services: building, running and improving software for other companies, mostly abroad.",
  "teaser": "Next: the maker of India's best known small car.",
  "explain": "how an IT services firm earns and why its customers are mostly overseas",

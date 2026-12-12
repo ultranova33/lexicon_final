@@ -8,7 +8,7 @@
  "level": 2,
  "category": "How it works",
  "minutes": 3,
- "hook": "One firm quietly owns a slice of almost every big listed company. Which one?",
+ "hook": "BlackRock quietly owns a slice of almost every big listed company. How?",
  "byte": "BlackRock manages money for others and earns a small fee on the total, which is why it is so large.",
  "teaser": "Next: the manager owned by its own funds.",
  "explain": "what an asset manager does and why BlackRock holds so many shares",
