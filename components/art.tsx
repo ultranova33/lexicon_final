@@ -60,3 +60,26 @@ export const TicketArt = () => (
     <circle cx="145" cy="64" r="8" fill="#FBF5E9" stroke="#1D1A33" strokeWidth="3" />
   </svg>
 );
+
+/** The Business mascot: a plain suit, dark glasses, arms crossed, a neutral face. */
+export const Agent = () => (
+  <svg className="chip" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M10 100V74c0-12 8-20 22-22h36c14 2 22 10 22 22v26z" fill="#2B2848" stroke="#1D1A33" strokeWidth="3.5" strokeLinejoin="round" />
+    <path d="M38 52l12 20 12-20z" fill="#FBF5E9" stroke="#1D1A33" strokeWidth="3" strokeLinejoin="round" />
+    <path d="M47 57h6l2 14-5 5-5-5z" fill="#1D1A33" />
+    <path d="M38 52L30 76M62 52l8 24" stroke="#6B678F" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    <rect x="8" y="58" width="19" height="36" rx="9" fill="#2B2848" stroke="#1D1A33" strokeWidth="3.5" />
+    <rect x="73" y="58" width="19" height="36" rx="9" fill="#2B2848" stroke="#1D1A33" strokeWidth="3.5" />
+    <rect x="20" y="68" width="60" height="13" rx="6.5" fill="#2B2848" stroke="#1D1A33" strokeWidth="3.5" />
+    <rect x="20" y="79" width="60" height="13" rx="6.5" fill="#34305A" stroke="#1D1A33" strokeWidth="3.5" />
+    <rect x="62" y="69" width="16" height="11" rx="5" fill="#E0B48C" stroke="#1D1A33" strokeWidth="3" />
+    <rect x="22" y="80" width="16" height="11" rx="5" fill="#E0B48C" stroke="#1D1A33" strokeWidth="3" />
+    <path d="M68 70.5v8M73 70.5v8M28 81.5v8M33 81.5v8" stroke="#1D1A33" strokeWidth="1.8" strokeLinecap="round" />
+    <rect x="41" y="40" width="18" height="14" rx="4" fill="#E0B48C" stroke="#1D1A33" strokeWidth="3" />
+    <rect x="27" y="4" width="46" height="45" rx="16" fill="#E0B48C" stroke="#1D1A33" strokeWidth="3.5" />
+    <ellipse cx="38" cy="11" rx="6" ry="2.5" fill="#F3D4B0" transform="rotate(-18 38 11)" />
+    <path d="M24 24h52c1 0 2 1 1 3l-4 9c-1 3-4 4-7 4H55c-3 0-4-3-5-3s-2 3-5 3H34c-3 0-6-1-7-4l-4-9c-1-2 0-3 1-3z" fill="#1D1A33" />
+    <path d="M32 27l-4 9M38 27l-4 9M62 27l-4 9M68 27l-4 9" stroke="#6B678F" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M43 42h14" stroke="#1D1A33" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+);

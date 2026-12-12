@@ -1,4 +1,5 @@
 import { dayNumber } from './day';
+import { sideOf, type Side } from './modes';
 import type { Topic, Track, Weak } from './types';
 
 /** The next unread stop on one topic's line. */
@@ -10,19 +11,24 @@ export function nextUnread(topics: Topic[], track: string, read: Set<string>): T
  * Today's suggestion. Nobody is tied to a topic: it moves to a different one each day,
  * and always offers that topic's earliest unread stop. The reader is free to pick anything else.
  */
-export function todaysPick(topics: Topic[], tracks: Track[], day: string, read: Set<string>): Topic {
+export function todaysPick(topics: Topic[], allTracks: Track[], day: string, read: Set<string>, side?: Side): Topic {
+  const tracks = side ? allTracks.filter((t) => sideOf(t) === side) : allTracks;
   const start = dayNumber(day) % tracks.length;
   for (let i = 0; i < tracks.length; i++) {
     const next = nextUnread(topics, tracks[(start + i) % tracks.length].id, read);
     if (next) return next;
   }
-  return topics[0];
+  return topics.find((t) => tracks.some((x) => x.id === t.track)) ?? topics[0];
 }
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
 /** The same Byte for everyone each day, never the same article as today's card. */
 export function dailyByte(topics: Topic[], day: string, avoid: string): Topic {
-  // 37 shares no factor with the article count, so this walks every article before repeating
-  const i = (dayNumber(day) * 37) % topics.length;
+  // a step with no factor in common with the article count walks every article before repeating
+  let step = 37;
+  while (gcd(step, topics.length) !== 1) step++;
+  const i = (dayNumber(day) * step) % topics.length;
   return topics[i].slug === avoid ? topics[(i + 1) % topics.length] : topics[i];
 }
 

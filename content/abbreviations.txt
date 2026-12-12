@@ -243,3 +243,10 @@ YAML|YAML Ain't Markup Language|A readable format for settings files.
 AMCL|Adaptive Monte Carlo Localization|A particle filter that finds a robot on a known map.
 RMF|Robotics Middleware Framework|Software that helps robot fleets share a space.
 ISO|International Organization for Standardization|The body that publishes international standards.
+LIC|Life Insurance Corporation|India's large public life insurer.
+IPO|Initial Public Offering|A company's first sale of shares to the public.
+TSMC|Taiwan Semiconductor Manufacturing Company|The world's largest contract chip maker.
+AMD|Advanced Micro Devices|A company that designs processors and graphics chips.
+IMPS|Immediate Payment Service|A round the clock bank to bank transfer service.
+BSE|Bombay Stock Exchange|One of India's two main stock exchanges.
+NSE|National Stock Exchange|India's other main stock exchange.

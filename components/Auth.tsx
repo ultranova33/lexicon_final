@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { hasBiz, MODE_LABELS } from '@/lib/modes';
 import type { Content } from '@/lib/types';
 import { Chip } from './art';
 import { isInstalled, isIos } from './device';
@@ -12,7 +13,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
   const [mode, setMode] = useState<Mode>('signup');
   // on iPhone the installed app keeps its own login, so install comes before signup
   const [installFirst, setInstallFirst] = useState(() => isIos() && !isInstalled());
-  const [form, setForm] = useState({ username: '', password: '', code: '' });
+  const [form, setForm] = useState({ username: '', password: '', code: '', mode: 'both' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [recovery, setRecovery] = useState('');
@@ -57,7 +58,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
     body = (
       <form onSubmit={submit} style={{ display: 'grid', gap: 12 }}>
         <h1 className="title">{mode === 'signup' ? 'Make your account' : mode === 'login' ? 'Welcome back' : 'Reset your password'}</h1>
-        {mode === 'signup' && <p>One short tech read a day. No email needed.</p>}
+        {mode === 'signup' && <p>{hasBiz(content.tracks) ? 'One short read a day, tech or business. No email needed.' : 'One short tech read a day. No email needed.'}</p>}
         <label className="field">Username
           <input value={form.username} onChange={set('username')} autoComplete="username" autoCapitalize="none" spellCheck={false} required minLength={3} maxLength={20} />
         </label>
@@ -67,6 +68,16 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
         <label className="field">{mode === 'recover' ? 'New password' : 'Password'}
           <input type="password" value={form.password} onChange={set('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={8} />
         </label>
+        {mode === 'signup' && hasBiz(content.tracks) && (
+          <div className="field">What do you want to read?
+            <span className="seg modes" style={{ marginTop: 6 }}>
+              {MODE_LABELS.map(([m, label]) => (
+                <button type="button" key={m} className={form.mode === m ? 'on' : ''} aria-pressed={form.mode === m} onClick={() => setForm({ ...form, mode: m })}>{label}</button>
+              ))}
+            </span>
+            <span className="small" style={{ marginTop: 6 }}>You can change this any time.</span>
+          </div>
+        )}
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn primary" type="submit" disabled={busy}>
           {busy ? 'One moment' : mode === 'signup' ? 'Create account' : mode === 'login' ? 'Log in' : 'Set new password'}

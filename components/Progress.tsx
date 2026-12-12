@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { addDays, weekday } from '@/lib/day';
+import { effectiveMode, visibleTracks } from '@/lib/modes';
 import { revisionSize } from '@/lib/picks';
+import type { Track } from '@/lib/types';
 import { I } from './art';
 import { memory } from './nav';
 import { Scroller, useProgress, type Props } from './shared';
@@ -13,7 +15,11 @@ export default function Progress(props: Props) {
   const box = useRef<HTMLDivElement>(null);
   // open on the topic read most recently
   const last = [...state.reads].sort((a, b) => b.at - a.at)[0];
-  const track = memory.progress.track || props.content.topics.find((t) => t.slug === last?.slug)?.track || props.content.tracks[0].id;
+  const mode = effectiveMode(state.user.mode, props.content.tracks);
+  const tracks = visibleTracks(props.content.tracks, mode);
+  const has = (id?: string) => tracks.some((t) => t.id === id);
+  const lastTrack = props.content.topics.find((t) => t.slug === last?.slug)?.track;
+  const track = has(memory.progress.track) ? memory.progress.track : has(lastTrack) ? lastTrack! : tracks[0].id;
   const redraw = () => setDrawn((n) => n + 1);
   const show = (v: 'map' | 'calendar') => { memory.progress.view = v; delete memory.scroll.progress; setView(v); };
 
@@ -33,7 +39,7 @@ export default function Progress(props: Props) {
     <div className="content stack" ref={box} onScroll={(e) => { memory.scroll.progress = e.currentTarget.scrollTop; }}>
       <h1 className="title">Progress</h1>
       <div className="seg" role="tablist">
-        <button role="tab" aria-selected={view === 'map'} className={view === 'map' ? 'on' : ''} onClick={() => show('map')}>Flow map</button>
+        <button role="tab" aria-selected={view === 'map'} className={view === 'map' ? 'on' : ''} onClick={() => show('map')}>{tracks.every((t) => t.mode === 'biz') ? 'Topics' : 'Flow map'}</button>
         <button role="tab" aria-selected={view === 'calendar'} className={view === 'calendar' ? 'on' : ''} onClick={() => show('calendar')}>Calendar</button>
       </div>
       {state.reads.length > 0 && (
@@ -41,7 +47,7 @@ export default function Progress(props: Props) {
           Revise {revisionSize(new Set(state.reads.map((r) => r.slug)))}{state.weak.length > 0 && ` · ${state.weak.length} weak ${state.weak.length === 1 ? 'spot' : 'spots'}`}
         </button>
       )}
-      {view === 'map' ? <FlowMap {...props} track={track} redraw={redraw} /> : <Calendar {...props} redraw={redraw} />}
+      {view === 'map' ? <FlowMap {...props} track={track} tracks={tracks} redraw={redraw} /> : <Calendar {...props} redraw={redraw} />}
     </div>
   );
 }
@@ -49,7 +55,7 @@ export default function Progress(props: Props) {
 // x positions make the S bend
 const W = 316, X = [52, 104, 264, 212], HEAD = 52, ROW = 72;
 
-function FlowMap({ content, state, nav, track, redraw }: Props & { track: string; redraw: () => void }) {
+function FlowMap({ content, state, nav, track, tracks, redraw }: Props & { track: string; tracks: Track[]; redraw: () => void }) {
   const p = useProgress(state);
   const tr = content.tracks.find((t) => t.id === track)!;
   const line = content.topics.filter((t) => t.track === track);
@@ -103,7 +109,7 @@ function FlowMap({ content, state, nav, track, redraw }: Props & { track: string
   return (
     <>
       <Scroller selected={track}>
-        {content.tracks.map((t) => (
+        {tracks.map((t) => (
           <button key={t.id} className={`pill${t.id === track ? ' on' : ''}`} aria-pressed={t.id === track}
             onClick={() => { memory.progress.track = t.id; delete memory.scroll.progress; redraw(); }}>
             <i className="dotc" style={{ '--c': t.color } as React.CSSProperties} />{t.name}
@@ -114,7 +120,7 @@ function FlowMap({ content, state, nav, track, redraw }: Props & { track: string
         <div className="row"><b>{tr.name}</b><span className="small">{done} of {line.length} read</span></div>
         <div className="mini"><i style={{ width: `${(done / line.length) * 100}%` }} /></div>
       </div>
-      <div className="flow" style={{ '--c': tr.color, height: y } as React.CSSProperties}>
+      {tr.mode === 'biz' ? <BizList content={content} state={state} nav={nav} track={track} /> : <div className="flow" style={{ '--c': tr.color, height: y } as React.CSSProperties}>
         <svg width={W} height={y} aria-hidden="true">
           {stops.slice(1).map((b, i) => {
             const a = stops[i];
@@ -123,7 +129,7 @@ function FlowMap({ content, state, nav, track, redraw }: Props & { track: string
           })}
         </svg>
         {rows}
-      </div>
+      </div>}
     </>
   );
 }
@@ -197,5 +203,28 @@ function Calendar({ content, state, redraw }: Props & { redraw: () => void }) {
       <p className="small">Last 12 months</p>
       <div className="year" ref={year}>{days.map((day) => <i key={day} className={cls(day)} />)}</div>
     </>
+  );
+}
+
+// Business topics have no fixed order, so they are a plain list instead of a route.
+function BizList({ content, state, nav, track }: Pick<Props, 'content' | 'state' | 'nav'> & { track: string }) {
+  const p = useProgress(state);
+  const tr = content.tracks.find((t) => t.id === track)!;
+  const line = content.topics.filter((t) => t.track === track);
+  return (
+    <div style={{ flex: 'none', '--c': tr.color } as React.CSSProperties}>
+      {[...new Set(line.map((t) => t.sub))].map((sub) => (
+        <div key={sub}>
+          <p className="sub">{sub}</p>
+          {line.filter((t) => t.sub === sub).map((t) => (
+            <button key={t.slug} className="item" onClick={() => nav.go(`read/${t.slug}`, 'map')}>
+              <span className="num">{p.read.has(t.slug) ? '✓' : '•'}</span>
+              <span style={{ flex: 1 }}><b>{t.title}</b>{p.weak.has(t.slug) && <span className="small">Missed a question</span>}</span>
+              {I.right}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }

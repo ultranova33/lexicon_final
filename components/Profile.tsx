@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { hasBiz, MODE_LABELS, NOTICE_TEXT } from '@/lib/modes';
 import { SLOTS } from '@/lib/rules';
 import type { Reminders } from '@/lib/types';
 import { disablePush, enablePush, isInstalled, pushStatus, savedTheme, sendTestPush, setTheme, type PushStatus, type Theme } from './device';
@@ -9,7 +10,7 @@ import { post } from './store';
 
 const SLOT_NAMES = { morning: 'Morning', evening: 'Evening', night: 'Night' };
 
-export default function Profile({ state, store, onClose }: Pick<Props, 'state' | 'store'> & { onClose: () => void }) {
+export default function Profile({ content, state, store, onClose }: Pick<Props, 'content' | 'state' | 'store'> & { onClose: () => void }) {
   const p = useProgress(state);
   const [theme, choose] = useState<Theme>(savedTheme);
   const [push, setPush] = useState<PushStatus | null>(null);
@@ -65,6 +66,18 @@ export default function Profile({ state, store, onClose }: Pick<Props, 'state' |
         <span>Streak freeze</span>
         <span className="small">{p.streak.freezeUsedOn ? 'Used this week' : '1 ready this week'}</span>
       </div>
+
+      {hasBiz(content.tracks) && (
+        <div className="line" style={{ paddingTop: 14 }}>
+          <p>What you read</p>
+          <div className="seg modes" role="group" aria-label="What to read" style={{ marginTop: 8 }}>
+            {MODE_LABELS.map(([m, label]) => (
+              <button key={m} className={state.user.mode === m ? 'on' : ''} aria-pressed={state.user.mode === m} onClick={() => void attempt(() => store.savePrefs({ mode: m }))}>{label}</button>
+            ))}
+          </div>
+          <p className="small" style={{ margin: '8px 0 0' }}>{NOTICE_TEXT}</p>
+        </div>
+      )}
 
       <div className="line" style={{ paddingTop: 14 }}>
         <p>Reminders</p>

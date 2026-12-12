@@ -143,15 +143,29 @@ export function useStore() {
     void refresh();
   }, [refresh]);
 
-  const savePrefs = useCallback(async (change: Pick<State['user'], 'reminders'>) => {
-    await post('/api/prefs', change);
+  const savePrefs = useCallback(async (change: Partial<Pick<State['user'], 'reminders' | 'mode'>>) => {
+    if (change.mode) {
+      // the switch should answer at once; the server catches up (and a refresh undoes it if it fails)
+      setServer((s) => {
+        if (!s) return s;
+        const next = { ...s, user: { ...s.user, mode: change.mode! } };
+        save(STATE, next);
+        return next;
+      });
+    }
+    try {
+      await post('/api/prefs', change);
+    } catch (error) {
+      void refresh();
+      throw error;
+    }
     setServer((s) => {
       if (!s) return s;
       const next = { ...s, user: { ...s.user, ...change } };
       save(STATE, next);
       return next;
     });
-  }, []);
+  }, [refresh]);
 
   const logout = useCallback(async () => {
     const subscription = await navigator.serviceWorker?.getRegistration().then((r) => r?.pushManager.getSubscription()).catch(() => null);

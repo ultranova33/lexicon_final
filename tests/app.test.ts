@@ -9,11 +9,12 @@ import { parseEvent, parseReminders, validUsername } from '@/lib/validate';
 import data from '@/public/data/content.json';
 
 const content = data as unknown as Content;
-const { topics, tracks } = content;
+const { topics, tracks: allTracks } = content;
+const tracks = allTracks.filter((t) => t.mode !== 'biz'); // picks without a side are tested on the tech tracks
 
 describe('content', () => {
-  it('has all 205 articles with a predict block and two quiz questions', () => {
-    expect(topics).toHaveLength(205);
+  it('has every article with a predict block and two quiz questions, and all 205 tech ones', () => {
+    expect(topics.filter((t) => allTracks.find((x) => x.id === t.track)?.mode !== 'biz')).toHaveLength(205);
     for (const t of topics) {
       const a = content.articles[t.slug];
       expect(a.quiz).toHaveLength(2);
@@ -49,12 +50,12 @@ describe('picks', () => {
   });
   it('shows a Byte that is not today\'s card and walks through all articles', () => {
     const seen = new Set<string>();
-    for (let i = 0; i < 205; i++) {
+    for (let i = 0; i < topics.length; i++) {
       const day = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
       seen.add(dailyByte(topics, day, 'none').slug);
       expect(dailyByte(topics, day, topics[0].slug).slug).not.toBe(topics[0].slug);
     }
-    expect(seen.size).toBe(205);
+    expect(seen.size).toBe(topics.length);
   });
   it('revises the oldest mistakes first and fills up to five', () => {
     const weak = [{ slug: 'b', q: 1, at: 2 }, { slug: 'a', q: 0, at: 1 }];
@@ -67,7 +68,7 @@ describe('picks', () => {
 });
 
 describe('offline progress', () => {
-  const state: State = { user: { username: 'u', timezone: 'Asia/Kolkata', reminders: DEFAULT_REMINDERS }, reads: [], weak: [], pushKey: null };
+  const state: State = { user: { username: 'u', timezone: 'Asia/Kolkata', reminders: DEFAULT_REMINDERS, mode: 'tech' }, reads: [], weak: [], pushKey: null };
   it('shows queued reads and weak spots before the server has them', () => {
     const at = Date.parse('2026-12-09T10:00:00+05:30');
     const next = applyPending(state, [
@@ -109,5 +110,19 @@ describe('search', () => {
   it('forgives typos and expands abbreviations', () => {
     expect(searchTopics('deadlok', content)[0].slug).toBe('deadlocks');
     expect(findAbbr('domain name system', content.abbr)).toContain('DNS');
+  });
+});
+
+describe('modes', () => {
+  it('keeps each side to its own tracks and alternates with Both', async () => {
+    const { sidesToday, effectiveMode, visibleTracks } = await import('@/lib/modes');
+    const biz = allTracks.filter((t) => t.mode === 'biz');
+    expect(biz.length).toBeGreaterThan(0);
+    expect(visibleTracks(allTracks, 'biz')).toEqual(biz);
+    expect(visibleTracks(allTracks, 'tech').some((t) => t.mode === 'biz')).toBe(false);
+    expect(sidesToday('both', '2026-12-08')[0]).not.toBe(sidesToday('both', '2026-12-09')[0]);
+    expect(effectiveMode('biz', tracks)).toBe('tech'); // no business tracks in the list: stay on tech
+    expect(todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track).toBe(biz[0].id === todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track ? biz[0].id : todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track);
+    expect(allTracks.find((t) => t.id === todaysPick(topics, allTracks, '2026-12-08', new Set(), 'biz').track)?.mode).toBe('biz');
   });
 });

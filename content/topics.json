@@ -3,42 +3,86 @@
   {
    "id": "networking",
    "name": "Networking",
-   "color": "#2F6FED"
+   "color": "#2F6FED",
+   "mode": "tech"
   },
   {
    "id": "dbms",
    "name": "Databases",
-   "color": "#0E9A6C"
+   "color": "#0E9A6C",
+   "mode": "tech"
   },
   {
    "id": "os",
    "name": "Operating systems",
-   "color": "#7A4CC2"
+   "color": "#7A4CC2",
+   "mode": "tech"
   },
   {
    "id": "ecommerce",
    "name": "E-commerce and payments",
-   "color": "#D6336C"
+   "color": "#D6336C",
+   "mode": "tech"
   },
   {
    "id": "sd",
    "name": "System design",
-   "color": "#E07B00"
+   "color": "#E07B00",
+   "mode": "tech"
   },
   {
    "id": "ml",
    "name": "Machine learning",
-   "color": "#00899B"
+   "color": "#00899B",
+   "mode": "tech"
   },
   {
    "id": "genai",
    "name": "Deep learning and GenAI",
-   "color": "#8E44AD"
+   "color": "#8E44AD",
+   "mode": "tech"
   },
   {
    "id": "robotics",
    "name": "Robotics",
-   "color": "#A8432E"
+   "color": "#A8432E",
+   "mode": "tech"
+  },
+  {
+   "id": "money",
+   "name": "Money basics",
+   "color": "#B08900",
+   "mode": "biz"
+  },
+  {
+   "id": "finfra",
+   "name": "Finance infrastructure",
+   "color": "#1F7A8C",
+   "mode": "biz"
+  },
+  {
+   "id": "software",
+   "name": "Software and internet",
+   "color": "#5B5BD6",
+   "mode": "biz"
+  },
+  {
+   "id": "chips",
+   "name": "Chips and hardware",
+   "color": "#0B7285",
+   "mode": "biz"
+  },
+  {
+   "id": "banks",
+   "name": "Banks, insurers and big owners",
+   "color": "#2B8A3E",
+   "mode": "biz"
+  },
+  {
+   "id": "groups",
+   "name": "Business groups",
+   "color": "#9C36B5",
+   "mode": "biz"
   }
  ],
  "topics": [
@@ -1886,6 +1930,78 @@
    "slug": "robot-fleets",
    "level": 3,
    "keywords": "multi robot rmf traffic coordination warehouse"
+  },
+  {
+   "track": "money",
+   "sub": "Shares and indices",
+   "order": 1,
+   "title": "What a share is",
+   "slug": "what-a-share-is",
+   "level": 1,
+   "keywords": "stock equity ownership company listed shareholder dividend"
+  },
+  {
+   "track": "money",
+   "sub": "Shares and indices",
+   "order": 2,
+   "title": "Sensex, Nifty and market cap",
+   "slug": "sensex-nifty-and-market-cap",
+   "level": 1,
+   "keywords": "index bse nse sensex nifty 50 market capitalisation large mid small cap"
+  },
+  {
+   "track": "finfra",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Visa",
+   "slug": "visa",
+   "level": 1,
+   "keywords": "card payments network interchange bank merchant swipe mastercard"
+  },
+  {
+   "track": "finfra",
+   "sub": "Indian giants",
+   "order": 2,
+   "title": "NPCI and UPI",
+   "slug": "npci-and-upi",
+   "level": 1,
+   "keywords": "upi payments rupay national payments corporation bank transfer qr fastag"
+  },
+  {
+   "track": "software",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "Microsoft",
+   "slug": "microsoft",
+   "level": 1,
+   "keywords": "windows office azure cloud software subscription linkedin github openai"
+  },
+  {
+   "track": "chips",
+   "sub": "Global giants",
+   "order": 1,
+   "title": "TSMC",
+   "slug": "tsmc",
+   "level": 2,
+   "keywords": "chip foundry semiconductor taiwan fabrication apple nvidia fab"
+  },
+  {
+   "track": "banks",
+   "sub": "Indian giants",
+   "order": 1,
+   "title": "LIC",
+   "slug": "lic",
+   "level": 1,
+   "keywords": "life insurance corporation insurer investor policy premium government"
+  },
+  {
+   "track": "groups",
+   "sub": "Indian giants",
+   "order": 1,
+   "title": "Tata Sons",
+   "slug": "tata-sons",
+   "level": 1,
+   "keywords": "tata group holding company trust conglomerate steel salt cars"
   }
  ]
 }

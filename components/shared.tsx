@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { localDay } from '@/lib/day';
+import { hasBiz, MODE_LABELS } from '@/lib/modes';
 import { evaluateStreak } from '@/lib/streak';
 import type { Content, State } from '@/lib/types';
 import { Die, I } from './art';
@@ -120,6 +121,19 @@ export function Scroller({ children, selected }: { children: React.ReactNode; se
       <button className="nudge left" aria-label="Scroll left" hidden={!edge.left} onClick={() => move(-180)}>{I.back}</button>
       <div className="chips" ref={row} onScroll={measure}>{children}</div>
       <button className="nudge right" aria-label="More topics" hidden={!edge.right} onClick={() => move(180)}>{I.right}</button>
+    </div>
+  );
+}
+
+/** Tech, Business or Both. Hidden until there are Business articles to read. */
+export function ModeSwitch({ content, state, store }: Pick<Props, 'content' | 'state' | 'store'>) {
+  if (!hasBiz(content.tracks)) return null;
+  const mode = state.user.mode;
+  return (
+    <div className="seg modes" role="group" aria-label="What to read">
+      {MODE_LABELS.map(([m, label]) => (
+        <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => mode !== m && void store.savePrefs({ mode: m }).catch(() => {})}>{label}</button>
+      ))}
     </div>
   );
 }

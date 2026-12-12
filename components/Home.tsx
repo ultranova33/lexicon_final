@@ -1,17 +1,23 @@
 'use client';
 import { addDays, weekStart } from '@/lib/day';
+import { effectiveMode, sidesToday, visibleTracks } from '@/lib/modes';
 import { dailyByte, revisionSize, todaysPick } from '@/lib/picks';
-import { Chip, I, TicketArt } from './art';
+import { Agent, Chip, I, TicketArt } from './art';
 import { memory } from './nav';
-import { Page, useProgress, type Props } from './shared';
+import { ModeSwitch, Page, useProgress, type Props } from './shared';
 
 export default function Home({ content, state, store, nav, onProfile }: Props & { onProfile: () => void }) {
   const p = useProgress(state);
-  const pick = todaysPick(content.topics, content.tracks, p.today, p.read);
+  const mode = effectiveMode(state.user.mode, content.tracks);
+  const sides = sidesToday(mode, p.today);
+  const done = p.perDay.has(p.today);
+  // with Both, after today's read the card offers the other side
+  const pick = todaysPick(content.topics, content.tracks, p.today, p.read, done && sides[1] ? sides[1] : sides[0]);
   const article = content.articles[pick.slug];
   const track = content.tracks.find((t) => t.id === pick.track)!;
-  const byte = dailyByte(content.topics, p.today, pick.slug);
-  const done = p.perDay.has(p.today);
+  const biz = track.mode === 'biz';
+  const shown = new Set(visibleTracks(content.tracks, mode).map((t) => t.id));
+  const byte = dailyByte(content.topics.filter((t) => shown.has(t.track)), p.today, pick.slug);
   const monday = weekStart(p.today);
   const calendar = () => { memory.progress.view = 'calendar'; delete memory.scroll.progress; nav.go('progress'); };
   const read = () => nav.go(`read/${pick.slug}`, 'home');
@@ -27,6 +33,8 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
         </span>
       </header>
       {!store.online && <span className="offline" role="status">Offline. Your reading is saved on this device.</span>}
+
+      <ModeSwitch content={content} state={state} store={store} />
 
       <button className="card byte" onClick={() => nav.go(`read/${byte.slug}`, 'byte')}>
         <span style={{ flex: 1 }}><span className="small">Daily byte</span><b>{content.articles[byte.slug].byte}</b></span>{I.right}
@@ -47,7 +55,7 @@ export default function Home({ content, state, store, nav, onProfile }: Props & 
         </div>
       )}
       <div className="card ticket">
-        <button className="band" aria-label={`Read: ${article.title}`} onClick={read}><TicketArt /><Chip /></button>
+        <button className={`band${biz ? ' biz' : ''}`} aria-label={`Read: ${article.title}`} onClick={read}><TicketArt />{biz ? <Agent /> : <Chip />}</button>
         <div className="pad">
           <p className="meta" style={{ '--c': track.color } as React.CSSProperties}><i className="dotc" />{track.name} · {article.minutes} min</p>
           <h2 className="hook">{article.hook}</h2>

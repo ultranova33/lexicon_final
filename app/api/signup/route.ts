@@ -1,3 +1,4 @@
+import { isMode } from '@/lib/modes';
 import { DEFAULT_REMINDERS } from '@/lib/rules';
 import { hashSecret, newRecoveryCode, startSession, tooManySignups } from '@/lib/server/auth';
 import { db } from '@/lib/server/db';
@@ -16,6 +17,7 @@ export const POST = open(async (body, req) => {
     username,
     passwordHash: await hashSecret(body.password),
     recoveryHash: await hashSecret(recoveryCode),
+    mode: isMode(body.mode) ? body.mode : 'tech',
     timezone: validTimeZone(body.timezone) ? body.timezone : 'Asia/Kolkata',
     reminders: DEFAULT_REMINDERS,
   }).onConflictDoNothing().returning({ id: users.id });

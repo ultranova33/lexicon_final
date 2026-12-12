@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
+import { effectiveMode, visibleTracks } from '@/lib/modes';
 import type { Content } from '@/lib/types';
 import Auth from './Auth';
 import { Chip } from './art';
@@ -75,8 +76,10 @@ export default function App() {
   const props = { content, state: store.state, store, nav };
   const surprise = () => {
     const read = new Set(store.state!.reads.map((r) => r.slug));
-    const unread = content.topics.filter((t) => !read.has(t.slug));
-    const pool = unread.length ? unread : content.topics;
+    const shown = new Set(visibleTracks(content.tracks, effectiveMode(store.state!.user.mode, content.tracks)).map((t) => t.id));
+    const mine = content.topics.filter((t) => shown.has(t.track));
+    const unread = mine.filter((t) => !read.has(t.slug));
+    const pool = unread.length ? unread : mine;
     nav.go(`read/${pool[Math.floor(Math.random() * pool.length)].slug}`, 'surprise');
   };
 

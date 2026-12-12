@@ -10,6 +10,7 @@ create table if not exists users (
   last_seen_at  timestamptz not null default now(),
   created_at    timestamptz not null default now()
 );
+alter table users add column if not exists mode text not null default 'tech';
 create table if not exists sessions (
   token_hash text primary key,
   user_id    bigint not null references users(id) on delete cascade,

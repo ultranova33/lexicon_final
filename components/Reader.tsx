@@ -2,23 +2,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { localDay } from '@/lib/day';
 import { makeInline, renderBody } from '@/lib/markdown';
+import { effectiveMode, NOTICE_SHORT, NOTICE_TEXT, NOTICE_VERSION, sideOf, sidesToday } from '@/lib/modes';
 import { nextUnread, skippedStops, todaysPick } from '@/lib/picks';
 import { celebration } from '@/lib/streak';
 import type { Article, Topic } from '@/lib/types';
-import { Chip, I } from './art';
+import { Agent, Chip, I } from './art';
 import Question from './Question';
 import { Sheet, useProgress, type Props } from './shared';
 import { newId, post } from './store';
 
-type Open = { type: 'route' } | { type: 'abbr'; key: string } | { type: 'report' } | null;
+const NOTICE = 'lx.notice';
+type Open = { type: 'route' } | { type: 'notice' } | { type: 'abbr'; key: string } | { type: 'report' } | null;
 
 export default function Reader({ content, state, store, nav, topic, article }: Props & { topic: Topic; article: Article }) {
   const p = useProgress(state);
   // only a jump ahead opens the route by itself; today's card follows the order
-  const [sheet, setSheet] = useState<Open>(() =>
-    ['explore', 'surprise', 'map'].includes(nav.route.from) && !p.read.has(topic.slug) && skippedStops(content.topics, topic, p.read).length
-      ? { type: 'route' } : null,
-  );
+  const biz = content.tracks.find((t) => t.id === topic.track)?.mode === 'biz';
+  // business reads have no fixed order, so no route; the first one opens with the education-only notice
+  const [sheet, setSheet] = useState<Open>(() => {
+    if (biz) return localStorage.getItem(NOTICE) === NOTICE_VERSION ? null : { type: 'notice' };
+    return ['explore', 'surprise', 'map'].includes(nav.route.from) && !p.read.has(topic.slug) && skippedStops(content.topics, topic, p.read).length
+      ? { type: 'route' } : null;
+  });
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
   const [scroll, setScroll] = useState({ pct: 4, reached: false });
   const [seconds, setSeconds] = useState(0);
@@ -80,7 +85,9 @@ export default function Reader({ content, state, store, nav, topic, article }: P
       <div className="top">
         <button className="icon" aria-label="Close article" onClick={nav.close}>{I.x}</button>
         <div className="progress" role="progressbar" aria-label="How far you have read" aria-valuenow={Math.round(scroll.pct)}><i style={{ width: `${scroll.pct}%` }} /></div>
-        <button className="icon" aria-label="Show route" onClick={() => setSheet({ type: 'route' })}>{I.progress}</button>
+        {biz
+          ? <span className="icon" aria-hidden="true" style={{ visibility: 'hidden' }} />
+          : <button className="icon" aria-label="Show route" onClick={() => setSheet({ type: 'route' })}>{I.progress}</button>}
       </div>
 
       <article className="content" ref={page} onScroll={measure} onClick={tapAbbr}>
@@ -105,6 +112,7 @@ export default function Reader({ content, state, store, nav, topic, article }: P
         </details>
         <button className="link small" onClick={() => setSheet({ type: 'report' })}>Report an error</button>
         <p className="note" style={{ marginTop: 14 }}>{article.teaser}</p>
+        {biz && <p className="small" style={{ marginTop: 10 }}>{NOTICE_SHORT}</p>}
       </article>
 
       <div className="foot">
@@ -121,6 +129,13 @@ export default function Reader({ content, state, store, nav, topic, article }: P
           <h2>{content.abbr[sheet.key][0]}</h2>
           <p style={{ margin: '12px 0 18px', lineHeight: 1.5 }}>{content.abbr[sheet.key][1]}</p>
           <button className="btn primary" onClick={() => setSheet(null)}>Back to reading</button>
+        </Sheet>
+      )}
+      {sheet?.type === 'notice' && (
+        <Sheet label="Before you read" onClose={() => setSheet(null)}>
+          <h2>Education only</h2>
+          <p style={{ margin: '10px 0 18px', lineHeight: 1.5 }}>{NOTICE_TEXT}</p>
+          <button className="btn primary" onClick={() => { localStorage.setItem(NOTICE, NOTICE_VERSION); setSheet(null); }}>I understand</button>
         </Sheet>
       )}
       {sheet?.type === 'report' && <Report slug={topic.slug} onClose={() => setSheet(null)} />}
@@ -195,19 +210,26 @@ const CONFETTI = ['#FFC53D', '#2BD49A', '#FBF5E9', '#FF8A8A'];
 function Finished({ content, state, nav, article, party }: Pick<Props, 'content' | 'state' | 'nav'> & { article: Article; party: number }) {
   const read = new Set(state.reads.map((r) => r.slug)).add(article.slug);
   // carry on along the line just read, if it has more
-  const next = nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, localDay(Date.now(), state.user.timezone), read);
+  const day = localDay(Date.now(), state.user.timezone);
+  const mode = effectiveMode(state.user.mode, content.tracks);
+  const here = sideOf(content.tracks.find((t) => t.id === article.track));
+  // reading both sides: the nudge is the other one
+  const next = mode === 'both'
+    ? todaysPick(content.topics, content.tracks, day, read, here === 'tech' ? 'biz' : 'tech')
+    : nextUnread(content.topics, article.track, read) ?? todaysPick(content.topics, content.tracks, day, read, sidesToday(mode, day)[0]);
+  const bizHere = here === 'biz';
   const nextArticle = content.articles[next.slug];
   const nextTrack = content.tracks.find((t) => t.id === next.track)!;
   return (
     <div className="win" role="dialog" aria-modal="true" aria-label="Article finished">
       <div className="mid">
-        <Chip />
+        {bizHere ? <Agent /> : <Chip />}
         <p style={{ marginTop: 10, fontWeight: 700 }}>You can now explain</p>
         <h2>{article.explain}</h2>
         {party > 0 && <p className="party">{party} day streak!</p>}
       </div>
       <button className="more" onClick={() => nav.go(`read/${next.slug}`, 'article', true)}>
-        <span className="thumb"><Chip /></span>
+        <span className={`thumb${nextTrack.mode === 'biz' ? ' biz' : ''}`}>{nextTrack.mode === 'biz' ? <Agent /> : <Chip />}</span>
         <span className="txt">
           <b>Another one?</b>
           <small>{nextTrack.name} · {nextArticle.minutes} min</small>

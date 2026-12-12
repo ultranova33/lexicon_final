@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const { topics } = JSON.parse(fs.readFileSync('content/topics.json', 'utf8'));
+const tracksById = Object.fromEntries(JSON.parse(fs.readFileSync('content/topics.json', 'utf8')).tracks.map(t => [t.id, t]));
 const out = {};
 const abbr = Object.fromEntries(fs.readFileSync('content/abbreviations.txt', 'utf8').trim().split(/\r?\n/).map(l => { const [k, full, mean] = l.split('|'); return [k, [full, mean]]; }));
 // words written in capitals that are not abbreviations to expand (SQL keywords, HTTP verbs, sample values)
@@ -28,7 +29,8 @@ for (const dir of fs.readdirSync('content', { withFileTypes: true }).filter(d =>
     const meta = JSON.parse(m[1]), body = m[2];
     const words = body.replace(/```[\s\S]*?```/g, ' ').replace('{{predict}}', ' ').replace(/==/g, '').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
     if (!topics.some(t => t.slug === meta.slug && t.track === dir.name)) fail('slug not in topics.json');
-    if (words < 280 || words > 520) fail(`word count ${words}`);
+    const biz = tracksById[dir.name]?.mode === 'biz'; // Business notes are short fact banks
+    if (words < (biz ? 200 : 280) || words > 520) fail(`word count ${words}`);
     if (raw.includes('—')) fail('contains an em dash');
     for (const k of ['title', 'hook', 'byte', 'teaser', 'explain']) if (!meta[k]) fail(`missing ${k}`);
     if (!meta.sources?.length) fail('no sources');

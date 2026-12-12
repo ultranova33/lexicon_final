@@ -1,5 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm';
 import { localDay } from '../day';
+import { isMode } from '../modes';
 import type { State, SyncEvent } from '../types';
 import { db } from './db';
 import { reads, users, weak } from './schema';
@@ -12,7 +13,7 @@ export async function loadState(user: User): Promise<State> {
     db().select().from(weak).where(eq(weak.userId, user.id)),
   ]);
   return {
-    user: { username: user.username, timezone: user.timezone, reminders: user.reminders },
+    user: { username: user.username, timezone: user.timezone, reminders: user.reminders, mode: isMode(user.mode) ? user.mode : 'tech' },
     reads: done.map((r) => ({ slug: r.slug, day: r.localDay, at: r.completedAt.getTime() })),
     weak: wrong.map((w) => ({ slug: w.slug, q: w.questionIndex, at: w.wrongAt.getTime() })),
     pushKey: process.env.VAPID_PUBLIC_KEY ?? null,

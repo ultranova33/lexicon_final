@@ -1,28 +1,34 @@
 'use client';
 import { useState } from 'react';
+import { effectiveMode, visibleTracks } from '@/lib/modes';
 import { findAbbr, searchTopics } from '@/lib/search';
 import type { Topic } from '@/lib/types';
 import { I } from './art';
 import { memory } from './nav';
-import { Page, Scroller, useProgress, type Props } from './shared';
+import { ModeSwitch, Page, Scroller, useProgress, type Props } from './shared';
 
 const ASK = ['why is my query slow', 'charged twice for one order', 'running out of memory'];
+const BIZ_ASK = ['who makes the chips', 'how does a card network earn', 'what is a holding company'];
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
-export default function Explore({ content, state, nav }: Props) {
+export default function Explore({ content, state, store, nav }: Props) {
   const p = useProgress(state);
   const [query, setQuery] = useState(memory.explore.query);
-  const [filter, setFilter] = useState(memory.explore.filter);
+  const [picked, setFilter] = useState(memory.explore.filter);
   const type = (v: string) => { memory.explore.query = v; setQuery(v); };
   const choose = (v: string) => { memory.explore.filter = v; setFilter(v); };
   const q = query.trim();
+  const mode = effectiveMode(state.user.mode, content.tracks);
+  const tracks = visibleTracks(content.tracks, mode);
+  const filter = tracks.some((t) => t.id === picked) ? picked : '';
+  const ask = mode === 'biz' ? BIZ_ASK : mode === 'both' ? [ASK[0], BIZ_ASK[0], BIZ_ASK[2]] : ASK;
 
   const item = (t: Topic) => {
     const track = content.tracks.find((x) => x.id === t.track)!;
     return (
       <button key={t.slug} className="item" style={{ '--c': track.color } as React.CSSProperties} onClick={() => nav.go(`read/${t.slug}`, 'explore')}>
-        <span className="num">{p.read.has(t.slug) ? '✓' : t.order}</span>
-        <span style={{ flex: 1 }}><b>{t.title}</b><span className="small">{track.name} · {LEVELS[t.level - 1]}</span></span>
+        <span className="num">{p.read.has(t.slug) ? '✓' : track.mode === 'biz' ? '•' : t.order}</span>
+        <span style={{ flex: 1 }}><b>{t.title}</b><span className="small">{track.name} · {track.mode === 'biz' ? t.sub : LEVELS[t.level - 1]}</span></span>
         {I.right}
       </button>
     );
@@ -45,7 +51,7 @@ export default function Explore({ content, state, nav }: Props) {
   } else {
     results = (
       <div className="topics">
-        {content.tracks.map((track) => {
+        {tracks.map((track) => {
           const all = content.topics.filter((t) => t.track === track.id);
           const done = all.filter((t) => p.read.has(t.slug)).length;
           return (
@@ -67,15 +73,16 @@ export default function Explore({ content, state, nav }: Props) {
   return (
     <Page name="explore" gap={10}>
       <h1 className="title">Explore</h1>
+      <ModeSwitch content={content} state={state} store={store} />
       <label className="search">
         {I.search}
-        <input type="search" value={query} placeholder="Try “charged twice”" aria-label="Search all articles" autoComplete="off" onChange={(e) => type(e.target.value)} />
+        <input type="search" value={query} placeholder={mode === 'biz' ? 'Try “who makes the chips”' : 'Try “charged twice”'} aria-label="Search all articles" autoComplete="off" onChange={(e) => type(e.target.value)} />
       </label>
       {q && findAbbr(q, content.abbr).map((k) => (
         <div className="def" key={k}><b>{k}</b> <span>{content.abbr[k][0]}</span><p>{content.abbr[k][1]}</p></div>
       ))}
       <Scroller>
-        {[{ id: '', name: 'All', color: '' }, ...content.tracks].map((t) => (
+        {[{ id: '', name: 'All', color: '' }, ...tracks].map((t) => (
           <button key={t.id} className={`pill${filter === t.id ? ' on' : ''}`} aria-pressed={filter === t.id} onClick={() => choose(t.id)}>
             {t.id && <i className="dotc" style={{ '--c': t.color } as React.CSSProperties} />}{t.name}
           </button>
@@ -84,7 +91,7 @@ export default function Explore({ content, state, nav }: Props) {
       {!q && !filter && (
         <div style={{ flex: 'none' }}>
           <p className="small">Try asking</p>
-          <div className="try">{ASK.map((s) => <button key={s} className="pill" onClick={() => type(s)}>{s}</button>)}</div>
+          <div className="try">{ask.map((s) => <button key={s} className="pill" onClick={() => type(s)}>{s}</button>)}</div>
         </div>
       )}
       <div aria-live="polite" style={{ flex: 'none' }}>{results}</div>

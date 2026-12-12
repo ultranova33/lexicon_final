@@ -2,6 +2,7 @@
 import { inArray } from 'drizzle-orm';
 import crypto from 'node:crypto';
 import { dayNumber, localDay, wallClock } from '@/lib/day';
+import { effectiveMode, isMode, sidesToday } from '@/lib/modes';
 import { todaysPick } from '@/lib/picks';
 import { dueReminder, PAUSE_TEXT, reminderText } from '@/lib/reminders';
 import { content } from '@/lib/server/content';
@@ -57,7 +58,8 @@ export const POST = (req: Request) =>
       const claimed = await db().insert(notificationLog).values({ userId: user.id, slot, localDay: today }).onConflictDoNothing().returning();
       if (!claimed.length) continue;
 
-      const pick = todaysPick(content.topics, content.tracks, today, new Set(mine.map((r) => r.slug)));
+      const side = sidesToday(effectiveMode(isMode(user.mode) ? user.mode : 'tech', content.tracks), today)[0];
+      const pick = todaysPick(content.topics, content.tracks, today, new Set(mine.map((r) => r.slug)), side);
       const info = { title: pick.title, hook: content.articles[pick.slug].hook, streak: evaluateStreak(mine.map((r) => r.day), today).streak };
       const payload = slot === 'pause'
         ? { title: 'Lexicon', body: PAUSE_TEXT, url: '/' }

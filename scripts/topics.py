@@ -276,10 +276,40 @@ Drone flight control|2|px4 quadcopter uav autopilot attitude
 Robot fleets|3|multi robot rmf traffic coordination warehouse
 """),
 }
+# Business mode (Mind Your Business). Company profiles carry "Global giants" or "Indian giants" as their subtopic.
+B = {
+"money": ("Money basics", "#B08900", """
+# Shares and indices
+What a share is|1|stock equity ownership company listed shareholder dividend
+Sensex, Nifty and market cap|1|index bse nse sensex nifty 50 market capitalisation large mid small cap
+"""),
+"finfra": ("Finance infrastructure", "#1F7A8C", """
+# Global giants
+Visa|1|card payments network interchange bank merchant swipe mastercard
+# Indian giants
+NPCI and UPI|1|upi payments rupay national payments corporation bank transfer qr fastag
+"""),
+"software": ("Software and internet", "#5B5BD6", """
+# Global giants
+Microsoft|1|windows office azure cloud software subscription linkedin github openai
+"""),
+"chips": ("Chips and hardware", "#0B7285", """
+# Global giants
+TSMC|2|chip foundry semiconductor taiwan fabrication apple nvidia fab
+"""),
+"banks": ("Banks, insurers and big owners", "#2B8A3E", """
+# Indian giants
+LIC|1|life insurance corporation insurer investor policy premium government
+"""),
+"groups": ("Business groups", "#9C36B5", """
+# Indian giants
+Tata Sons|1|tata group holding company trust conglomerate steel salt cars
+"""),
+}
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 tracks, topics = [], []
-for key, (name, color, block) in T.items():
-    tracks.append({"id": key, "name": name, "color": color}); sub = None; n = 0
+for key, (name, color, block) in {**T, **B}.items():
+    tracks.append({"id": key, "name": name, "color": color, "mode": "biz" if key in B else "tech"}); sub = None; n = 0
     for line in block.strip().split('\n'):
         if line.startswith('# '): sub = line[2:]; continue
         title, level, kw = line.split('|'); n += 1
