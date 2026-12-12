@@ -68,6 +68,7 @@ export default function Auth({ content, onDone }: { content: Content; onDone: ()
         )}
         <label className="field">{mode === 'recover' ? 'New password' : 'Password'}
           <input type="password" value={form.password} onChange={set('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={8} />
+          {mode !== 'login' && <span className="small">Minimum 8 characters.</span>}
         </label>
         {mode === 'signup' && hasBiz(content.tracks) && (
           <div className="field">What do you want to read?
